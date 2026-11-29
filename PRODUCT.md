@@ -14,7 +14,7 @@ A private post-generator toolbox. Each page is a form or snippet editor that ass
 
 ## Brand Personality
 
-Playful and otaku-sincere voice, strict system underneath. Two worlds, one site: VN red (#e84a4a) and Nihongo pink (#ff4081) over a quiet neutral frame. Quiet chrome, loud content.
+Playful and otaku-sincere voice, strict system underneath. Two worlds, one site: VN red (#ff4141) and Nihongo pink (#ff0f5f) over a quiet neutral frame. Quiet chrome, loud content.
 
 ## Anti-references
 

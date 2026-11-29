@@ -10,8 +10,8 @@
   --line: light-dark(#e7e7ea, #2a2a31);
   color-scheme: light dark;
 }
-[data-accent="nihongo"] { --accent: #ff4081; --bg: light-dark(#ffffff, #130410); }
-[data-accent="vn"] { --accent: #e84a4a; --bg: light-dark(#ffffff, #130404); }
+[data-accent="nihongo"] { --accent: #ff0f5f; --bg: light-dark(#ffffff, #130410); }
+[data-accent="vn"] { --accent: #ff4141; --bg: light-dark(#ffffff, #130404); }
 [data-accent="blog"] { --accent: light-dark(#4f46e5, #818cf8); --bg: light-dark(#ffffff, #0a0a18); }
 
 /* Manual theme override; no data-theme = follow system */
@@ -238,8 +238,8 @@ button:disabled { opacity: 0.6; cursor: default; }
 .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 2.5rem; }
 .home-grid h2 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
 .home-grid .links { display: grid; gap: 0.5rem; }
-.home-grid .vn h2 { color: #e84a4a; }
-.home-grid .nihongo h2 { color: #ff4081; }
+.home-grid .vn h2 { color: #ff4141; }
+.home-grid .nihongo h2 { color: #ff0f5f; }
 .home-grid .blog h2 { color: light-dark(#4f46e5, #818cf8); }
 
 /* Doc pane: plain scrolling article of cards (guides, reference) */
