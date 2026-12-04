@@ -13,24 +13,6 @@
     <main class="workspace split">
         <section class="pane pane-form">
             <div class="card">
-                <div class="card-head"><h2>Import from Facebook</h2></div>
-                <div class="card-body stack-tight">
-                    <div class="field">
-                        <label for="fbUrl">Facebook post URL</label>
-                        <div class="row">
-                            <input type="text" id="fbUrl" placeholder="https://www.facebook.com/YourPage/posts/...">
-                            <button class="btn-outline" id="fbFetchBtn">Fetch</button>
-                        </div>
-                    </div>
-                    <div id="fbResult" hidden>
-                        <p class="fetch-status" id="fbPreview"></p>
-                        <button class="btn" id="fbFillBtn">Fill Draft</button>
-                    </div>
-                    <p class="fetch-status" id="fbStatus">Best-effort — Facebook often blocks this; review the result before publishing.</p>
-                </div>
-            </div>
-
-            <div class="card">
                 <div class="card-head"><h2>Post</h2></div>
                 <div class="card-body stack">
                     <div class="field">
@@ -135,55 +117,6 @@
                 flash($id('pasteBtn'), 'Paste failed');
             }
         });
-
-        // Facebook import: fetch og:description (post text) + article:published_time
-        // via the server proxy (Facebook blocks most anonymous scraping, so this
-        // is best-effort), preview it, then let the user commit it into the form.
-        {
-            const fbStatus = $id('fbStatus');
-            const fbResult = $id('fbResult');
-            const fbPreview = $id('fbPreview');
-            let fetched = null;
-
-            $id('fbFetchBtn').addEventListener('click', async () => {
-                const url = $id('fbUrl').value.trim();
-                if (!url) { fbStatus.textContent = 'Paste a Facebook post URL first'; return; }
-                fbResult.hidden = true;
-                fetched = null;
-                fbStatus.textContent = 'Fetching…';
-                try {
-                    const res = await fetch(`/api/facebook?url=${encodeURIComponent(url)}`);
-                    if (!(res.headers.get('content-type') || '').includes('application/json')) {
-                        throw new Error('Fetch failed');
-                    }
-                    const data = await res.json();
-                    if (!res.ok) throw new Error(data.error || 'Fetch failed');
-                    fetched = data;
-                    fbPreview.textContent = data.description.length > 200
-                        ? `${data.description.slice(0, 200)}…`
-                        : data.description;
-                    fbResult.hidden = false;
-                    fbStatus.textContent = '';
-                } catch (err) {
-                    fbStatus.textContent = err.message || 'Fetch failed';
-                }
-            });
-
-            $id('fbFillBtn').addEventListener('click', () => {
-                if (!fetched) return;
-                if ($id('body').value.trim() && !confirm('Replace the current body text?')) return;
-                $id('body').value = fetched.description;
-                $id('body').dispatchEvent(new Event('input'));
-                if (fetched.publishedTime) {
-                    const d = new Date(fetched.publishedTime);
-                    if (!isNaN(d)) {
-                        date.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-                        date.dispatchEvent(new Event('input'));
-                    }
-                }
-                fbStatus.textContent = 'Filled.';
-            });
-        }
     </script>
 </body>
 </html>
