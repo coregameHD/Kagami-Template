@@ -680,7 +680,7 @@ function setupGenerator(build) {
 
   $id('clearBtn').addEventListener('click', () => {
     if (!confirm('Clear all draft content?')) return;
-    document.querySelectorAll('input[type="text"], textarea').forEach((el) => { el.value = ''; });
+    document.querySelectorAll('input[type="text"], textarea').forEach((el) => { el.value = el.dataset.default || ''; });
     document.querySelectorAll('select').forEach((el) => { el.selectedIndex = 0; });
     document.querySelectorAll('input[type="checkbox"]').forEach((el) => {
       el.checked = false;

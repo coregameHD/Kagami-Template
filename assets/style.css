@@ -231,6 +231,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 .vndb-meta .k { color: var(--muted); flex: none; }
 .vndb-meta .v { word-break: break-word; }
 .vndb-status { color: var(--muted); font-size: 0.8rem; min-height: 1em; }
+.fetch-status { color: var(--muted); font-size: 0.8rem; min-height: 1em; }
 
 /* Home */
 .home-pane { padding: 3.5rem 4rem; }
