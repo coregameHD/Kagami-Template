@@ -45,48 +45,70 @@ async function copyText(btn, text) {
     const brands = { vn: 'Visual Novel', nihongo: 'Nihongo', blog: 'Blog' };
     const brand = brands[document.documentElement.dataset.accent] || 'Template';
     const path = location.pathname.replace(/\/$/, '') || '/';
-    const active = (href) => (href === path ? ' class="active"' : '');
+    // Two levels: three sections, the current page's section open. Exclusive
+    // <details name> keeps one open at a time without any script.
+    const sections = [
+      { world: 'vn', name: 'Visual Novel', tools: [
+        ['/visualnovel/japanese', 'Japanese'],
+        ['/visualnovel/english', 'English'],
+        ['/visualnovel/media', 'Media'],
+      ] },
+      { world: 'nihongo', name: 'Nihongo', lang: 'th', tools: [
+        ['/nihongo', 'คำศัพท์'],
+        ['/nihongo/katakana', 'คาตาคานะ'],
+        ['/nihongo/yojijukugo', 'โยจิจุคุโกะ'],
+        ['/nihongo/idioms', 'สุภาษิต-สำนวน'],
+      ] },
+      { world: 'blog', name: 'Blog', tools: [
+        ['/blog', 'Post Generator'],
+        ['/blog/publish', 'Publish Guide'],
+      ] },
+    ];
+    const section = (s) => {
+      const here = s.tools.some(([href]) => href === path);
+      const links = s.tools.map(([href, label]) => href === path
+        ? `<a href="${href}" class="active" aria-current="page">${label}</a>`
+        : `<a href="${href}">${label}</a>`).join('');
+      return `
+        <details class="nav-sec" name="nav-sec" data-world="${s.world}"${here ? ' open' : ''}>
+            <summary><span class="nav-swatch" aria-hidden="true"></span>${s.name}<span class="nav-count">${s.tools.length}</span></summary>
+            <div class="nav-tools"${s.lang ? ` lang="${s.lang}"` : ''}>${links}</div>
+        </details>`;
+    };
     nav.innerHTML = `
-        <a class="brand" href="/">Kagami <span>${brand}</span></a>
-        <nav class="nav-group">
-            <span class="group-label">Visual Novel</span>
-            <a href="/visualnovel/japanese"${active('/visualnovel/japanese')}>Japanese</a>
-            <a href="/visualnovel/english"${active('/visualnovel/english')}>English</a>
-            <a href="/visualnovel/media"${active('/visualnovel/media')}>Media</a>
-        </nav>
-        <nav class="nav-group" lang="th">
-            <span class="group-label" lang="en">Nihongo</span>
-            <a href="/nihongo"${active('/nihongo')}>คำศัพท์</a>
-            <a href="/nihongo/katakana"${active('/nihongo/katakana')}>คาตาคานะ</a>
-            <a href="/nihongo/yojijukugo"${active('/nihongo/yojijukugo')}>โยจิจุคุโกะ</a>
-            <a href="/nihongo/idioms"${active('/nihongo/idioms')}>สุภาษิต-สำนวน</a>
-        </nav>
-        <nav class="nav-group">
-            <span class="group-label">Blog</span>
-            <a href="/blog"${active('/blog')}>Post Generator</a>
-            <a href="/blog/publish"${active('/blog/publish')}>Publish Guide</a>
-        </nav>
+        <a class="brand" href="/"${path === '/' ? ' aria-current="page"' : ''}>Kagami <span>${brand}</span></a>
+        <nav aria-label="Tools">${sections.map(section).join('')}</nav>
         <div class="nav-foot">
-            <button class="btn-quiet theme-btn" id="themeBtn" aria-label="Toggle theme"></button>
+            <div class="theme-switch" role="group" aria-label="Theme">
+                <button type="button" data-theme-set="light">Light</button>
+                <button type="button" data-theme-set="dark">Dark</button>
+                <button type="button" data-theme-set="auto">Auto</button>
+            </div>
         </div>`;
   }
 }
 
-// Manual theme toggle; no stored value = follow system.
+// Theme switch: Light / Dark pin an override; Auto clears it and follows the system.
 {
-  const btn = $id('themeBtn');
-  if (btn) {
-    const isDark = () => document.documentElement.dataset.theme
-      ? document.documentElement.dataset.theme === 'dark'
-      : matchMedia('(prefers-color-scheme: dark)').matches;
-    const label = () => { btn.textContent = isDark() ? '☀ Light mode' : '☾ Dark mode'; };
-    btn.addEventListener('click', () => {
-      const next = isDark() ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      localStorage.theme = next;
-      label();
-    });
-    label();
+  const buttons = document.querySelectorAll('[data-theme-set]');
+  if (buttons.length) {
+    const root = document.documentElement;
+    const sync = () => {
+      const current = root.dataset.theme || 'auto';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === current)));
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const next = b.dataset.themeSet;
+      if (next === 'auto') {
+        delete root.dataset.theme;
+        localStorage.removeItem('theme');
+      } else {
+        root.dataset.theme = next;
+        localStorage.theme = next;
+      }
+      sync();
+    }));
+    sync();
   }
 }
 

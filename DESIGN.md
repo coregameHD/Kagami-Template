@@ -154,9 +154,13 @@ components:
   chip-hover:
     textColor: "{colors.accent-slate}"
   side-nav:
-    backgroundColor: "{colors.surface}"
-    width: "232px"
-    padding: "1.1rem 0.9rem"
+    backgroundColor: "light-dark(#f3f3f5, #0f0f12)"
+    textColor: "{colors.ink}"
+    width: "216px"
+    padding: "0"
+  nav-section:
+    typography: "{typography.headline}"
+    padding: "0.95rem 1.25rem"
   form-section:
     padding: "1.4rem 2rem 1.6rem"
   pane-head:

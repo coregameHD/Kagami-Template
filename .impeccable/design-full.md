@@ -154,9 +154,13 @@ components:
   chip-hover:
     textColor: "{colors.accent-slate}"
   side-nav:
-    backgroundColor: "{colors.surface}"
-    width: "232px"
-    padding: "1.1rem 0.9rem"
+    backgroundColor: "light-dark(#f3f3f5, #0f0f12)"
+    textColor: "{colors.ink}"
+    width: "216px"
+    padding: "0"
+  nav-section:
+    typography: "{typography.headline}"
+    padding: "0.95rem 1.25rem"
   form-section:
     padding: "1.4rem 2rem 1.6rem"
   pane-head:
@@ -200,7 +204,7 @@ components:
 
 **Creative North Star: "The Quiet Workbench"**
 
-A single-owner desktop workspace, not a webpage. A fixed 232px side nav sits beside a work area split into columns, one job per column; every surface is a flat sheet of the neutral frame, divided by hairlines, with the controls always in view. The chrome is deliberately quiet (slate, grey ink, thin lines) so the content, the post being drafted and the two page brands, can be loud.
+A single-owner desktop workspace, not a webpage. A fixed 216px side nav sits beside a work area split into columns, one job per column; every surface is a flat sheet of the neutral frame, divided by hairlines, with the controls always in view. The chrome is deliberately quiet (slate, grey ink, thin lines) so the content, the post being drafted and the two page brands, can be loud.
 
 The site holds two worlds and a utility: Visual Novel red, Nihongo pink, and Blog indigo. A page declares its world once with `data-accent` on `<html>`, and that single attribute re-tints the accent, the focus ring, the active nav link, checkboxes, the selection and caret, and the ground in both themes. The homepage is the one place all three worlds appear side by side, as solid colour blocks heading the rows of a tool directory.
 
@@ -233,7 +237,7 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 
 ### Neutral
 - **Ground** (ground): the page background and the editors' writing column. Each world tints it with a trace of its hue in both themes (ground-vn, ground-nihongo, ground-blog). In light mode the wash over white is set per accent: 3% for VN red and Nihongo pink, 7% for Blog indigo, which disappears against white at 3%. In dark mode it is a dark cast. The homepage, with no world, stays pure white in light mode.
-- **Surface** (surface): side nav and the editors' side columns (templates, tools, generator fields, preview).
+- **Surface** (surface): the editors' side columns (templates, tools, generator fields, preview).
 - **Elevated** (elevated): input fill, code blocks, and the hover wash on nav links, quiet buttons and directory rows.
 - **Ink** (ink): body text and headings.
 - **Muted** (muted): labels, group labels, secondary text, empty directory rows.
@@ -268,7 +272,7 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 - **Row Name** (700, 0.875rem, 1.35): the name on a template row.
 - **Label** (500, 0.875rem): field labels (muted), buttons, nav links, character counts.
 - **Caption** (0.8125rem, 1.4): the step between label and group label. A template row's muted first line (400), snippet chips (500), and the homepage's drafts-left count (700, in brand ink).
-- **Group Label** (700, 0.75rem, muted, sentence case): nav group names, homepage group headings, and the group labels in the templates column.
+- **Group Label** (700, 0.75rem, muted, sentence case): homepage group headings, and the group labels in the templates column.
 
 ### Named Rules
 **The Heavy Name Rule.** Anything that names a page, a section or a tool is 800 weight with negative tracking; nothing else is bold except the active nav link and a live Resume action.
@@ -277,7 +281,7 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 
 ## Layout
 
-The body is a two-column grid: a 232px side nav and a fluid workspace, with the viewport locked (`overflow: hidden`) and each pane scrolling on its own. Workspace modes:
+The body is a two-column grid: a 216px side nav and a fluid workspace, with the viewport locked (`overflow: hidden`) and each pane scrolling on its own. Workspace modes:
 
 - **Editor three-column** (VN editors): templates 280px | draft fluid | tools 320px. Left lists the templates by group; the middle is the bare Post Draft with a pinned head (character count) and foot (Clear, Copy); the right holds VNDB Lookup (on the Japanese and English pages) then Snippets.
 - **Generator three-column** (Nihongo generators and Blog): fields 340px | long text fluid | preview 380px. Fields stack top to bottom in the order the post reads; the middle holds the long text (a fixed 10rem short field above it where a page needs one, hairline beneath); the right is the Preview with actions pinned.
@@ -291,7 +295,7 @@ The homepage directory groups rows by world with 2.25rem between groups; each ro
 
 ## Elevation & Depth
 
-Fully flat. There is no `box-shadow` anywhere in the system. Depth comes from three tonal steps (ground, surface, elevated) and 1px hairlines; the side nav and the editors' side columns read as separate only because they sit on surface beside the tinted ground, with a border between.
+Fully flat. There is no `box-shadow` anywhere in the system. Depth comes from three tonal steps (ground, surface, elevated) and 1px hairlines; the editors' side columns read as separate because they sit on surface beside the tinted ground, with a border between; the side nav sits one step lower again, on its rail tone.
 
 ### Named Rules
 **The Hairline Rule.** Regions are divided by a single 1px `--line` rule, never by shadow. Form sections and directory rows are open, line-separated strips; only doc-page cards are fully outlined boxes.
@@ -309,7 +313,7 @@ Small, flat and outlined; never shadowed.
 - **Shape:** gently rounded (8px), 6px by 12px padding, 0.875rem weight 500.
 - **Primary:** deep accent fill (accent-fill) with matching border and white text; hover deepens to accent-fill-hover. Copy, Insert, Fill Draft.
 - **Outline:** transparent with accent text and border; hover adds a 10% accent wash. Used for lookups, fetches and VNDB candidate picks.
-- **Quiet:** transparent, muted text, hairline border; hover goes to ink on elevated. Used for secondary chrome such as the theme toggle.
+- **Quiet:** transparent, muted text, hairline border; hover goes to ink on elevated. Used for secondary chrome such as Copy command and Paste.
 - **Danger:** transparent, alarm-red text and border (lighter in dark mode); hover adds a 10% red wash. Clear Draft only.
 - **Disabled:** 0.6 opacity, default cursor.
 
@@ -335,10 +339,11 @@ Small one-line snippets (links, release date, note) as wrap-chips in a row with 
 Open strips in the form pane: heavy 0.95rem heading row, fields stacked at 1rem, hairline beneath. No card boxes in work panes.
 
 ### Navigation
-- **Side nav:** surface column with a hairline right edge. The brand reads "Kagami" in ink with the world name in accent.
-- **Groups:** muted 0.75rem/700 group label, then links at 0.875rem/500 muted, 8px radius.
-- **States:** hover goes to ink on elevated; active is accent text at 700 on a 10% accent wash.
-- The theme toggle sits at the foot as a full-width quiet button. The nav is the same on every page, injected from one script.
+- **Side nav:** a 216px two-level picker on its own rail tone (`light-dark(#f3f3f5, #0f0f12)`), a step below surface so it never merges with an editor's surface-toned first column; hairline right edge. Inside it, muted runs a step darker in light mode (#5f6672) so it clears 4.5:1 on the rail.
+- **Brand row:** "Kagami" in ink with the world name in accent, in the same box as a pane head (0.95rem/800, 0.85rem 1.25rem padding, hairline beneath), so its rule continues the column heads beside it.
+- **Sections:** three exclusive `<details name="nav-sec">` rows (Visual Novel, Nihongo, Blog), one open at a time; the current page's section opens on load, none on the homepage. Each summary: a 10px square swatch in that world's block colour, the name at 0.95rem/800, a muted tabular tool count, and a caret drawn from two borders. Closed section names are muted.
+- **Tools:** links at 0.875rem/500 muted, 8px radius, aligned to the section name's text. Hover is a 6% ink wash; active is 700 in the world's ink shade (mixed 18% toward ink to clear 4.5:1) on a 10% wash of the world colour, with `aria-current="page"`.
+- **Theme:** a three-way text switch at the foot (Light / Dark / Auto, `aria-pressed`); Auto clears the stored override and follows the system. No glyphs. The nav is the same on every page, injected from one script.
 
 ### Pane Head / Foot
 Pinned bars with a hairline edge holding a heavy 0.95rem title and muted count (head) or right-aligned actions (foot).

@@ -28,7 +28,7 @@ body {
   color: var(--ink);
   line-height: 1.5;
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-columns: 216px minmax(0, 1fr);
   overflow: hidden;
 }
 
@@ -37,49 +37,123 @@ body {
 textarea, input { caret-color: var(--accent); }
 * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 
-/* Side nav */
+/* Side nav: a two-level picker on its own neutral layer, a step below --surface,
+   so it never merges with an editor's surface-toned first column.
+   Three section rows; only one opens at a time (exclusive <details>), and the
+   current page's section opens on load. */
 .side-nav {
+  --rail: light-dark(#f3f3f5, #0f0f12);
+  /* Muted runs a step darker on the rail so it still clears 4.5:1. */
+  --muted: light-dark(#5f6672, #9ca3af);
+  --rail-hover: color-mix(in srgb, var(--ink) 6%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1.1rem 0.9rem;
-  background: var(--surface);
+  background: var(--rail);
   border-right: 1px solid var(--line);
   overflow-y: auto;
 }
+/* Same box as .pane-head, so its hairline continues the column heads beside it. */
 .brand {
+  display: block;
+  font-size: 0.95rem;
   font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
   color: var(--ink);
   text-decoration: none;
-  padding: 0.2rem 0.6rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--line);
 }
 .brand span { color: var(--accent); }
-.nav-group { display: grid; gap: 2px; }
-.nav-group .group-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--muted);
-  padding: 0 0.6rem 0.3rem;
+.brand:hover { background: var(--rail-hover); }
+
+/* Each world keeps its own colour on its swatch, whatever page is open. */
+.nav-sec { --world: var(--muted); --world-ink: var(--accent); border-bottom: 1px solid var(--line); }
+.nav-sec[data-world="vn"] { --world: #ff4141; --world-ink: light-dark(#d42626, #ff4141); }
+.nav-sec[data-world="nihongo"] { --world: #ff0f5f; --world-ink: light-dark(#d4004b, #ff3d7d); }
+.nav-sec[data-world="blog"] { --world: light-dark(#4f46e5, #818cf8); --world-ink: light-dark(#4f46e5, #a5b4fc); }
+.nav-sec summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--ink);
 }
-.nav-group a {
+.nav-sec summary::-webkit-details-marker { display: none; }
+.nav-sec summary:hover { background: var(--rail-hover); }
+.nav-sec summary:focus-visible { outline-offset: -2px; }
+.nav-swatch { flex: none; width: 10px; height: 10px; background: var(--world); }
+.nav-count {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* Open/closed caret, drawn from two borders; turns instantly, no transition. */
+.nav-sec summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 3px 0;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  rotate: 45deg;
+}
+.nav-sec[open] summary::after { rotate: 225deg; margin-bottom: -3px; }
+.nav-sec:not([open]) summary { color: var(--muted); }
+.nav-sec:not([open]) summary:hover { color: var(--ink); }
+
+/* Tool links sit on the section name's text line, past the swatch. */
+.nav-tools { display: grid; gap: 2px; padding: 0 0.75rem 0.9rem calc(1.25rem + 10px + 0.7rem - 0.6rem); }
+.nav-tools a {
   display: block;
   color: var(--muted);
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
-  padding: 0.35rem 0.6rem;
+  line-height: 1.4;
+  padding: 0.4rem 0.6rem;
   border-radius: 8px;
 }
-.nav-group a:hover { color: var(--ink); background: var(--elevated); }
-.nav-group a.active {
-  color: var(--accent);
+.nav-tools a:hover { color: var(--ink); background: var(--rail-hover); }
+/* Ink shade of the world, not the raw block colour: small text must clear 4.5:1. */
+.nav-tools a.active {
+  color: color-mix(in srgb, var(--world-ink) 82%, var(--ink));
   font-weight: 700;
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: color-mix(in srgb, var(--world) 10%, transparent);
 }
-.nav-foot { margin-top: auto; display: grid; gap: 0.6rem; padding: 0 0.6rem; }
-.nav-foot .theme-btn { width: 100%; text-align: center; }
+
+/* Theme: three-way text switch. Auto clears the override and follows the system. */
+.nav-foot { margin-top: auto; padding: 1rem 1.25rem; border-top: 1px solid var(--line); }
+.theme-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.theme-switch button {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 5px 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.theme-switch button + button { border-left: 1px solid var(--line); }
+.theme-switch button:hover { color: var(--ink); background: var(--rail-hover); }
+.theme-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 700; background: var(--surface); }
+.theme-switch button:focus-visible { outline-offset: -2px; }
 
 /* Workspace (second body column) */
 .workspace { height: 100%; min-width: 0; overflow-y: auto; }
