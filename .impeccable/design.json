@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T16:50:45.816931+00:00",
+  "title": "Design System: Kagami Template",
+  "extensions": {
+    "colorMeta": {
+      "accent-slate": {
+        "role": "primary",
+        "displayName": "Kagami Slate",
+        "canonical": "light-dark(#475569, #94a3b8)",
+        "tonalRamp": [
+          "#22252b",
+          "#373e48",
+          "#4b5767",
+          "#5e6f88",
+          "#8191a7",
+          "#a7b1be",
+          "#ccd0d7",
+          "#f1f2f3"
+        ]
+      },
+      "vn-red": {
+        "role": "primary",
+        "displayName": "Visual Novel Red",
+        "canonical": "#ff4141",
+        "tonalRamp": [
+          "#3c1010",
+          "#6c1313",
+          "#a21010",
+          "#df0707",
+          "#f53333",
+          "#ed7878",
+          "#edb5b5",
+          "#f8ecec"
+        ]
+      },
+      "nihongo-pink": {
+        "role": "primary",
+        "displayName": "Nihongo Pink",
+        "canonical": "#ff0f5f",
+        "tonalRamp": [
+          "#3c101f",
+          "#6c1331",
+          "#a21041",
+          "#df074f",
+          "#f53374",
+          "#ed789f",
+          "#edb5c8",
+          "#f8ecf0"
+        ]
+      },
+      "blog-indigo": {
+        "role": "secondary",
+        "displayName": "Blog Indigo",
+        "canonical": "light-dark(#4f46e5, #818cf8)",
+        "tonalRamp": [
+          "#171637",
+          "#221e61",
+          "#282290",
+          "#2b21c4",
+          "#534bdd",
+          "#8c87de",
+          "#bebce6",
+          "#eeeef7"
+        ]
+      },
+      "blog-indigo-block": {
+        "role": "secondary",
+        "displayName": "Blog Indigo Block",
+        "canonical": "#4f46e5",
+        "tonalRamp": [
+          "#171637",
+          "#221e61",
+          "#282290",
+          "#2b21c4",
+          "#534bdd",
+          "#8c87de",
+          "#bebce6",
+          "#eeeef7"
+        ]
+      },
+      "vn-red-ink": {
+        "role": "tertiary",
+        "displayName": "VN Red Ink",
+        "canonical": "light-dark(#d42626, #ff4141)",
+        "tonalRamp": [
+          "#361717",
+          "#5f2121",
+          "#8c2626",
+          "#be2828",
+          "#d75151",
+          "#db8a8a",
+          "#e5bdbd",
+          "#f6eeee"
+        ]
+      },
+      "nihongo-pink-ink": {
+        "role": "tertiary",
+        "displayName": "Nihongo Pink Ink",
+        "canonical": "light-dark(#d4004b, #ff3d7d)",
+        "tonalRamp": [
+          "#3c1020",
+          "#6c1333",
+          "#a21044",
+          "#df0753",
+          "#f53378",
+          "#ed78a1",
+          "#edb5c9",
+          "#f8ecf1"
+        ]
+      },
+      "blog-indigo-ink": {
+        "role": "tertiary",
+        "displayName": "Blog Indigo Ink",
+        "canonical": "light-dark(#4f46e5, #a5b4fc)",
+        "tonalRamp": [
+          "#171637",
+          "#221e61",
+          "#282290",
+          "#2b21c4",
+          "#534bdd",
+          "#8c87de",
+          "#bebce6",
+          "#eeeef7"
+        ]
+      },
+      "danger-red": {
+        "role": "tertiary",
+        "displayName": "Alarm Red",
+        "canonical": "#dc2626",
+        "tonalRamp": [
+          "#361616",
+          "#602020",
+          "#8e2424",
+          "#c12525",
+          "#da4e4e",
+          "#dc8989",
+          "#e6bdbd",
+          "#f6eeee"
+        ]
+      },
+      "on-brand-white": {
+        "role": "neutral",
+        "displayName": "On-Brand White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "light-dark(#ffffff, #0c0c0f)",
+        "tonalRamp": [
+          "#242429",
+          "#3b3b45",
+          "#515161",
+          "#67677f",
+          "#89899f",
+          "#acacb9",
+          "#ceced4",
+          "#f2f2f3"
+        ]
+      },
+      "ground-vn": {
+        "role": "neutral",
+        "displayName": "VN Night Ground",
+        "canonical": "light-dark(#ffffff, #130404)",
+        "tonalRamp": [
+          "#351818",
+          "#5d2323",
+          "#892a2a",
+          "#b92c2c",
+          "#d35555",
+          "#d88d8d",
+          "#e4bfbf",
+          "#f6eeee"
+        ]
+      },
+      "ground-nihongo": {
+        "role": "neutral",
+        "displayName": "Nihongo Night Ground",
+        "canonical": "light-dark(#ffffff, #130410)",
+        "tonalRamp": [
+          "#35182f",
+          "#5d2351",
+          "#892a76",
+          "#b92c9d",
+          "#d355ba",
+          "#d88dc9",
+          "#e4bfdc",
+          "#f6eef5"
+        ]
+      },
+      "ground-blog": {
+        "role": "neutral",
+        "displayName": "Blog Night Ground",
+        "canonical": "light-dark(#ffffff, #0a0a18)",
+        "tonalRamp": [
+          "#1d1d2f",
+          "#2d2d52",
+          "#3b3b77",
+          "#46469f",
+          "#6c6cbc",
+          "#9b9bca",
+          "#c5c5dd",
+          "#f0f0f5"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "light-dark(#ffffff, #141418)",
+        "tonalRamp": [
+          "#242428",
+          "#3c3c44",
+          "#535360",
+          "#69697d",
+          "#8b8b9d",
+          "#adadb8",
+          "#cfcfd4",
+          "#f2f2f3"
+        ]
+      },
+      "elevated": {
+        "role": "neutral",
+        "displayName": "Elevated",
+        "canonical": "light-dark(#fafafa, #1b1b21)",
+        "tonalRamp": [
+          "#242428",
+          "#3b3b44",
+          "#525261",
+          "#68687e",
+          "#8a8a9e",
+          "#adadb8",
+          "#ceced4",
+          "#f2f2f3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "light-dark(#333333, #ededf0)",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "light-dark(#6b7280, #9ca3af)",
+        "tonalRamp": [
+          "#242628",
+          "#3c3e44",
+          "#535760",
+          "#69707c",
+          "#8b919d",
+          "#adb1b8",
+          "#cfd0d4",
+          "#f2f2f3"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "light-dark(#e7e7ea, #2a2a31)",
+        "tonalRamp": [
+          "#252528",
+          "#3d3d43",
+          "#54545e",
+          "#6c6c7a",
+          "#8d8d9a",
+          "#afafb6",
+          "#cfcfd3",
+          "#f2f2f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single page title on the homepage and doc pages."
+      },
+      "title-block": {
+        "displayName": "Title Block",
+        "purpose": "Tool names inside homepage brand blocks, white on brand colour."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section, pane and doc card headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text; doc pages cap at 840px."
+      },
+      "body-editor": {
+        "displayName": "Body Editor",
+        "purpose": "The bare full-pane post editor."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, buttons, nav links, counts."
+      },
+      "group-label": {
+        "displayName": "Group Label",
+        "purpose": "Nav group names and homepage group headings, muted, sentence case."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code blocks on doc pages only."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "desktop-min",
+        "value": "1280px"
+      }
+    ],
+    "focusRing": {
+      "value": "outline: 2px solid var(--accent); outline-offset: 2px",
+      "purpose": "All focusable elements; directory rows use outline-offset -2px."
+    },
+    "washes": [
+      {
+        "name": "accent-wash",
+        "value": "color-mix(in srgb, var(--accent) 10%, transparent)",
+        "purpose": "Active nav link and outline-button hover."
+      },
+      {
+        "name": "brand-block-hover",
+        "value": "color-mix(in srgb, var(--brand) 88%, #000)",
+        "purpose": "Homepage brand block on row hover."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action in a pane foot or card (Copy to Clipboard, Insert, Fill Draft).",
+      "html": "<button class=\"ds-btn\">Copy to Clipboard</button>",
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:var(--accent);color:#fff;border:1px solid var(--accent);}.ds-btn:hover{opacity:0.85;}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions: snippet inserts, VNDB fetch, candidate picks.",
+      "html": "<button class=\"ds-btn-outline\">Website</button>",
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn-outline{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:transparent;color:var(--accent);border:1px solid var(--accent);}.ds-btn-outline:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}.ds-btn-outline:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Low-emphasis chrome such as the theme toggle.",
+      "html": "<button class=\"ds-btn-quiet\">Dark mode</button>",
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn-quiet{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:transparent;color:var(--muted);border:1px solid var(--line);}.ds-btn-quiet:hover{color:var(--ink);background:var(--elevated);}.ds-btn-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive action only (Clear Draft).",
+      "html": "<button class=\"ds-btn-danger\">Clear Draft</button>",
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn-danger{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:transparent;color:#dc2626;border:1px solid #dc2626;}.ds-btn-danger:hover{background:color-mix(in srgb,#dc2626 10%,transparent);}.ds-btn-danger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled text input; elevated fill, accent border on focus.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-jt\">Japanese Text</label><input id=\"ds-jt\" class=\"ds-input\" type=\"text\" placeholder=\"Type here\"></div>",
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-field label{display:block;font-size:0.875rem;font-weight:500;color:var(--muted);margin-bottom:0.25rem;}.ds-input{width:100%;box-sizing:border-box;padding:0.45rem 0.7rem;border:1px solid var(--line);border-radius:8px;background:var(--elevated);color:var(--ink);font:inherit;}.ds-input::placeholder{color:var(--muted);}.ds-input:focus{border-color:var(--accent);background:var(--surface);outline:none;}"
+    },
+    {
+      "name": "Side Nav",
+      "kind": "nav",
+      "refersTo": "side-nav",
+      "description": "Shared fixed nav: brand, muted group labels, links with accent-washed active state.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">Kagami <span>Visual Novel</span></a><div class=\"ds-group\"><span class=\"ds-glabel\">Visual Novel</span><a href=\"#\" class=\"ds-active\">Japanese</a><a href=\"#\">English</a><a href=\"#\">Media</a></div></nav>",
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-nav{width:232px;display:flex;flex-direction:column;gap:1.5rem;padding:1.1rem 0.9rem;background:var(--surface);border-right:1px solid var(--line);}.ds-brand{font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;color:var(--ink);text-decoration:none;padding:0.2rem 0.6rem;}.ds-brand span{color:var(--accent);}.ds-group{display:grid;gap:2px;}.ds-glabel{font-size:0.75rem;font-weight:700;color:var(--muted);padding:0 0.6rem 0.3rem;}.ds-group a{display:block;color:var(--muted);text-decoration:none;font-size:0.875rem;font-weight:500;padding:0.35rem 0.6rem;border-radius:8px;}.ds-group a:hover{color:var(--ink);background:var(--elevated);}.ds-group a.ds-active{color:var(--accent);font-weight:700;background:color-mix(in srgb,var(--accent) 10%,transparent);}.ds-group a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Brand Block Directory Row",
+      "kind": "custom",
+      "refersTo": "dir-row",
+      "description": "Homepage tool row: square brand block, draft age and first line, Resume or Open action. --brand fills, --brand-ink colours small text.",
+      "html": "<section class=\"ds-dir\" data-brand=\"vn\"><h2>Visual Novel</h2><a class=\"ds-row ds-has\" href=\"#\"><span class=\"ds-name\">Japanese</span><span class=\"ds-state\"><span class=\"ds-age\">12 min ago</span><span class=\"ds-line\">New route announced<span class=\"ds-sub\">Spring release</span></span></span><span class=\"ds-act\">Resume</span></a><a class=\"ds-row\" href=\"#\"><span class=\"ds-name\">English</span><span class=\"ds-state\">No draft</span><span class=\"ds-act\">Open</span></a></section><section class=\"ds-dir\" data-brand=\"nihongo\"><h2>Nihongo</h2><a class=\"ds-row\" href=\"#\"><span class=\"ds-name\" lang=\"th\">คำศัพท์</span><span class=\"ds-state\">No draft</span><span class=\"ds-act\">Open</span></a></section><section class=\"ds-dir\" data-brand=\"blog\"><h2>Blog</h2><a class=\"ds-row\" href=\"#\"><span class=\"ds-name\">Post Generator</span><span class=\"ds-state\">No draft</span><span class=\"ds-act\">Open</span></a></section>",
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-dir{margin-bottom:2.25rem;}.ds-dir[data-brand=vn]{--brand:#ff4141;--brand-ink:light-dark(#d42626,#ff4141);}.ds-dir[data-brand=nihongo]{--brand:#ff0f5f;--brand-ink:light-dark(#d4004b,#ff3d7d);}.ds-dir[data-brand=blog]{--brand:#4f46e5;--brand-ink:light-dark(#4f46e5,#a5b4fc);}.ds-dir h2{font-size:0.75rem;font-weight:700;color:var(--muted);margin:0 0 0.5rem;}.ds-row{display:grid;grid-template-columns:17.5rem minmax(0,1fr) 6rem;min-height:3.75rem;border-top:1px solid var(--line);color:var(--muted);text-decoration:none;}.ds-row:last-child{border-bottom:1px solid var(--line);}.ds-row:hover{background:var(--elevated);color:var(--ink);}.ds-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}.ds-name{display:flex;align-items:center;padding:0 1.25rem;background:var(--brand);color:#fff;font-size:1.2rem;font-weight:800;letter-spacing:-0.01em;}.ds-row:hover .ds-name{background:color-mix(in srgb,var(--brand) 88%,#000);}.ds-state{display:flex;align-items:center;gap:1.25rem;padding:0 1.5rem;min-width:0;font-size:0.9375rem;}.ds-age{flex:none;width:6.5rem;font-size:0.875rem;font-variant-numeric:tabular-nums;}.ds-line{flex:1;min-width:0;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.ds-sub{color:var(--muted);font-weight:400;margin-left:0.75rem;}.ds-act{display:flex;align-items:center;justify-content:flex-end;padding-right:1.25rem;font-size:0.875rem;font-weight:500;}.ds-has .ds-act{color:var(--brand-ink);font-weight:700;}.ds-has:hover .ds-act{text-decoration:underline;text-underline-offset:3px;}"
+    },
+    {
+      "name": "Pane Head and Foot",
+      "kind": "custom",
+      "refersTo": "pane-head",
+      "description": "Pinned bars around a scrolling preview or editor; actions never scroll away.",
+      "html": "<div class=\"ds-pane\"><div class=\"ds-head\"><h2>Preview</h2><span class=\"ds-count\">412 chars</span></div><div class=\"ds-body\">Post text appears here.</div><div class=\"ds-foot\"><button class=\"ds-b\">Copy to Clipboard</button></div></div>",
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-pane{background:var(--surface);border:1px solid var(--line);color:var(--ink);}.ds-head{display:flex;justify-content:space-between;align-items:center;padding:0.85rem 1.25rem;border-bottom:1px solid var(--line);}.ds-head h2{margin:0;font-size:0.95rem;font-weight:800;letter-spacing:-0.01em;}.ds-count{color:var(--muted);font-size:0.875rem;}.ds-body{padding:1.25rem;white-space:pre-wrap;}.ds-foot{display:flex;justify-content:flex-end;gap:0.5rem;padding:0.85rem 1.25rem;border-top:1px solid var(--line);}.ds-b{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:var(--accent);color:#fff;border:1px solid var(--accent);}.ds-b:hover{opacity:0.85;}.ds-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Doc Card",
+      "kind": "card",
+      "refersTo": "doc-card",
+      "description": "The only boxed container; guides and reference pages.",
+      "html": "<div class=\"ds-card\"><h2>Field reference</h2><p>Each field maps to one line of the post.</p><pre>slug: my-post</pre></div>",
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-card{border:1px solid var(--line);border-radius:10px;padding:1.4rem 1.6rem;color:var(--ink);max-width:840px;}.ds-card h2{margin:0 0 0.9rem;font-size:0.95rem;font-weight:800;letter-spacing:-0.01em;}.ds-card p{margin:0 0 0.75rem;}.ds-card pre{margin:0;background:var(--elevated);border:1px solid var(--line);border-radius:8px;padding:0.85rem 1rem;font-size:0.85rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Workbench",
+    "overview": "A single-owner desktop workspace, not a webpage. A fixed 232px side nav sits beside a work area split into panes; every surface is a flat sheet of the neutral frame, divided by hairlines, with the controls always in view. The chrome is deliberately quiet (slate, grey ink, thin lines) so the content, the post being drafted and the two page brands, can be loud.\n\nThe site holds two worlds and a utility: Visual Novel red, Nihongo pink, and Blog indigo. A page declares its world once with `data-accent` on `<html>`, and that single attribute re-tints the accent, the focus ring, the active nav link, checkboxes, and the dark-mode ground. The homepage is the one place all three worlds appear side by side, as solid colour blocks heading the rows of a tool directory.\n\nDensity is moderate and calm: Noto Sans throughout (with Thai Looped and JP fallbacks), heavy 800-weight headings with tight tracking, 14px labels, 8px corners on controls. There are no shadows and no motion anywhere; state changes are instant colour and background swaps.",
+    "keyCharacteristics": [
+      "Fixed side nav plus split panes, desktop-only (1280x720 and up), no media queries.",
+      "One structural accent set per page by `data-accent`; light and dark via `light-dark()`.",
+      "Flat surfaces separated by 1px hairlines; tonal steps (ground, surface, elevated) instead of elevation.",
+      "Heavy, tight headings over quiet grey labels.",
+      "Brand colour appears as solid square blocks on the homepage, and as accent elsewhere.",
+      "No animation, no transitions, no dependencies."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "A page sets its world once, with `data-accent` on `<html>`; everything accented reads `var(--accent)`. No accent hex is hardcoded outside `style.css`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Block and Ink Rule",
+        "body": "A brand colour fills a block (`--brand`) and carries white text only at large bold sizes. Small coloured text on the page ground uses the tuned ink tone (`--brand-ink`), never the raw block colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Night Rule",
+        "body": "In dark mode the ground takes a faint cast of the page's world (#130404 for VN, #130410 for Nihongo, #0a0a18 for Blog); surfaces and lines stay neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heavy Name Rule",
+        "body": "Anything that names a page, a section or a tool is 800 weight with negative tracking; nothing else is bold except the active nav link and a live Resume action.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Draft counts and ages use `font-variant-numeric: tabular-nums` so they align down the directory.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Regions are divided by a single 1px `--line` rule, never by shadow. Form sections and directory rows are open, line-separated strips; only doc-page cards are fully outlined boxes.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Instant State Rule",
+        "body": "Hover and focus are immediate colour or background swaps; nothing transitions or animates.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set a page's world with `data-accent` on `<html>` and read colour through `var(--accent)`.",
+      "**Do** divide regions with a single 1px `var(--line)` hairline and use ground, surface and elevated for depth.",
+      "**Do** keep headings 800 weight with -0.01em to -0.02em tracking, and labels at 0.875rem/500 in muted.",
+      "**Do** keep actions pinned in a pane head or foot so they never scroll away.",
+      "**Do** use `--brand` only as a block fill with white large bold text, and `--brand-ink` for any small coloured text.",
+      "**Do** tag every Thai run `lang=\"th\"` and every Japanese run `lang=\"ja\"`."
+    ],
+    "donts": [
+      "**Don't** add box-shadows, transitions or animation; state changes are instant.",
+      "**Don't** hardcode an accent hex outside `style.css`.",
+      "**Don't** wrap work-pane sections in outlined or rounded cards; boxed cards belong to doc pages only.",
+      "**Don't** set small text in a raw brand block colour on the page ground.",
+      "**Don't** add eyebrow or kicker labels, hero metrics or identical icon-card grids.",
+      "**Don't** add glyph or emoji icons to interface chrome (post template text is exempt; it is output, not UI)."
+    ]
+  }
+}

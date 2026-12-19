@@ -90,6 +90,92 @@ async function copyText(btn, text) {
   }
 }
 
+// Home directory: read each tool's autosave record (written by setupAutosave
+// below) and show its age and first meaningful line on that tool's row.
+// Fields listed in order of preference; the first non-empty one headlines.
+// A record with none of them filled (only selects/checkboxes touched) is not a draft.
+{
+  const rows = document.querySelectorAll('.dir-row[data-draft]');
+  if (rows.length) {
+    const vocab = [['japanese-text', 'ja'], ['thai-text', 'th'], ['gametitle'], ['description', 'th']];
+    const headlines = {
+      '/visualnovel/japanese': [['editor', 'th']],
+      '/visualnovel/english': [['editor', 'th']],
+      '/visualnovel/media': [['editor', 'th']],
+      '/nihongo': vocab,
+      '/nihongo/katakana': vocab,
+      '/nihongo/yojijukugo': [['japanese-text', 'ja'], ['meaning', 'th'], ['gametitle'], ['description', 'th']],
+      '/nihongo/idioms': vocab,
+      '/blog': [['title'], ['body']],
+    };
+    const MAX_AGE = 6 * 60 * 60 * 1000;
+    // VN drafts open on a 【NEWS】-style header line; the next line says more.
+    const firstLine = (text) => {
+      const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+      return lines.find((l) => !l.startsWith('【')) || lines[0] || '';
+    };
+    const ago = (ms) => {
+      const min = Math.floor(ms / 60000);
+      if (min < 1) return 'just now';
+      if (min < 60) return `${min} min ago`;
+      return `${Math.floor(min / 60)} h ago`;
+    };
+    const readRecord = (path) => {
+      for (const key of [`draft:${path}`, `draft:${path}/`, `draft:${path}.html`]) {
+        try {
+          const record = JSON.parse(localStorage.getItem(key) || 'null');
+          if (record && record.data && Date.now() - record.savedAt < MAX_AGE) return record;
+        } catch { /* unreadable record: treat as no draft */ }
+      }
+      return null;
+    };
+
+    let open = 0;
+    rows.forEach((row) => {
+      const path = row.dataset.draft;
+      const record = readRecord(path);
+      if (!record) return;
+      const filled = (headlines[path] || []).filter(([id]) => String(record.data[id] || '').trim());
+      if (!filled.length) return;
+      open += 1;
+      row.classList.add('has-draft');
+      const state = row.querySelector('.dir-state');
+      const age = document.createElement('span');
+      age.className = 'dir-age';
+      age.textContent = ago(Date.now() - record.savedAt);
+      // Past 4 h, say how long until the 6 h autosave expiry drops it.
+      const leftMin = Math.ceil((MAX_AGE - (Date.now() - record.savedAt)) / 60000);
+      if (leftMin <= 120) {
+        const left = document.createElement('span');
+        left.className = 'dir-left';
+        left.textContent = `${leftMin} min left`;
+        age.append(left);
+      }
+      // Headline from the first filled field; the next one (e.g. the Thai
+      // meaning after the Japanese word) follows in muted text.
+      const line = document.createElement('span');
+      line.className = 'dir-line';
+      filled.slice(0, 2).forEach(([id, lang], i) => {
+        const part = document.createElement('span');
+        if (i) part.className = 'dir-sub';
+        part.textContent = firstLine(String(record.data[id]));
+        if (lang) part.lang = lang;
+        line.append(part);
+      });
+      line.title = [...line.children].map((el) => el.textContent).join(' · ');
+      state.replaceChildren(age, line);
+      row.querySelector('.dir-act').textContent = 'Resume';
+    });
+
+    const status = $id('draftStatus');
+    if (status) {
+      status.innerHTML = open
+        ? `<strong>${open} ${open === 1 ? 'draft' : 'drafts'} open.</strong> Drafts autosave in each tool for 6 hours.`
+        : 'No open drafts. Drafts autosave in each tool for 6 hours.';
+    }
+  }
+}
+
 // Copy draft on Ctrl/Cmd+Enter from anywhere on the page.
 document.addEventListener('keydown', (e) => {
   if (!(e.ctrlKey || e.metaKey) || e.key !== 'Enter') return;

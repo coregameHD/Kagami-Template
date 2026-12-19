@@ -11,30 +11,61 @@
     <aside class="side-nav"></aside>
     <main class="workspace home-pane">
         <h1>Kagami Template</h1>
-        <div class="home-grid">
-            <section class="vn">
-                <h2>Kagami Visual Novel</h2>
-                <div class="links">
-                    <a class="btn-quiet" href="/visualnovel/japanese">Japanese</a>
-                    <a class="btn-quiet" href="/visualnovel/english">English</a>
-                    <a class="btn-quiet" href="/visualnovel/media">Media</a>
-                </div>
+        <p class="home-status" id="draftStatus">Drafts autosave in each tool for 6 hours.</p>
+        <div class="dir">
+            <section class="dir-group" data-brand="vn">
+                <h2>Visual Novel</h2>
+                <a class="dir-row" href="/visualnovel/japanese" data-draft="/visualnovel/japanese">
+                    <span class="dir-name">Japanese</span>
+                    <span class="dir-state">No draft</span>
+                    <span class="dir-act">Open</span>
+                </a>
+                <a class="dir-row" href="/visualnovel/english" data-draft="/visualnovel/english">
+                    <span class="dir-name">English</span>
+                    <span class="dir-state">No draft</span>
+                    <span class="dir-act">Open</span>
+                </a>
+                <a class="dir-row" href="/visualnovel/media" data-draft="/visualnovel/media">
+                    <span class="dir-name">Media</span>
+                    <span class="dir-state">No draft</span>
+                    <span class="dir-act">Open</span>
+                </a>
             </section>
-            <section class="nihongo">
-                <h2>Kagami Nihongo</h2>
-                <div class="links" lang="th">
-                    <a class="btn-quiet" href="/nihongo">คำศัพท์</a>
-                    <a class="btn-quiet" href="/nihongo/katakana">คาตาคานะ</a>
-                    <a class="btn-quiet" href="/nihongo/yojijukugo">โยจิจุคุโกะ</a>
-                    <a class="btn-quiet" href="/nihongo/idioms">สำนวน-สุภาษิต</a>
-                </div>
+            <section class="dir-group" data-brand="nihongo">
+                <h2>Nihongo</h2>
+                <a class="dir-row" href="/nihongo" data-draft="/nihongo">
+                    <span class="dir-name" lang="th">คำศัพท์</span>
+                    <span class="dir-state">No draft</span>
+                    <span class="dir-act">Open</span>
+                </a>
+                <a class="dir-row" href="/nihongo/katakana" data-draft="/nihongo/katakana">
+                    <span class="dir-name" lang="th">คาตาคานะ</span>
+                    <span class="dir-state">No draft</span>
+                    <span class="dir-act">Open</span>
+                </a>
+                <a class="dir-row" href="/nihongo/yojijukugo" data-draft="/nihongo/yojijukugo">
+                    <span class="dir-name" lang="th">โยจิจุคุโกะ</span>
+                    <span class="dir-state">No draft</span>
+                    <span class="dir-act">Open</span>
+                </a>
+                <a class="dir-row" href="/nihongo/idioms" data-draft="/nihongo/idioms">
+                    <span class="dir-name" lang="th">สุภาษิต-สำนวน</span>
+                    <span class="dir-state">No draft</span>
+                    <span class="dir-act">Open</span>
+                </a>
             </section>
-            <section class="blog">
-                <h2>Kagami Blog</h2>
-                <div class="links">
-                    <a class="btn-quiet" href="/blog">Post Generator</a>
-                    <a class="btn-quiet" href="/blog/publish">Publish Guide</a>
-                </div>
+            <section class="dir-group" data-brand="blog">
+                <h2>Blog</h2>
+                <a class="dir-row" href="/blog" data-draft="/blog">
+                    <span class="dir-name">Post Generator</span>
+                    <span class="dir-state">No draft</span>
+                    <span class="dir-act">Open</span>
+                </a>
+                <a class="dir-row" href="/blog/publish">
+                    <span class="dir-name">Publish Guide</span>
+                    <span class="dir-state">Publishing steps</span>
+                    <span class="dir-act">Read</span>
+                </a>
             </section>
         </div>
     </main>

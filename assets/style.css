@@ -232,15 +232,72 @@ button:disabled { opacity: 0.6; cursor: default; }
 .vndb-meta .v { word-break: break-word; }
 .vndb-status { color: var(--muted); font-size: 0.8rem; min-height: 1em; }
 
-/* Home */
-.home-pane { padding: 3.5rem 4rem; }
-.home-pane h1 { font-weight: 800; letter-spacing: -0.02em; font-size: 2rem; line-height: 1.15; margin-bottom: 2.5rem; }
-.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 2.5rem; }
-.home-grid h2 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
-.home-grid .links { display: grid; gap: 0.5rem; }
-.home-grid .vn h2 { color: #ff4141; }
-.home-grid .nihongo h2 { color: #ff0f5f; }
-.home-grid .blog h2 { color: light-dark(#4f46e5, #818cf8); }
+/* Home: tool directory. Each row opens on a solid block in its brand color;
+   the rest of the row shows that tool's autosaved draft (filled by app.js).
+   --brand fills the block (white text passes as large bold text);
+   --brand-ink is the same hue tuned for small text on the page ground. */
+.home-pane { padding: 3.5rem 4rem 5rem; }
+.home-pane h1 { font-weight: 800; letter-spacing: -0.02em; font-size: 2rem; line-height: 1.15; }
+.home-status { color: var(--muted); margin: 0.35rem 0 2.75rem; font-variant-numeric: tabular-nums; }
+.home-status strong { color: var(--ink); font-weight: 700; }
+.dir { display: grid; gap: 2.25rem; max-width: 1080px; }
+.dir-group[data-brand="vn"] { --brand: #ff4141; --brand-ink: light-dark(#d42626, #ff4141); }
+.dir-group[data-brand="nihongo"] { --brand: #ff0f5f; --brand-ink: light-dark(#d4004b, #ff3d7d); }
+.dir-group[data-brand="blog"] { --brand: #4f46e5; --brand-ink: light-dark(#4f46e5, #a5b4fc); }
+.dir-group h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.dir-row {
+  display: grid;
+  grid-template-columns: 17.5rem minmax(0, 1fr) 6rem;
+  align-items: stretch;
+  min-height: 3.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-decoration: none;
+}
+.dir-row:last-child { border-bottom: 1px solid var(--line); }
+.dir-row:hover { background: var(--elevated); color: var(--ink); }
+.dir-row:focus-visible { outline-color: var(--ink); outline-offset: -2px; }
+.dir-name {
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  background: var(--brand);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.dir-row:hover .dir-name { background: color-mix(in srgb, var(--brand) 88%, #000); }
+.dir-state {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0 1.5rem;
+  min-width: 0;
+  font-size: 0.9375rem;
+}
+.dir-age { flex: none; width: 6.5rem; display: grid; font-size: 0.875rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.dir-left { color: var(--brand-ink); font-size: 0.8125rem; font-weight: 700; }
+.dir-line { flex: 1; min-width: 0; color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dir-sub { color: var(--muted); font-weight: 400; margin-left: 0.75rem; }
+.dir-act {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+/* Draft state lives around the block, never on it: a brand-tinted band and a louder action. */
+.dir-row.has-draft .dir-state, .dir-row.has-draft .dir-act { background: color-mix(in srgb, var(--brand) 9%, transparent); }
+.dir-row.has-draft:hover .dir-state, .dir-row.has-draft:hover .dir-act { background: color-mix(in srgb, var(--brand) 14%, transparent); }
+.dir-row.has-draft .dir-act { color: var(--brand-ink); font-size: 1rem; font-weight: 700; }
+.dir-row.has-draft:hover .dir-act { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Doc pane: plain scrolling article of cards (guides, reference) */
 .doc-pane { padding: 3.5rem 4rem 5rem; max-width: 840px; }
