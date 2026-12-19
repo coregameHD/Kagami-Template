@@ -1,9 +1,5 @@
 # Product
 
-## Register
-
-product
-
 ## Users
 
 One user: the site owner (coregamehd), admin of two Thai-language Facebook pages — Kagami Visual Novel and Kagami Nihongo. Desktop only (1280×720+), often long drafting sessions. Mobile layout explicitly out of scope; broken CSS on small screens is acceptable.
