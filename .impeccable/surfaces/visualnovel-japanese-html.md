@@ -19,7 +19,7 @@ OWN-WORLD: The site's neutral frame and page accent. Column surfaces alternate (
 
 STORY: VN: scan templates by name and first line, click to insert, write in the middle, add a headline, link or date from the right, Copy. Generators: fill the left column top to bottom in the order the post reads, write the long text in the middle, check the preview and Copy on the right.
 
-FIRST VIEWPORT: VN: left 280px Templates (grouped list, each row name + first line, full text on hover), middle Post Draft (head with char count, bare textarea, foot with Clear/Copy), right 280px VNDB Lookup (ja/en pages) then Snippets (headline select + Insert, link chips, other chips). Generators: left 340px fields in post order (word fields, properties, game title last), middle the long text (description; yojijukugo adds meaning above), right 380px Preview with Clear/Copy pinned. Blog: left post metadata, middle Body (Markdown) with Paste, right Preview with Download.
+FIRST VIEWPORT: VN: left 280px Templates (grouped list, each row name + first line, full text on hover), middle Post Draft (head with char count, bare textarea, foot with Clear/Copy), right 320px VNDB Lookup (ja/en pages) then Snippets (headline select + Insert, link chips, other chips). Generators: left 340px fields in post order (word fields, properties, game title last), middle the long text (description; yojijukugo adds meaning above), right 380px Preview with Clear/Copy pinned. Blog: left post metadata, middle Body (Markdown) with Paste, right Preview with Download.
 
 FORM: structure 5 of 7 on the grounded list, dealt by the roll (three columns). seed:9d444147bcd17d7c
 
