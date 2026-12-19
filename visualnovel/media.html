@@ -10,22 +10,22 @@
 <body>
     <aside class="side-nav"></aside>
 
-    <main class="workspace editor-split tools-right">
-        <!-- Snippet library -->
-        <aside class="pane pane-snippets">
+    <main class="workspace editor-3col">
+        <!-- Templates: one row per post template (name + first line added by setupEditorPage) -->
+        <aside class="pane pane-templates">
             <div class="card">
                 <div class="card-head"><h2>Template (Media)</h2></div>
                 <div class="card-body snippet-list" lang="th">
-                    <button class="btn-outline" data-snippet="【MEDIA】 ⇒ Illustration
+                    <button class="tpl" data-snippet="【MEDIA】 ⇒ Illustration
 
 Character ⋮
 VN ⋮
 
 🔗 Source ⋮ ">รูปวาด (Illustration)</button>
-                    <button class="btn-outline" data-snippet="【MEDIA】 ⇒ Merchandise
+                    <button class="tpl" data-snippet="【MEDIA】 ⇒ Merchandise
 
 🔗 Website ⋮ ">สินค้า (Merchandise)</button>
-                    <button class="btn-outline" data-snippet="【MEDIA】 ⇒ Music
+                    <button class="tpl" data-snippet="【MEDIA】 ⇒ Music
 
 เพลง OP จากเกม 
 
@@ -33,7 +33,7 @@ VN ⋮
 ร้องโดย
 
 🔗 Youtube ⋮ ">เพลง (Music)</button>
-                    <button class="btn-outline" data-snippet="【MEDIA】 ⇒ Screenshots
+                    <button class="tpl" data-snippet="【MEDIA】 ⇒ Screenshots
 
 รวมภาพ Sample CG จากเกม
 
@@ -42,11 +42,14 @@ VN ⋮
             </div>
 
 
-            <div class="card snippets-card"></div>
         </aside>
 
         <!-- Editor (filled by setupEditorPage) -->
         <section class="pane pane-editor"></section>
+        <!-- Tools: VNDB lookup and small snippets (filled by setupEditorPage) -->
+        <aside class="pane pane-tools">
+            <div class="card snippets-card"></div>
+        </aside>
     </main>
 
     <script src="/assets/app.js"></script>

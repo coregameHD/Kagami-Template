@@ -10,43 +10,42 @@
 <body>
     <aside class="side-nav"></aside>
 
-    <main class="workspace split">
+    <main class="workspace gen-3col">
         <section class="pane pane-form">
             <div class="card">
                 <div class="card-head">
                     <h2>Basic Information</h2>
                 </div>
                 <div class="card-body stack">
-                    <div class="grid-3">
-                        <div class="field">
-                            <label for="japanese-text">Japanese Text</label>
-                            <input type="text" id="japanese-text" lang="ja">
-                        </div>
-                        <div class="field">
-                            <label for="hiragana-text">Hiragana</label>
-                            <input type="text" id="hiragana-text" lang="ja">
-                        </div>
-                        <div class="field">
-                            <label for="romaji-text">Romaji</label>
-                            <input type="text" id="romaji-text">
-                        </div>
+                    <div class="field">
+                        <label for="japanese-text">Japanese Text</label>
+                        <input type="text" id="japanese-text" lang="ja">
                     </div>
                     <div class="field">
-                        <label for="gametitle">Game Title</label>
-                        <input type="text" id="gametitle">
+                        <label for="hiragana-text">Hiragana</label>
+                        <input type="text" id="hiragana-text" lang="ja">
+                    </div>
+                    <div class="field">
+                        <label for="romaji-text">Romaji</label>
+                        <input type="text" id="romaji-text">
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <div class="card-head"><h2 lang="th">ความหมาย</h2></div>
-                <textarea id="meaning" class="bare" spellcheck="false" style="min-height: 100px;"></textarea>
+                <div class="card-head"><h2 lang="th">ภาพจากเกม</h2></div>
+                <div class="field">
+                    <label for="gametitle">Game Title</label>
+                    <input type="text" id="gametitle">
+                </div>
             </div>
+        </section>
 
-            <div class="card">
-                <div class="card-head"><h2 lang="th">คำอธิบาย</h2></div>
-                <textarea id="description" class="bare" spellcheck="false" style="min-height: 400px;"></textarea>
-            </div>
+        <section class="pane pane-writing">
+            <div class="pane-head"><h2 lang="th">ความหมาย</h2></div>
+            <textarea id="meaning" class="bare short" spellcheck="false"></textarea>
+            <div class="pane-head"><h2 lang="th">คำอธิบาย</h2></div>
+            <textarea id="description" class="bare" spellcheck="false"></textarea>
         </section>
 
         <aside class="pane pane-preview">

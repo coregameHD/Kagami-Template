@@ -274,20 +274,20 @@ const SNIPPETS_CARD = `
                     </div>
                     <div class="field">
                         <label>Hyperlink</label>
-                        <div class="grid-2">
-                            <button class="btn-outline" data-snippet="🔗 Website ⋮ ">Website</button>
-                            <button class="btn-outline" data-snippet="🔗 X (Twitter) ⋮ ">X (Twitter)</button>
-                            <button class="btn-outline" data-snippet="🔗 Youtube ⋮ ">Youtube</button>
-                            <button class="btn-outline" data-snippet="🔗 Steam ⋮ ">Steam</button>
-                            <button class="btn-outline" data-snippet="🔗 Source ⋮ ">Source</button>
+                        <div class="chip-row">
+                            <button class="chip" data-snippet="🔗 Website ⋮ ">Website</button>
+                            <button class="chip" data-snippet="🔗 X (Twitter) ⋮ ">X (Twitter)</button>
+                            <button class="chip" data-snippet="🔗 Youtube ⋮ ">Youtube</button>
+                            <button class="chip" data-snippet="🔗 Steam ⋮ ">Steam</button>
+                            <button class="chip" data-snippet="🔗 Source ⋮ ">Source</button>
                         </div>
                     </div>
                     <div class="field">
                         <label>อื่นๆ</label>
-                        <div class="grid-2">
-                            <button class="btn-outline" data-snippet="📅 Release Date ⋮ {date}
+                        <div class="chip-row">
+                            <button class="chip" data-snippet="📅 Release Date ⋮ {date}
 ">วันที่จัดจำหน่าย</button>
-                            <button class="btn-outline" data-snippet="————————————
+                            <button class="chip" data-snippet="————————————
 * หมายเหตุ ⋮ ">หมายเหตุ</button>
                         </div>
                     </div>
@@ -484,12 +484,44 @@ function setupVndbLookup(editor, lang) {
   });
 }
 
-// VN editor pages: snippet rail + freeform draft textarea, shared wiring.
+// Template rows: label plus the template's first telling line (the 【...】
+// header and placeholder-only lines say nothing), full text on hover.
+// Only the button's visible content changes; data-snippet stays byte-exact.
+function labelTemplateRows() {
+  document.querySelectorAll('.pane-templates .tpl[data-snippet]').forEach((btn) => {
+    const label = btn.textContent.trim();
+    const line = btn.dataset.snippet.split('\n').map((l) => l.trim()).find((l) => l
+      && !l.startsWith('【')
+      && !/\b(developer|publisher)\b/.test(l)
+      && !/^(romaji|japanese|description|\{description\}|\(.*englishtitle\))$/.test(l)
+      && !/^(🔗|📅|—|\*)/u.test(l)
+      && l !== label)
+      // No telling line: list the slots the template sets up (📅 Release Date · 🔗 Website),
+      // else fall back to its 【...】 header so same-named rows still differ.
+      || btn.dataset.snippet.split('\n').map((l) => l.match(/^(?:🔗|📅)\s*(.+?)\s*⋮/u)?.[1]).filter(Boolean).join(' · ')
+      || btn.dataset.snippet.split('\n')[0].trim();
+    const name = document.createElement('span');
+    name.className = 'tpl-name';
+    name.textContent = label;
+    btn.replaceChildren(name);
+    if (line) {
+      const first = document.createElement('span');
+      first.className = 'tpl-line';
+      first.textContent = line.replace(/\s*⋮\s*$/u, '');
+      btn.append(first);
+    }
+    btn.title = btn.dataset.snippet;
+    btn.setAttribute('aria-label', line ? `${label}: ${line}` : label);
+  });
+}
+
+// VN editor pages: templates | draft | tools columns, shared wiring.
 // The editor pane is identical on every page, so it's injected here too;
 // pages carry an empty <section class="pane pane-editor"></section>.
 // `lang` ('ja'/'en') wires up the VNDB Lookup card for pages that carry one
 // (an empty <div class="card vndb-card"></div>); omit it elsewhere.
 function setupEditorPage(lang) {
+  labelTemplateRows();
   document.querySelector('.snippets-card').innerHTML = SNIPPETS_CARD;
   const vndbCard = document.querySelector('.vndb-card');
   if (vndbCard) vndbCard.innerHTML = VNDB_CARD;

@@ -10,9 +10,10 @@
   --line: light-dark(#e7e7ea, #2a2a31);
   color-scheme: light dark;
 }
-[data-accent="nihongo"] { --accent: #ff0f5f; --bg: light-dark(#ffffff, #130410); }
-[data-accent="vn"] { --accent: #ff4141; --bg: light-dark(#ffffff, #130404); }
-[data-accent="blog"] { --accent: light-dark(#4f46e5, #818cf8); --bg: light-dark(#ffffff, #0a0a18); }
+/* Light grounds carry a 3% wash of the accent so the writing column separates from the white side columns. */
+[data-accent="nihongo"] { --accent: #ff0f5f; --bg: light-dark(color-mix(in srgb, #ff0f5f 3%, #fff), #130410); }
+[data-accent="vn"] { --accent: #ff4141; --bg: light-dark(color-mix(in srgb, #ff4141 3%, #fff), #130404); }
+[data-accent="blog"] { --accent: light-dark(#4f46e5, #818cf8); --bg: light-dark(color-mix(in srgb, #4f46e5 7%, #fff), #0a0a18); }
 
 /* Manual theme override; no data-theme = follow system */
 :root[data-theme="light"] { color-scheme: light; }
@@ -32,6 +33,9 @@ body {
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+textarea, input { caret-color: var(--accent); }
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 
 /* Side nav */
 .side-nav {
@@ -79,20 +83,11 @@ body {
 
 /* Workspace (second body column) */
 .workspace { height: 100%; min-width: 0; overflow-y: auto; }
-.workspace.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
-  overflow: hidden;
-}
-.workspace.editor-split {
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  overflow: hidden;
-}
-/* Tools on the right: editor takes the wide left column, snippet rail moves right. */
-.workspace.editor-split.tools-right { grid-template-columns: minmax(0, 1fr) 340px; }
-.tools-right .pane-editor { order: -1; }
-.tools-right .pane-snippets { border-right: 0; border-left: 1px solid var(--line); }
+/* Editors: three columns, one job each. Inputs left, the text being written
+   in the middle (on the tinted page ground), output and tools right (on surface). */
+.workspace.editor-3col, .workspace.gen-3col { display: grid; overflow: hidden; }
+.workspace.editor-3col { grid-template-columns: 280px minmax(0, 1fr) 320px; }
+.workspace.gen-3col { grid-template-columns: 340px minmax(0, 1fr) 380px; }
 .pane { min-width: 0; overflow-y: auto; }
 
 /* Form pane: flat sections divided by hairlines */
@@ -109,9 +104,80 @@ body {
 .stack > * + * { margin-top: 1rem; }
 .stack-tight > * + * { margin-top: 0.6rem; }
 
-/* Snippet rail (VN editor) */
-.pane-snippets { background: var(--surface); border-right: 1px solid var(--line); }
-.pane-snippets .card { padding: 1.1rem 1.25rem 1.25rem; border-bottom: 1px solid var(--line); }
+/* VN side columns: templates (left), VNDB + snippets (right) */
+.pane-templates, .pane-tools { background: var(--surface); }
+.pane-templates { border-right: 1px solid var(--line); padding-bottom: 2rem; }
+.pane-tools { border-left: 1px solid var(--line); }
+.pane-templates .card, .pane-tools .card { padding: 1.1rem 1.25rem 1.25rem; border-bottom: 1px solid var(--line); }
+.pane-templates .card { border-bottom: 0; padding-bottom: 0; }
+.pane-templates .card-head { margin-bottom: 0.75rem; }
+.pane-templates .stack > * + * { margin-top: 1.25rem; }
+.pane-templates .field > label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.pane-templates .snippet-list { gap: 1px; margin: 0 -0.6rem; }
+
+/* Template row: name over its first telling line; full text in the tooltip */
+.tpl {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tpl:hover { background: var(--elevated); }
+.tpl:active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tpl-name { font-size: 0.875rem; font-weight: 700; line-height: 1.35; }
+.tpl-line {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Small snippets: wrap chips */
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--elevated);
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip:active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Generator columns: fields stack in post order; long text gets the middle */
+.gen-3col .pane-form { background: var(--surface); border-right: 1px solid var(--line); }
+.gen-3col .pane-form .card { padding: 1.25rem 1.5rem 1.4rem; }
+.gen-3col .checks.cols-3 { grid-template-columns: 1fr 1fr; row-gap: 0.35rem; }
+.gen-3col .props-row { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+.gen-3col .props-row .field { min-width: 0; }
+.gen-3col .grid-2 { align-items: end; }
+.gen-3col .grid-2 > .field, .gen-3col .grid-2 input, .gen-3col .grid-2 select { min-width: 0; }
+/* JLPT exam round fields only matter once the exam box is ticked. */
+.gen-3col .props-row .field:has(> :disabled) { display: none; }
+/* Right column: inputs take the full width, their button sits under them. */
+.pane-tools .row { flex-wrap: wrap; }
+.pane-tools .row > select, .pane-tools .row > input { flex: 1 1 100%; }
+.gen-3col .props-row .check { padding-bottom: 0.55rem; }
+.pane-writing { display: flex; flex-direction: column; overflow: hidden; }
 
 /* Preview / editor panes: pinned head + foot, scrolling middle */
 .pane-preview, .pane-editor {
@@ -144,7 +210,7 @@ body {
   overflow-y: auto;
   padding: 1.25rem;
 }
-.pane-editor textarea.bare {
+.pane-editor textarea.bare, .pane-writing textarea.bare {
   flex: 1;
   border: 0;
   border-radius: 0;
@@ -152,7 +218,10 @@ body {
   resize: none;
   padding: 1.5rem 2rem;
   font-size: 1.05rem;
+  line-height: 1.7;
 }
+.pane-editor textarea.bare:focus, .pane-writing textarea.bare:focus { background: transparent; }
+.pane-writing textarea.bare.short { flex: 0 0 10rem; border-bottom: 1px solid var(--line); }
 .char-count { color: var(--muted); font-size: 0.875rem; }
 
 /* Forms */
@@ -211,14 +280,21 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
   cursor: pointer;
   text-align: left;
 }
-.btn { background: var(--accent); color: #fff; border: 1px solid var(--accent); text-align: center; }
-.btn:hover { opacity: 0.85; }
+/* Filled button runs a shade deeper than the accent so its white label clears 4.5:1. */
+.btn {
+  --btn-fill: color-mix(in srgb, var(--accent) 78%, #000);
+  background: var(--btn-fill);
+  color: #fff;
+  border: 1px solid var(--btn-fill);
+  text-align: center;
+}
+.btn:hover { --btn-fill: color-mix(in srgb, var(--accent) 66%, #000); }
 .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 .btn-outline:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .btn-quiet { background: transparent; color: var(--muted); border: 1px solid var(--line); text-decoration: none; }
 .btn-quiet:hover { color: var(--ink); background: var(--elevated); }
-.btn-danger { background: transparent; color: #dc2626; border: 1px solid #dc2626; text-align: center; }
-.btn-danger:hover { background: color-mix(in srgb, #dc2626 10%, transparent); }
+.btn-danger { --danger: light-dark(#dc2626, #f87171); background: transparent; color: var(--danger); border: 1px solid var(--danger); text-align: center; }
+.btn-danger:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
 button:disabled { opacity: 0.6; cursor: default; }
 
 .snippet-list { display: grid; gap: 0.5rem; }

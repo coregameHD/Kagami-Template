@@ -10,7 +10,7 @@
 <body>
     <aside class="side-nav"></aside>
 
-    <main class="workspace split">
+    <main class="workspace gen-3col">
         <section class="pane pane-form">
             <div class="card">
                 <div class="card-head"><h2>Post</h2></div>
@@ -19,7 +19,7 @@
                         <label for="title">Title</label>
                         <input type="text" id="title" lang="th">
                     </div>
-                    <div class="grid-3">
+                    <div class="grid-2">
                         <div class="field">
                             <label for="category">Category</label>
                             <select id="category">
@@ -30,7 +30,7 @@
                             </select>
                         </div>
                         <div class="field">
-                            <label for="category2">Category 2 (optional)</label>
+                            <label for="category2">Category 2</label>
                             <select id="category2">
                                 <option value="">None</option>
                                 <option value="General">General</option>
@@ -39,15 +39,11 @@
                                 <option value="Visual Novel">Visual Novel</option>
                             </select>
                         </div>
+                    </div>
+                    <div class="grid-2">
                         <div class="field">
                             <label for="date">Date</label>
                             <input type="date" id="date">
-                        </div>
-                    </div>
-                    <div class="grid-2-1">
-                        <div class="field">
-                            <label for="image">Image (optional, relative to .md file)</label>
-                            <input type="text" id="image" value="./1.jpeg" data-default="./1.jpeg">
                         </div>
                         <div class="field">
                             <label for="status">Status</label>
@@ -57,16 +53,20 @@
                             </select>
                         </div>
                     </div>
+                    <div class="field">
+                        <label for="image">Image (optional, relative to .md file)</label>
+                        <input type="text" id="image" value="./1.jpeg" data-default="./1.jpeg">
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="card">
-                <div class="card-head">
-                    <h2>Body (Markdown)</h2>
-                    <button class="btn-quiet" id="pasteBtn">Paste</button>
-                </div>
-                <textarea id="body" class="bare" lang="th" spellcheck="false" style="min-height: 450px;"></textarea>
+        <section class="pane pane-writing">
+            <div class="pane-head">
+                <h2>Body (Markdown)</h2>
+                <button class="btn-quiet" id="pasteBtn">Paste</button>
             </div>
+            <textarea id="body" class="bare" lang="th" spellcheck="false"></textarea>
         </section>
 
         <aside class="pane pane-preview">

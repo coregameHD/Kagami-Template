@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T16:50:45.816931+00:00",
+  "generatedAt": "2026-12-19T19:50:14.693950+00:00",
   "title": "Design System: Kagami Template",
   "extensions": {
     "colorMeta": {
@@ -8,6 +8,36 @@
         "role": "primary",
         "displayName": "Kagami Slate",
         "canonical": "light-dark(#475569, #94a3b8)",
+        "tonalRamp": [
+          "#22252b",
+          "#373e48",
+          "#4b5767",
+          "#5e6f88",
+          "#8191a7",
+          "#a7b1be",
+          "#ccd0d7",
+          "#f1f2f3"
+        ]
+      },
+      "accent-fill": {
+        "role": "primary",
+        "displayName": "Deep Accent Fill",
+        "canonical": "color-mix(in srgb, var(--accent) 78%, #000)",
+        "tonalRamp": [
+          "#22252b",
+          "#373e48",
+          "#4b5767",
+          "#5e6f88",
+          "#8191a7",
+          "#a7b1be",
+          "#ccd0d7",
+          "#f1f2f3"
+        ]
+      },
+      "accent-fill-hover": {
+        "role": "primary",
+        "displayName": "Deep Accent Fill Hover",
+        "canonical": "color-mix(in srgb, var(--accent) 66%, #000)",
         "tonalRamp": [
           "#22252b",
           "#373e48",
@@ -127,7 +157,7 @@
       "danger-red": {
         "role": "tertiary",
         "displayName": "Alarm Red",
-        "canonical": "#dc2626",
+        "canonical": "light-dark(#dc2626, #f87171)",
         "tonalRamp": [
           "#361616",
           "#602020",
@@ -172,7 +202,7 @@
       "ground-vn": {
         "role": "neutral",
         "displayName": "VN Night Ground",
-        "canonical": "light-dark(#ffffff, #130404)",
+        "canonical": "light-dark(color-mix(in srgb, #ff4141 3%, #fff), #130404)",
         "tonalRamp": [
           "#351818",
           "#5d2323",
@@ -187,7 +217,7 @@
       "ground-nihongo": {
         "role": "neutral",
         "displayName": "Nihongo Night Ground",
-        "canonical": "light-dark(#ffffff, #130410)",
+        "canonical": "light-dark(color-mix(in srgb, #ff0f5f 3%, #fff), #130410)",
         "tonalRamp": [
           "#35182f",
           "#5d2351",
@@ -202,7 +232,7 @@
       "ground-blog": {
         "role": "neutral",
         "displayName": "Blog Night Ground",
-        "canonical": "light-dark(#ffffff, #0a0a18)",
+        "canonical": "light-dark(color-mix(in srgb, #4f46e5 7%, #fff), #0a0a18)",
         "tonalRamp": [
           "#1d1d2f",
           "#2d2d52",
@@ -309,15 +339,23 @@
       },
       "body-editor": {
         "displayName": "Body Editor",
-        "purpose": "The bare full-pane post editor."
+        "purpose": "The bare post editor and the generators' long-text column."
+      },
+      "row-name": {
+        "displayName": "Row Name",
+        "purpose": "The name on a template row."
       },
       "label": {
         "displayName": "Label",
         "purpose": "Field labels, buttons, nav links, counts."
       },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Template row first line (400), snippet chips (500), homepage drafts-left count (700, brand ink)."
+      },
       "group-label": {
         "displayName": "Group Label",
-        "purpose": "Nav group names and homepage group headings, muted, sentence case."
+        "purpose": "Nav group names, homepage group headings and templates-column group labels, muted, sentence case."
       },
       "mono": {
         "displayName": "Mono",
@@ -346,6 +384,33 @@
         "name": "brand-block-hover",
         "value": "color-mix(in srgb, var(--brand) 88%, #000)",
         "purpose": "Homepage brand block on row hover."
+      },
+      {
+        "name": "press-wash",
+        "value": "color-mix(in srgb, var(--accent) 12%, transparent)",
+        "purpose": "Template row and chip press."
+      },
+      {
+        "name": "selection-wash",
+        "value": "color-mix(in srgb, var(--accent) 28%, transparent)",
+        "purpose": "::selection background."
+      }
+    ],
+    "browserSurfaces": {
+      "selection": "::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }",
+      "caret": "textarea, input { caret-color: var(--accent); }",
+      "scrollbars": "* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }"
+    },
+    "workspaceGrids": [
+      {
+        "name": "editor-3col",
+        "value": "280px minmax(0, 1fr) 320px",
+        "purpose": "VN editors: templates | draft | VNDB + snippets."
+      },
+      {
+        "name": "gen-3col",
+        "value": "340px minmax(0, 1fr) 380px",
+        "purpose": "Generators and Blog: fields in post order | long text | preview."
       }
     ]
   },
@@ -356,14 +421,14 @@
       "refersTo": "button-primary",
       "description": "Main action in a pane foot or card (Copy to Clipboard, Insert, Fill Draft).",
       "html": "<button class=\"ds-btn\">Copy to Clipboard</button>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:var(--accent);color:#fff;border:1px solid var(--accent);}.ds-btn:hover{opacity:0.85;}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;--fill:color-mix(in srgb,var(--accent) 78%,#000);background:var(--fill);color:#fff;border:1px solid var(--fill);}.ds-btn:hover{--fill:color-mix(in srgb,var(--accent) 66%,#000);}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary actions: snippet inserts, VNDB fetch, candidate picks.",
-      "html": "<button class=\"ds-btn-outline\">Website</button>",
+      "description": "Secondary actions: lookups, VNDB fetch, candidate picks.",
+      "html": "<button class=\"ds-btn-outline\">Fetch</button>",
       "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn-outline{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:transparent;color:var(--accent);border:1px solid var(--accent);}.ds-btn-outline:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}.ds-btn-outline:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
@@ -380,7 +445,7 @@
       "refersTo": "button-danger",
       "description": "Destructive action only (Clear Draft).",
       "html": "<button class=\"ds-btn-danger\">Clear Draft</button>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn-danger{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:transparent;color:#dc2626;border:1px solid #dc2626;}.ds-btn-danger:hover{background:color-mix(in srgb,#dc2626 10%,transparent);}.ds-btn-danger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn-danger{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:transparent;--danger:light-dark(#dc2626,#f87171);color:var(--danger);border:1px solid var(--danger);}.ds-btn-danger:hover{background:color-mix(in srgb,var(--danger) 10%,transparent);}.ds-btn-danger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Text Field",
@@ -389,6 +454,22 @@
       "description": "Labelled text input; elevated fill, accent border on focus.",
       "html": "<div class=\"ds-field\"><label for=\"ds-jt\">Japanese Text</label><input id=\"ds-jt\" class=\"ds-input\" type=\"text\" placeholder=\"Type here\"></div>",
       "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-field label{display:block;font-size:0.875rem;font-weight:500;color:var(--muted);margin-bottom:0.25rem;}.ds-input{width:100%;box-sizing:border-box;padding:0.45rem 0.7rem;border:1px solid var(--line);border-radius:8px;background:var(--elevated);color:var(--ink);font:inherit;}.ds-input::placeholder{color:var(--muted);}.ds-input:focus{border-color:var(--accent);background:var(--surface);outline:none;}"
+    },
+    {
+      "name": "Template Row",
+      "kind": "custom",
+      "refersTo": "template-row",
+      "description": "Quiet list row in the VN templates column: name over its first telling line, full template text as tooltip.",
+      "html": "<div class=\"ds-col\"><span class=\"ds-glabel\">News</span><button class=\"ds-tpl\" title=\"Full template text\"><span class=\"ds-tpl-name\">Announcement</span><span class=\"ds-tpl-line\">The game is now available on Steam</span></button><button class=\"ds-tpl\" title=\"Full template text\"><span class=\"ds-tpl-name\">Update</span><span class=\"ds-tpl-line\">Release Date · Website</span></button></div>",
+      "css": ":host{--bg:light-dark(color-mix(in srgb,#ff4141 3%,#fff),#130404);--accent:#ff4141;--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-col{background:var(--surface);width:280px;padding:1rem 1.25rem;display:grid;gap:1px;}.ds-glabel{font-size:0.75rem;font-weight:700;color:var(--muted);margin-bottom:0.2rem;padding:0 0.6rem;}.ds-tpl{display:grid;gap:1px;width:100%;min-width:0;padding:0.45rem 0.6rem;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;}.ds-tpl:hover{background:var(--elevated);}.ds-tpl:active{background:color-mix(in srgb,var(--accent) 12%,transparent);}.ds-tpl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.ds-tpl-name{font-size:0.875rem;font-weight:700;line-height:1.35;}.ds-tpl-line{font-size:0.8125rem;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}"
+    },
+    {
+      "name": "Snippet Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Wrap-chips for small one-line snippets (links, date, note) in the tools column.",
+      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip\">Website</button><button class=\"ds-chip\">X (Twitter)</button><button class=\"ds-chip\">Youtube</button><button class=\"ds-chip\">Steam</button><button class=\"ds-chip\">Source</button></div>",
+      "css": ":host{--bg:light-dark(color-mix(in srgb,#ff4141 3%,#fff),#130404);--accent:#ff4141;--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-chip-row{display:flex;flex-wrap:wrap;gap:0.4rem;max-width:280px;}.ds-chip{font:inherit;font-size:0.8125rem;font-weight:500;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--elevated);color:var(--ink);cursor:pointer;}.ds-chip:hover{border-color:var(--accent);color:var(--accent);}.ds-chip:active{background:color-mix(in srgb,var(--accent) 12%,transparent);}.ds-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Side Nav",
@@ -425,11 +506,11 @@
   ],
   "narrative": {
     "northStar": "The Quiet Workbench",
-    "overview": "A single-owner desktop workspace, not a webpage. A fixed 232px side nav sits beside a work area split into panes; every surface is a flat sheet of the neutral frame, divided by hairlines, with the controls always in view. The chrome is deliberately quiet (slate, grey ink, thin lines) so the content, the post being drafted and the two page brands, can be loud.\n\nThe site holds two worlds and a utility: Visual Novel red, Nihongo pink, and Blog indigo. A page declares its world once with `data-accent` on `<html>`, and that single attribute re-tints the accent, the focus ring, the active nav link, checkboxes, and the dark-mode ground. The homepage is the one place all three worlds appear side by side, as solid colour blocks heading the rows of a tool directory.\n\nDensity is moderate and calm: Noto Sans throughout (with Thai Looped and JP fallbacks), heavy 800-weight headings with tight tracking, 14px labels, 8px corners on controls. There are no shadows and no motion anywhere; state changes are instant colour and background swaps.",
+    "overview": "A single-owner desktop workspace, not a webpage. A fixed 232px side nav sits beside a work area split into columns, one job per column; every surface is a flat sheet of the neutral frame, divided by hairlines, with the controls always in view. The chrome is deliberately quiet (slate, grey ink, thin lines) so the content, the post being drafted and the two page brands, can be loud.\n\nThe site holds two worlds and a utility: Visual Novel red, Nihongo pink, and Blog indigo. A page declares its world once with `data-accent` on `<html>`, and that single attribute re-tints the accent, the focus ring, the active nav link, checkboxes, the selection and caret, and the ground in both themes. The homepage is the one place all three worlds appear side by side, as solid colour blocks heading the rows of a tool directory.\n\nDensity is moderate and calm: Noto Sans throughout (with Thai Looped and JP fallbacks), heavy 800-weight headings with tight tracking, 14px labels, 8px corners on controls. There are no shadows and no motion anywhere; state changes are instant colour and background swaps.",
     "keyCharacteristics": [
-      "Fixed side nav plus split panes, desktop-only (1280x720 and up), no media queries.",
+      "Fixed side nav plus three-column workspaces (inputs, the text being written, output and tools), desktop-only (1280x720 and up), no media queries.",
       "One structural accent set per page by `data-accent`; light and dark via `light-dark()`.",
-      "Flat surfaces separated by 1px hairlines; tonal steps (ground, surface, elevated) instead of elevation.",
+      "Flat surfaces separated by 1px hairlines; tonal steps (ground, surface, elevated) instead of elevation, with the writing column on the tinted ground between surface side columns.",
       "Heavy, tight headings over quiet grey labels.",
       "Brand colour appears as solid square blocks on the homepage, and as accent elsewhere.",
       "No animation, no transitions, no dependencies."
@@ -448,6 +529,16 @@
       {
         "name": "The Tinted Night Rule",
         "body": "In dark mode the ground takes a faint cast of the page's world (#130404 for VN, #130410 for Nihongo, #0a0a18 for Blog); surfaces and lines stay neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Alternating Column Rule",
+        "body": "In an editor the writing column sits on the world-tinted ground and the side columns sit on neutral surface, so the columns separate by tone in both themes. On any page that declares a world the light ground is an accent wash over white, never pure white; each accent's wash strength is tuned until it is visible against white (3% VN and Nihongo, 7% Blog).",
+        "section": "colors"
+      },
+      {
+        "name": "The Deep Fill Rule",
+        "body": "A filled button never uses the raw accent behind white text; it uses accent-fill. The raw accent stays for outlines, text, rings and washes.",
         "section": "colors"
       },
       {
@@ -476,6 +567,8 @@
       "**Do** divide regions with a single 1px `var(--line)` hairline and use ground, surface and elevated for depth.",
       "**Do** keep headings 800 weight with -0.01em to -0.02em tracking, and labels at 0.875rem/500 in muted.",
       "**Do** keep actions pinned in a pane head or foot so they never scroll away.",
+      "**Do** give every editor three columns with one job each, the writing column on the tinted ground and the side columns on surface.",
+      "**Do** list templates as quiet name-plus-first-line rows and small snippets as chips.",
       "**Do** use `--brand` only as a block fill with white large bold text, and `--brand-ink` for any small coloured text.",
       "**Do** tag every Thai run `lang=\"th\"` and every Japanese run `lang=\"ja\"`."
     ],
@@ -483,6 +576,7 @@
       "**Don't** add box-shadows, transitions or animation; state changes are instant.",
       "**Don't** hardcode an accent hex outside `style.css`.",
       "**Don't** wrap work-pane sections in outlined or rounded cards; boxed cards belong to doc pages only.",
+      "**Don't** put white text on the raw accent; filled buttons use the deep accent fill.",
       "**Don't** set small text in a raw brand block colour on the page ground.",
       "**Don't** add eyebrow or kicker labels, hero metrics or identical icon-card grids.",
       "**Don't** add glyph or emoji icons to interface chrome (post template text is exempt; it is output, not UI)."

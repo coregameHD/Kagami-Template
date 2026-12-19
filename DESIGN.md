@@ -10,12 +10,14 @@ colors:
   blog-indigo: "light-dark(#4f46e5, #818cf8)"
   blog-indigo-block: "#4f46e5"
   blog-indigo-ink: "light-dark(#4f46e5, #a5b4fc)"
-  danger-red: "#dc2626"
+  danger-red: "light-dark(#dc2626, #f87171)"
+  accent-fill: "color-mix(in srgb, var(--accent) 78%, #000)"
+  accent-fill-hover: "color-mix(in srgb, var(--accent) 66%, #000)"
   on-brand-white: "#ffffff"
   ground: "light-dark(#ffffff, #0c0c0f)"
-  ground-vn: "light-dark(#ffffff, #130404)"
-  ground-nihongo: "light-dark(#ffffff, #130410)"
-  ground-blog: "light-dark(#ffffff, #0a0a18)"
+  ground-vn: "light-dark(color-mix(in srgb, #ff4141 3%, #fff), #130404)"
+  ground-nihongo: "light-dark(color-mix(in srgb, #ff0f5f 3%, #fff), #130410)"
+  ground-blog: "light-dark(color-mix(in srgb, #4f46e5 7%, #fff), #0a0a18)"
   surface: "light-dark(#ffffff, #141418)"
   elevated: "light-dark(#fafafa, #1b1b21)"
   ink: "light-dark(#333333, #ededf0)"
@@ -47,11 +49,21 @@ typography:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
     fontSize: "1.05rem"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.7
+  row-name:
+    fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 700
+    lineHeight: 1.35
   label:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
+  caption:
+    fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.4
   group-label:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
     fontSize: "0.75rem"
@@ -75,11 +87,13 @@ spacing:
   page-x: "4rem"
 components:
   button-primary:
-    backgroundColor: "{colors.accent-slate}"
+    backgroundColor: "{colors.accent-fill}"
     textColor: "{colors.on-brand-white}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "6px 12px"
+  button-primary-hover:
+    backgroundColor: "{colors.accent-fill-hover}"
   button-outline:
     backgroundColor: "transparent"
     textColor: "{colors.accent-slate}"
@@ -119,6 +133,25 @@ components:
     backgroundColor: "{colors.elevated}"
     textColor: "{colors.ink}"
   nav-link-active:
+    textColor: "{colors.accent-slate}"
+  template-row:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.row-name}"
+    rounded: "{rounded.md}"
+    padding: "0.45rem 0.6rem"
+  template-row-hover:
+    backgroundColor: "{colors.elevated}"
+  template-row-line:
+    textColor: "{colors.muted}"
+    typography: "{typography.caption}"
+  chip:
+    backgroundColor: "{colors.elevated}"
+    textColor: "{colors.ink}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.md}"
+    padding: "4px 10px"
+  chip-hover:
     textColor: "{colors.accent-slate}"
   side-nav:
     backgroundColor: "{colors.surface}"
@@ -167,16 +200,16 @@ components:
 
 **Creative North Star: "The Quiet Workbench"**
 
-A single-owner desktop workspace, not a webpage. A fixed 232px side nav sits beside a work area split into panes; every surface is a flat sheet of the neutral frame, divided by hairlines, with the controls always in view. The chrome is deliberately quiet (slate, grey ink, thin lines) so the content, the post being drafted and the two page brands, can be loud.
+A single-owner desktop workspace, not a webpage. A fixed 232px side nav sits beside a work area split into columns, one job per column; every surface is a flat sheet of the neutral frame, divided by hairlines, with the controls always in view. The chrome is deliberately quiet (slate, grey ink, thin lines) so the content, the post being drafted and the two page brands, can be loud.
 
-The site holds two worlds and a utility: Visual Novel red, Nihongo pink, and Blog indigo. A page declares its world once with `data-accent` on `<html>`, and that single attribute re-tints the accent, the focus ring, the active nav link, checkboxes, and the dark-mode ground. The homepage is the one place all three worlds appear side by side, as solid colour blocks heading the rows of a tool directory.
+The site holds two worlds and a utility: Visual Novel red, Nihongo pink, and Blog indigo. A page declares its world once with `data-accent` on `<html>`, and that single attribute re-tints the accent, the focus ring, the active nav link, checkboxes, the selection and caret, and the ground in both themes. The homepage is the one place all three worlds appear side by side, as solid colour blocks heading the rows of a tool directory.
 
 Density is moderate and calm: Noto Sans throughout (with Thai Looped and JP fallbacks), heavy 800-weight headings with tight tracking, 14px labels, 8px corners on controls. There are no shadows and no motion anywhere; state changes are instant colour and background swaps.
 
 **Key Characteristics:**
-- Fixed side nav plus split panes, desktop-only (1280x720 and up), no media queries.
+- Fixed side nav plus three-column workspaces (inputs, the text being written, output and tools), desktop-only (1280x720 and up), no media queries.
 - One structural accent set per page by `data-accent`; light and dark via `light-dark()`.
-- Flat surfaces separated by 1px hairlines; tonal steps (ground, surface, elevated) instead of elevation.
+- Flat surfaces separated by 1px hairlines; tonal steps (ground, surface, elevated) instead of elevation, with the writing column on the tinted ground between surface side columns.
 - Heavy, tight headings over quiet grey labels.
 - Brand colour appears as solid square blocks on the homepage, and as accent elsewhere.
 - No animation, no transitions, no dependencies.
@@ -187,6 +220,7 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 
 ### Primary
 - **Kagami Slate** (accent-slate): the default accent when a page declares no world (the homepage). Drives focus rings, primary buttons and the active nav link.
+- **Deep Accent Fill** (accent-fill, hover accent-fill-hover): the page accent mixed toward black (78%, 66% on hover) so a filled button's white label clears 4.5:1 on every world colour. Filled buttons only; outlines, links and washes keep the raw accent.
 - **Visual Novel Red** (vn-red): the VN world's accent and its homepage block fill. Pages under `/visualnovel/` set `data-accent="vn"`.
 - **Nihongo Pink** (nihongo-pink): the Nihongo world's accent and block fill. Pages under `/nihongo/` set `data-accent="nihongo"`.
 
@@ -195,11 +229,11 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 
 ### Tertiary
 - **Brand Ink tones** (vn-red-ink, nihongo-pink-ink, blog-indigo-ink): the same hues tuned for small text on the page ground, darker in light mode and lighter in dark. Used only for the homepage's Resume action.
-- **Alarm Red** (danger-red): destructive actions only (Clear Draft).
+- **Alarm Red** (danger-red): destructive actions only (Clear Draft); lightened in dark mode so it reads on the dark ground.
 
 ### Neutral
-- **Ground** (ground): the page background. In dark mode each world tints it with a trace of its hue (ground-vn, ground-nihongo, ground-blog); light mode stays pure white.
-- **Surface** (surface): side nav, snippet rail, and preview pane.
+- **Ground** (ground): the page background and the editors' writing column. Each world tints it with a trace of its hue in both themes (ground-vn, ground-nihongo, ground-blog). In light mode the wash over white is set per accent: 3% for VN red and Nihongo pink, 7% for Blog indigo, which disappears against white at 3%. In dark mode it is a dark cast. The homepage, with no world, stays pure white in light mode.
+- **Surface** (surface): side nav and the editors' side columns (templates, tools, generator fields, preview).
 - **Elevated** (elevated): input fill, code blocks, and the hover wash on nav links, quiet buttons and directory rows.
 - **Ink** (ink): body text and headings.
 - **Muted** (muted): labels, group labels, secondary text, empty directory rows.
@@ -212,6 +246,10 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 **The Block and Ink Rule.** A brand colour fills a block (`--brand`) and carries white text only at large bold sizes. Small coloured text on the page ground uses the tuned ink tone (`--brand-ink`), never the raw block colour.
 
 **The Tinted Night Rule.** In dark mode the ground takes a faint cast of the page's world (#130404 for VN, #130410 for Nihongo, #0a0a18 for Blog); surfaces and lines stay neutral.
+
+**The Alternating Column Rule.** In an editor the writing column sits on the world-tinted ground and the side columns sit on neutral surface, so the columns separate by tone in both themes. On any page that declares a world the light ground is an accent wash over white, never pure white; each accent's wash strength is tuned until it is visible against white (3% VN and Nihongo, 7% Blog).
+
+**The Deep Fill Rule.** A filled button never uses the raw accent behind white text; it uses accent-fill. The raw accent stays for outlines, text, rings and washes.
 
 ## Typography
 
@@ -226,9 +264,11 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 - **Title Block** (800, 1.2rem, -0.01em): tool names inside homepage brand blocks, white on brand colour.
 - **Headline** (800, 0.95rem, -0.01em): section and pane headings (form section heads, pane heads, doc card heads).
 - **Body** (400, 1rem, 1.5): default reading text; directory row content sits at 0.9375rem; doc pages cap at 840px.
-- **Body Editor** (400, 1.05rem, 1.5): the bare full-pane post editor.
+- **Body Editor** (400, 1.05rem, 1.7): the bare post editor and the generators' long-text column, padded 1.5rem by 2rem.
+- **Row Name** (700, 0.875rem, 1.35): the name on a template row.
 - **Label** (500, 0.875rem): field labels (muted), buttons, nav links, character counts.
-- **Group Label** (700, 0.75rem, muted, sentence case): nav group names and homepage group headings.
+- **Caption** (0.8125rem, 1.4): the step between label and group label. A template row's muted first line (400), snippet chips (500), and the homepage's drafts-left count (700, in brand ink).
+- **Group Label** (700, 0.75rem, muted, sentence case): nav group names, homepage group headings, and the group labels in the templates column.
 
 ### Named Rules
 **The Heavy Name Rule.** Anything that names a page, a section or a tool is 800 weight with negative tracking; nothing else is bold except the active nav link and a live Resume action.
@@ -239,9 +279,11 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 
 The body is a two-column grid: a 232px side nav and a fluid workspace, with the viewport locked (`overflow: hidden`) and each pane scrolling on its own. Workspace modes:
 
-- **Split** (forms): a fluid form pane plus a 420px preview pane on the right.
-- **Editor split** (VN editors): a 340px snippet rail plus a fluid editor; `tools-right` swaps the rail to the right.
+- **Editor three-column** (VN editors): templates 280px | draft fluid | tools 320px. Left lists the templates by group; the middle is the bare Post Draft with a pinned head (character count) and foot (Clear, Copy); the right holds VNDB Lookup (on the Japanese and English pages) then Snippets.
+- **Generator three-column** (Nihongo generators and Blog): fields 340px | long text fluid | preview 380px. Fields stack top to bottom in the order the post reads; the middle holds the long text (a fixed 10rem short field above it where a page needs one, hairline beneath); the right is the Preview with actions pinned.
 - **Doc / home pane** (guides and the homepage): a single scrolling column padded 3.5rem top, 4rem sides, 5rem bottom. Doc pages cap at 840px, the homepage directory at 1080px.
+
+In both, the middle column sits on ground and the side columns on surface, each divided by a hairline; every column scrolls on its own. Inputs in the tools column take full width with their button wrapping beneath; generator sections pad 1.25rem 1.5rem 1.4rem, tools and template sections 1.1rem 1.25rem.
 
 Panes with output pin a head and a foot (0.85rem by 1.25rem padding, hairline-separated) around a scrolling middle, so Copy and Clear are always visible. Form sections pad 1.4rem 2rem 1.6rem and stack with 1rem rhythm (0.6rem tight). Field grids use a 0.75rem gutter in 2, 3 and 2:1 columns.
 
@@ -249,7 +291,7 @@ The homepage directory groups rows by world with 2.25rem between groups; each ro
 
 ## Elevation & Depth
 
-Fully flat. There is no `box-shadow` anywhere in the system. Depth comes from three tonal steps (ground, surface, elevated) and 1px hairlines; the preview pane and side nav read as separate only because they sit on surface with a border between.
+Fully flat. There is no `box-shadow` anywhere in the system. Depth comes from three tonal steps (ground, surface, elevated) and 1px hairlines; the side nav and the editors' side columns read as separate only because they sit on surface beside the tinted ground, with a border between.
 
 ### Named Rules
 **The Hairline Rule.** Regions are divided by a single 1px `--line` rule, never by shadow. Form sections and directory rows are open, line-separated strips; only doc-page cards are fully outlined boxes.
@@ -258,23 +300,36 @@ Fully flat. There is no `box-shadow` anywhere in the system. Depth comes from th
 
 ## Shapes
 
-Controls (buttons, inputs, nav links, code blocks) use gently rounded 8px corners; doc-page cards round slightly more at 10px. Homepage brand blocks are square-cornered solid fills that run the full height of their row. Borders are always 1px. The focus ring is a 2px accent outline offset 2px (inset 2px on directory rows so it stays inside the row).
+Controls (buttons, inputs, nav links, code blocks) use gently rounded 8px corners; doc-page cards round slightly more at 10px. Homepage brand blocks are square-cornered solid fills that run the full height of their row. Borders are always 1px. Scrollbars are thin, a hairline-coloured thumb on a transparent track. The focus ring is a 2px accent outline offset 2px (inset 2px on directory rows so it stays inside the row).
 
 ## Components
 
 ### Buttons
 Small, flat and outlined; never shadowed.
 - **Shape:** gently rounded (8px), 6px by 12px padding, 0.875rem weight 500.
-- **Primary:** accent fill, white text, accent border; hover drops opacity to 0.85.
-- **Outline:** transparent with accent text and border; hover adds a 10% accent wash. Used for snippet inserts and fetches.
+- **Primary:** deep accent fill (accent-fill) with matching border and white text; hover deepens to accent-fill-hover. Copy, Insert, Fill Draft.
+- **Outline:** transparent with accent text and border; hover adds a 10% accent wash. Used for lookups, fetches and VNDB candidate picks.
 - **Quiet:** transparent, muted text, hairline border; hover goes to ink on elevated. Used for secondary chrome such as the theme toggle.
-- **Danger:** transparent, alarm-red text and border; hover adds a 10% red wash. Clear Draft only.
+- **Danger:** transparent, alarm-red text and border (lighter in dark mode); hover adds a 10% red wash. Clear Draft only.
 - **Disabled:** 0.6 opacity, default cursor.
 
 ### Inputs / Fields
+- **Caret and selection:** the text caret is accent; selected text sits on a 28% accent wash.
+- **Conditional fields:** a field that only applies once a checkbox is ticked (the JLPT exam round in a generator's properties row) is hidden while disabled, not shown greyed out.
 - **Style:** elevated fill, 1px hairline border, 8px radius, 0.45rem by 0.7rem padding; labels sit above in muted 0.875rem.
 - **Focus:** border turns accent and fill lifts to surface; no glow.
 - **Disabled:** 0.45 opacity. Checkboxes and radios are native, tinted with `accent-color`.
+
+### Template Row
+The VN templates column is a quiet list, not a wall of buttons. Each row is a borderless full-width button: the template name in Row Name type over one muted Caption line, truncated with an ellipsis.
+- **The line:** the template's first telling line, skipping its 【…】 header, placeholder-only lines and link or date slots. With no telling line it lists the slots the template sets up (joined with " · "), and failing that it shows the header, so same-named rows still differ.
+- **Tooltip:** the full template text, so a row can be checked before it is inserted.
+- **States:** hover washes to elevated; press shows a 12% accent wash. Rows sit 1px apart under muted group labels.
+
+### Chips
+Small one-line snippets (links, release date, note) as wrap-chips in a row with 0.4rem gaps.
+- **Style:** elevated fill, hairline border, 8px radius, 4px by 10px padding, Caption type at 500 in ink.
+- **States:** hover turns border and text accent; press shows a 12% accent wash.
 
 ### Form Sections
 Open strips in the form pane: heavy 0.95rem heading row, fields stacked at 1rem, hairline beneath. No card boxes in work panes.
@@ -313,6 +368,8 @@ The homepage's tool directory. Each world's group sets two variables on its sect
 - **Do** divide regions with a single 1px `var(--line)` hairline and use ground, surface and elevated for depth.
 - **Do** keep headings 800 weight with -0.01em to -0.02em tracking, and labels at 0.875rem/500 in muted.
 - **Do** keep actions pinned in a pane head or foot so they never scroll away.
+- **Do** give every editor three columns with one job each, the writing column on the tinted ground and the side columns on surface.
+- **Do** list templates as quiet name-plus-first-line rows and small snippets as chips.
 - **Do** use `--brand` only as a block fill with white large bold text, and `--brand-ink` for any small coloured text.
 - **Do** tag every Thai run `lang="th"` and every Japanese run `lang="ja"`.
 
@@ -320,6 +377,7 @@ The homepage's tool directory. Each world's group sets two variables on its sect
 - **Don't** add box-shadows, transitions or animation; state changes are instant.
 - **Don't** hardcode an accent hex outside `style.css`.
 - **Don't** wrap work-pane sections in outlined or rounded cards; boxed cards belong to doc pages only.
+- **Don't** put white text on the raw accent; filled buttons use the deep accent fill.
 - **Don't** set small text in a raw brand block colour on the page ground.
 - **Don't** add eyebrow or kicker labels, hero metrics or identical icon-card grids.
 - **Don't** add glyph or emoji icons to interface chrome (post template text is exempt; it is output, not UI).
