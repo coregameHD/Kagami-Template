@@ -45,8 +45,8 @@ async function copyText(btn, text) {
     const brands = { vn: 'Visual Novel', nihongo: 'Nihongo', blog: 'Blog' };
     const brand = brands[document.documentElement.dataset.accent] || 'Template';
     const path = location.pathname.replace(/\/$/, '') || '/';
-    // Two levels: three sections, the current page's section open. Exclusive
-    // <details name> keeps one open at a time without any script.
+    // Two levels: three sections, all open on every load. Each can still be
+    // folded by hand for the visit; nothing is remembered.
     const sections = [
       { world: 'vn', name: 'Visual Novel', tools: [
         ['/visualnovel/japanese', 'Japanese'],
@@ -65,12 +65,11 @@ async function copyText(btn, text) {
       ] },
     ];
     const section = (s) => {
-      const here = s.tools.some(([href]) => href === path);
       const links = s.tools.map(([href, label]) => href === path
         ? `<a href="${href}" class="active" aria-current="page">${label}</a>`
         : `<a href="${href}">${label}</a>`).join('');
       return `
-        <details class="nav-sec" name="nav-sec" data-world="${s.world}"${here ? ' open' : ''}>
+        <details class="nav-sec" data-world="${s.world}" open>
             <summary><span class="nav-swatch" aria-hidden="true"></span>${s.name}<span class="nav-count">${s.tools.length}</span></summary>
             <div class="nav-tools"${s.lang ? ` lang="${s.lang}"` : ''}>${links}</div>
         </details>`;

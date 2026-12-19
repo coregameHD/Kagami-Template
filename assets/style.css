@@ -39,8 +39,7 @@ textarea, input { caret-color: var(--accent); }
 
 /* Side nav: a two-level picker on its own neutral layer, a step below --surface,
    so it never merges with an editor's surface-toned first column.
-   Three section rows; only one opens at a time (exclusive <details>), and the
-   current page's section opens on load. */
+   Three section rows, all open on load; each folds by hand. */
 .side-nav {
   --rail: light-dark(#f3f3f5, #0f0f12);
   /* Muted runs a step darker on the rail so it still clears 4.5:1. */
