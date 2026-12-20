@@ -57,7 +57,7 @@ nihongo/*.html          Nihongo generators (one page per post type)
 blog/index.html         Blog post generator
 blog/publish.html       Publish guide (D1/R2 commands)
 api/jisho.js            Vercel function: CORS proxy for the Jisho dictionary API
-api/price.js            Vercel function: today's Steam price in THB via IsThereAnyDeal
+api/price.js            Vercel function: today's Steam price in THB from Steam's Thai store
 assets/style.css        All styling (kagamiX design tokens)
 assets/app.js           Shared code: side nav, theme toggle, autosave, snippets,
                         kana→romaji, Jisho lookup, generator/editor wiring
@@ -72,7 +72,7 @@ Each generator page contains only its own `build()` function returning the post 
 
 `api/jisho.js` exists because jisho.org sends no CORS headers, so the browser can't call it directly. It proxies `/api/jisho?keyword=食べる` to the Jisho word-search API and caches the response at the edge for a day.
 
-`api/price.js` backs the Steam price on `/visualnovel/english`: after a VNDB lookup finds a Steam link, the page calls `/api/price?appid=…`, which looks the game up on IsThereAnyDeal and returns the current Steam price for Thailand (`country=TH`, shop 61). It fills the `💰 ราคา ⋮` line of the วางจำหน่ายเกม template with the price, discount % and sale end date, or with just the price when the game isn't on sale. It needs an IsThereAnyDeal API key (free, from isthereanydeal.com → Settings → API) in the `ITAD_API_KEY` environment variable on Vercel. Without it the lookup still works and the price just shows as unavailable.
+`api/price.js` backs the Steam price on `/visualnovel/english`: after a VNDB lookup finds a Steam link, the page calls `/api/price?appid=…`, which asks Steam's store API for the Thai price (`cc=th`, always THB) and reads the sale end date from the store page. It fills the `💰 ราคา ⋮` line of the วางจำหน่ายเกม template with the price, discount % and the last full day of the sale (Thai time), or with just the price when the game isn't on sale. No API key needed. IsThereAnyDeal was tried first, but it has no Thai Steam prices and answers `country=TH` in USD.
 
 ## Run locally
 

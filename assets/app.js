@@ -390,14 +390,17 @@ function vndbData(vn, release) {
   };
 }
 
-// Steam price (THB) from /api/price — an IsThereAnyDeal proxy. Amounts get
+// Steam price (THB) from /api/price — Steam's Thai store. Amounts get
 // thousands separators and keep satang only when there are any (529, 1,299.50).
 const formatBaht = (n) => n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
-// Sale end as house-format DD/MM/YYYY, in Thai time.
+// Sale end as house-format DD/MM/YYYY: the last full day of the sale in Thai
+// time. Steam sales end at 10:00 Pacific — about 01:00 the next morning in
+// Thailand — so shift back 12h first, or "จนถึงวันที่" would name a day the
+// sale is already over on.
 function formatExpiry(iso) {
   if (!iso) return '';
-  const d = new Date(iso);
+  const d = new Date(new Date(iso).getTime() - 12 * 3600 * 1000);
   if (Number.isNaN(d.getTime())) return '';
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Bangkok', day: '2-digit', month: '2-digit', year: 'numeric',

@@ -1,22 +1,33 @@
-// Today's Steam price in Thai Baht, via the IsThereAnyDeal API
-// (docs.isthereanydeal.com). Needs an ITAD API key in the ITAD_API_KEY env var
-// (Vercel project settings → Environment Variables); the key stays server-side.
+// Today's Steam price in Thai Baht, straight from Steam's Thai store.
+//
+// IsThereAnyDeal was tried first, but it doesn't track Steam's Thai region and
+// silently answers country=TH in USD — so the price comes from Steam itself
+// (cc=th pins the store to Thailand and THB). No API key needed.
 //
 // Usage:
-//   /api/price?appid=1290  -> { price, regular, cut, currency, expiry, url }
-//     price/regular are numbers in `currency` (THB), cut is the discount
-//     percent (0 when not on sale), expiry is an ISO timestamp or null.
-const ITAD = 'https://api.isthereanydeal.com';
-const STEAM_SHOP_ID = 61;
+//   /api/price?appid=292030  -> { price, regular, cut, currency, expiry, url }
+//     price/regular are numbers in THB, cut is the discount percent (0 when
+//     not on sale), expiry is an ISO timestamp of the sale end or null.
+const STORE = 'https://store.steampowered.com';
+// Past the age gate, so mature VNs serve their store page too.
+const STORE_COOKIES = 'birthtime=0; lastagecheckage=1-0-1990; wants_mature_content=1';
 
-async function itad(path, init = {}) {
-  const res = await fetch(`${ITAD}${path}`, {
-    ...init,
-    headers: { 'ITAD-API-Key': process.env.ITAD_API_KEY, Accept: 'application/json', ...init.headers },
-  });
-  const data = await res.json().catch(() => null);
-  if (!res.ok) throw Object.assign(new Error(data?.reason_phrase || `ITAD answered ${res.status}`), { status: 502 });
-  return data;
+// appdetails has the price but not when a sale ends; the store page embeds
+// each package's active discounts with a unix `discount_end_date`. Pick the
+// discount whose amount matches the headline price cut (the page can list
+// several editions), else the first one. Best-effort: null on any miss.
+async function saleEnd(appid, discountAmount) {
+  try {
+    const res = await fetch(`${STORE}/app/${appid}/?cc=th&l=english`, { headers: { Cookie: STORE_COOKIES } });
+    if (!res.ok) return null;
+    const html = (await res.text()).replace(/&quot;/g, '"');
+    const discounts = [...html.matchAll(/"discount_amount":"?(\d+)"?[^}]*?"discount_end_date":(\d+)/g)]
+      .map((m) => ({ amount: Number(m[1]), end: Number(m[2]) }));
+    const hit = discounts.find((d) => d.amount === discountAmount) || discounts[0];
+    return hit ? new Date(hit.end * 1000).toISOString() : null;
+  } catch {
+    return null;
+  }
 }
 
 module.exports = async (req, res) => {
@@ -25,40 +36,37 @@ module.exports = async (req, res) => {
     res.status(400).json({ error: 'appid (Steam app number) required' });
     return;
   }
-  if (!process.env.ITAD_API_KEY) {
-    res.status(500).json({ error: 'ITAD_API_KEY is not set on the server' });
-    return;
-  }
 
   try {
-    const lookup = await itad(`/games/lookup/v1?appid=${appid}`);
-    if (!lookup?.found) {
-      res.status(404).json({ error: 'Not found on IsThereAnyDeal' });
+    const upstream = await fetch(`${STORE}/api/appdetails?appids=${appid}&cc=th&filters=price_overview`);
+    if (!upstream.ok) throw new Error(`Steam answered ${upstream.status}`);
+    const entry = (await upstream.json())?.[appid];
+    if (!entry?.success) {
+      res.status(404).json({ error: 'Not found on the Thai Steam store' });
       return;
     }
+    const p = entry.data?.price_overview;
+    // Free games and unreleased/not-for-sale ones carry no price_overview.
+    if (!p) {
+      res.status(404).json({ error: 'No Thai Steam price (free or not on sale yet)' });
+      return;
+    }
+    if (p.currency !== 'THB') throw new Error(`Steam answered in ${p.currency}, not THB`);
 
-    const prices = await itad(`/games/prices/v3?country=TH&shops=${STEAM_SHOP_ID}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify([lookup.game.id]),
-    });
-    const deal = prices?.[0]?.deals?.find((d) => d.shop?.id === STEAM_SHOP_ID);
-    if (!deal) {
-      res.status(404).json({ error: 'No Steam price in Thailand' });
-      return;
-    }
+    const cut = p.discount_percent || 0;
+    const expiry = cut ? await saleEnd(appid, p.initial - p.final) : null;
 
     // Prices move with sales; half an hour is fresh enough for a post.
     res.setHeader('Cache-Control', 's-maxage=1800');
     res.status(200).json({
-      price: deal.price.amount,
-      regular: deal.regular.amount,
-      cut: deal.cut || 0,
-      currency: deal.price.currency,
-      expiry: deal.expiry || null,
-      url: deal.url,
+      price: p.final / 100,
+      regular: p.initial / 100,
+      cut,
+      currency: p.currency,
+      expiry,
+      url: `${STORE}/app/${appid}/`,
     });
   } catch (err) {
-    res.status(err.status || 502).json({ error: 'Failed to reach IsThereAnyDeal', detail: err.message });
+    res.status(502).json({ error: 'Failed to reach Steam', detail: err.message });
   }
 };
