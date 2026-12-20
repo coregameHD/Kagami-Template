@@ -57,6 +57,7 @@ nihongo/*.html          Nihongo generators (one page per post type)
 blog/index.html         Blog post generator
 blog/publish.html       Publish guide (D1/R2 commands)
 api/jisho.js            Vercel function: CORS proxy for the Jisho dictionary API
+api/price.js            Vercel function: today's Steam price in THB via IsThereAnyDeal
 assets/style.css        All styling (kagamiX design tokens)
 assets/app.js           Shared code: side nav, theme toggle, autosave, snippets,
                         kana→romaji, Jisho lookup, generator/editor wiring
@@ -70,6 +71,8 @@ Each generator page contains only its own `build()` function returning the post 
 - The three VN editor pages share `setupEditorPage()` — each page carries only its own template card.
 
 `api/jisho.js` exists because jisho.org sends no CORS headers, so the browser can't call it directly. It proxies `/api/jisho?keyword=食べる` to the Jisho word-search API and caches the response at the edge for a day.
+
+`api/price.js` backs the Steam price on `/visualnovel/english`: after a VNDB lookup finds a Steam link, the page calls `/api/price?appid=…`, which looks the game up on IsThereAnyDeal and returns the current Steam price for Thailand (`country=TH`, shop 61). It fills the `💰 ราคา ⋮` line of the วางจำหน่ายเกม template with the price, discount % and sale end date, or with just the price when the game isn't on sale. It needs an IsThereAnyDeal API key (free, from isthereanydeal.com → Settings → API) in the `ITAD_API_KEY` environment variable on Vercel. Without it the lookup still works and the price just shows as unavailable.
 
 ## Run locally
 

@@ -390,10 +390,39 @@ function vndbData(vn, release) {
   };
 }
 
+// Steam price (THB) from /api/price — an IsThereAnyDeal proxy. Amounts get
+// thousands separators and keep satang only when there are any (529, 1,299.50).
+const formatBaht = (n) => n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
+// Sale end as house-format DD/MM/YYYY, in Thai time.
+function formatExpiry(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Bangkok', day: '2-digit', month: '2-digit', year: 'numeric',
+  }).formatToParts(d).map((p) => [p.type, p.value]));
+  return `${parts.day}/${parts.month}/${parts.year}`;
+}
+
+function describePrice(p) {
+  if (!p) return '';
+  const now = `฿${formatBaht(p.price)}`;
+  if (!p.cut) return now;
+  const until = p.expiry ? ` until ${formatExpiry(p.expiry)}` : '';
+  return `${now} (−${p.cut}% from ฿${formatBaht(p.regular)}${until})`;
+}
+
+function steamAppId(url) {
+  const m = /store\.steampowered\.com\/app\/(\d+)/i.exec(url || '');
+  return m ? m[1] : null;
+}
+
 function renderVndbMeta(data) {
   const rows = [
     ['Japanese', data.japanese], ['Romaji', data.romaji], ['English', data.englishtitle],
     ['Developer', data.developer], ['Publisher', data.publisher], ['Released', data.date],
+    ['Steam', data.priceNote || describePrice(data.price)],
   ].filter(([, v]) => v);
   return rows.map(([k, v]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
 }
@@ -429,6 +458,17 @@ function fillVndbDraft(editor, data) {
   });
   if (data.date) text = text.replace(/(📅 Release Date ⋮ )(?=\n|$)/g, `$1${data.date}`);
 
+  // "💰 ราคา ⋮ price บาท (ลด  % จนถึงวันที่ discountdate)": full price drops
+  // the sale clause; a sale with no known end drops just the date part.
+  if (data.price) {
+    const p = data.price;
+    text = text.replace(/(💰 ราคา ⋮ )price บาท \(ลด {2}% จนถึงวันที่ discountdate\)/g, (_, head) => {
+      if (!p.cut) return `${head}${formatBaht(p.price)} บาท`;
+      const until = p.expiry ? ` จนถึงวันที่ ${formatExpiry(p.expiry)}` : '';
+      return `${head}${formatBaht(p.price)} บาท (ลด ${p.cut} %${until})`;
+    });
+  }
+
   editor.value = text;
   editor.dispatchEvent(new Event('input'));
 }
@@ -458,9 +498,29 @@ function setupVndbLookup(editor, lang) {
       metaEl.innerHTML = renderVndbMeta(current);
       resultEl.hidden = false;
       setStatus('');
+      if (lang === 'en') loadPrice(current);
     } catch (err) {
       setStatus(err.message || 'Lookup failed');
     }
+  }
+
+  // Today's Steam price in THB, fetched after the VNDB result is showing so
+  // a slow or failing price lookup never holds up the rest of the draft.
+  async function loadPrice(data) {
+    const appid = steamAppId(data.links.steamUrl);
+    if (!appid) return;
+    data.priceNote = 'Loading price…';
+    metaEl.innerHTML = renderVndbMeta(data);
+    try {
+      const res = await fetch(`/api/price?appid=${appid}`);
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error || 'Price lookup failed');
+      data.price = body;
+      data.priceNote = '';
+    } catch (err) {
+      data.priceNote = `Price unavailable (${err.message || 'lookup failed'})`;
+    }
+    if (current === data) metaEl.innerHTML = renderVndbMeta(data);
   }
 
   function renderCandidates(results) {
