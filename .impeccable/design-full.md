@@ -271,7 +271,7 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 - **Body Editor** (400, 1.05rem, 1.7): the bare post editor and the generators' long-text column, padded 1.5rem by 2rem.
 - **Row Name** (700, 0.875rem, 1.35): the name on a template row.
 - **Label** (500, 0.875rem): field labels (muted), buttons, nav links, character counts.
-- **Caption** (0.8125rem, 1.4): the step between label and group label. A template row's muted first line (400), snippet chips (500), and the homepage's drafts-left count (700, in brand ink).
+- **Caption** (0.8125rem, 1.4): the step between label and group label. A template row's muted English name (400), snippet chips (500), and the homepage's drafts-left count (700, in brand ink).
 - **Group Label** (700, 0.75rem, muted, sentence case): homepage group headings, and the group labels in the templates column.
 
 ### Named Rules
@@ -325,10 +325,9 @@ Small, flat and outlined; never shadowed.
 - **Disabled:** 0.45 opacity. Checkboxes and radios are native, tinted with `accent-color`.
 
 ### Template Row
-The VN templates column is a quiet list, not a wall of buttons. Each row is a borderless full-width button: the template name in Row Name type over one muted Caption line, truncated with an ellipsis.
-- **The line:** the template's first telling line, skipping its 【…】 header, placeholder-only lines and link or date slots. With no telling line it lists the slots the template sets up (joined with " · "), and failing that it shows the header, so same-named rows still differ.
+The VN templates column is a quiet list, not a wall of buttons. Each row is a borderless full-width button in plain text: the Thai name in Row Name type over the English name (`data-en`) in muted Caption. No icons or tiles.
+- **Separation:** a hairline between rows within a group.
 - **Tooltip:** the full template text, so a row can be checked before it is inserted.
-- **States:** hover washes to elevated; press shows a 12% accent wash. Rows sit 1px apart under muted group labels.
 
 ### Chips
 Small one-line snippets (links, release date, note) as wrap-chips in a row with 0.4rem gaps.
@@ -374,7 +373,7 @@ The homepage's tool directory. Each world's group sets two variables on its sect
 - **Do** keep headings 800 weight with -0.01em to -0.02em tracking, and labels at 0.875rem/500 in muted.
 - **Do** keep actions pinned in a pane head or foot so they never scroll away.
 - **Do** give every editor three columns with one job each, the writing column on the tinted ground and the side columns on surface.
-- **Do** list templates as quiet name-plus-first-line rows and small snippets as chips.
+- **Do** list templates as quiet plain-text rows (Thai name, English name) and small snippets as chips.
 - **Do** use `--brand` only as a block fill with white large bold text, and `--brand-ink` for any small coloured text.
 - **Do** tag every Thai run `lang="th"` and every Japanese run `lang="ja"`.
 

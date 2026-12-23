@@ -568,34 +568,22 @@ function setupVndbLookup(editor, lang) {
   });
 }
 
-// Template rows: label plus the template's first telling line (the 【...】
-// header and placeholder-only lines say nothing), full text on hover.
-// Only the button's visible content changes; data-snippet stays byte-exact.
+// Template rows: the Thai name over the English one (data-en), full text on
+// hover. Only the button's visible content changes; data-snippet stays byte-exact.
 function labelTemplateRows() {
   document.querySelectorAll('.pane-templates .tpl[data-snippet]').forEach((btn) => {
-    const label = btn.textContent.trim();
-    const line = btn.dataset.snippet.split('\n').map((l) => l.trim()).find((l) => l
-      && !l.startsWith('【')
-      && !/\b(developer|publisher)\b/.test(l)
-      && !/^(romaji|japanese|description|\{description\}|\(.*englishtitle\))$/.test(l)
-      && !/^(🔗|📅|—|\*)/u.test(l)
-      && l !== label)
-      // No telling line: list the slots the template sets up (📅 Release Date · 🔗 Website),
-      // else fall back to its 【...】 header so same-named rows still differ.
-      || btn.dataset.snippet.split('\n').map((l) => l.match(/^(?:🔗|📅)\s*(.+?)\s*⋮/u)?.[1]).filter(Boolean).join(' · ')
-      || btn.dataset.snippet.split('\n')[0].trim();
-    const name = document.createElement('span');
-    name.className = 'tpl-name';
-    name.textContent = label;
-    btn.replaceChildren(name);
-    if (line) {
-      const first = document.createElement('span');
-      first.className = 'tpl-line';
-      first.textContent = line.replace(/\s*⋮\s*$/u, '');
-      btn.append(first);
-    }
+    const span = (className, text, lang) => {
+      const el = document.createElement('span');
+      el.className = className;
+      el.textContent = text;
+      if (lang) el.lang = lang;
+      return el;
+    };
+    const th = btn.textContent.trim();
+    const { en } = btn.dataset;
+    btn.replaceChildren(span('tpl-name', th, 'th'), span('tpl-en', en, 'en'));
     btn.title = btn.dataset.snippet;
-    btn.setAttribute('aria-label', line ? `${label}: ${line}` : label);
+    btn.setAttribute('aria-label', `${th} (${en})`);
   });
 }
 

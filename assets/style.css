@@ -193,32 +193,27 @@ textarea, input { caret-color: var(--accent); }
 }
 .pane-templates .snippet-list { gap: 1px; margin: 0 -0.6rem; }
 
-/* Template row: name over its first telling line; full text in the tooltip */
+/* Template row: Thai name over the English one, a hairline between rows;
+   full text in the tooltip */
+.pane-templates .snippet-list { gap: 0; }
 .tpl {
   display: grid;
   gap: 1px;
   width: 100%;
   min-width: 0;
-  padding: 0.45rem 0.6rem;
+  padding: 0.55rem 0.6rem;
   border: 0;
-  border-radius: 8px;
   background: transparent;
   color: var(--ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
+.tpl + .tpl { border-top: 1px solid var(--line); }
 .tpl:hover { background: var(--elevated); }
 .tpl:active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.tpl-name { font-size: 0.875rem; font-weight: 700; line-height: 1.35; }
-.tpl-line {
-  font-size: 0.8125rem;
-  color: var(--muted);
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.tpl-name { font-size: 0.875rem; font-weight: 700; line-height: 1.4; }
+.tpl-en { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
 
 /* Small snippets: wrap chips */
 .chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
