@@ -31,7 +31,7 @@ Form-based generators with a live preview pane. Each page builds one post type:
 | `/nihongo/yojijukugo` | โยจิจุคุโกะ — four-character compound (meaning + explanation sections) |
 | `/nihongo/idioms` | สุภาษิต-สำนวน — proverbs and idioms |
 
-The vocab page has a **Lookup** button: it queries the Jisho dictionary through `/api/jisho` and auto-fills romaji (kana → Hepburn conversion in `app.js`), word-type checkboxes (parts of speech mapped to the Thai labels), JLPT level, and the description opener.
+Every Nihongo page has a **Lookup** button: it queries the Jisho dictionary through `/api/jisho` and fills whichever of these the page has: romaji (kana → Hepburn conversion in `app.js`), hiragana reading, origin word, word-type checkboxes (parts of speech mapped to the Thai labels) and JLPT level, plus the description opener.
 
 ### Kagami Blog (indigo accent)
 

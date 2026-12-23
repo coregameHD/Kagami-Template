@@ -716,7 +716,8 @@ const POS_TO_WORD_TYPE = [
 ];
 
 // Lookup button: query Jisho (via /api/jisho proxy — jisho.org blocks browser
-// CORS) and fill romaji, word-type checkboxes, and JLPT level from the result.
+// CORS) and fill whichever of reading, romaji, origin, word types and JLPT level
+// the page has.
 function setupLookup() {
   const btn = $id('lookupBtn');
   if (!btn) return;
@@ -740,8 +741,16 @@ function setupLookup() {
         return;
       }
 
+      const { word, reading } = entry.japanese[0];
       const romaji = $id('romaji-text');
-      if (romaji && entry.japanese[0].reading) romaji.value = kanaToRomaji(entry.japanese[0].reading);
+      if (romaji && reading) romaji.value = kanaToRomaji(reading);
+      const hiragana = $id('hiragana-text');
+      if (hiragana && reading) hiragana.value = reading;
+      // Jisho names a source word mostly for non-English loans; for English
+      // ones the first definition is the source word.
+      const origin = $id('origin-text');
+      const sense = entry.senses[0];
+      if (origin) origin.value = sense.source?.[0]?.word || sense.english_definitions[0];
 
       const pos = entry.senses.flatMap((s) => s.parts_of_speech);
       document.querySelectorAll('#word-types input').forEach((cb) => {
@@ -752,12 +761,14 @@ function setupLookup() {
       // Jisho tags a word with every JLPT list it appears in; the word's own
       // level is the easiest one (highest N).
       const n = Math.max(0, ...entry.jlpt.map((t) => +t.match(/\d+/)[0]));
-      $id('n-level').value = n >= 1 && n <= 5 ? `N${n}` : 'None';
+      const nLevel = $id('n-level');
+      if (nLevel) nLevel.value = n >= 1 && n <= 5 ? `N${n}` : 'None';
 
-      const { word, reading } = entry.japanese[0];
-      $id('description').value = `${word || reading} (${reading}) หมายถึง `;
+      // Kana-only entries can list several spellings; keep the one that was typed.
+      const kana = entry.japanese.some((j) => j.reading === query) ? query : reading;
+      $id('description').value = `${word ? `${word} (${reading})` : kana} หมายถึง `;
 
-      $id('n-level').dispatchEvent(new Event('change'));
+      nLevel?.dispatchEvent(new Event('change'));
       $id('japanese-text').dispatchEvent(new Event('input'));
     } catch {
       btn.disabled = false;
