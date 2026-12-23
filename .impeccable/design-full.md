@@ -145,14 +145,14 @@ components:
   template-row-line:
     textColor: "{colors.muted}"
     typography: "{typography.caption}"
-  chip:
-    backgroundColor: "{colors.elevated}"
+  snippet-row:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.md}"
-    padding: "4px 10px"
-  chip-hover:
-    textColor: "{colors.accent-slate}"
+    typography: "{typography.row-name}"
+    rounded: "{rounded.none}"
+    padding: "0.45rem 0.6rem"
+  snippet-row-hover:
+    backgroundColor: "{colors.elevated}"
   side-nav:
     backgroundColor: "light-dark(#f3f3f5, #0f0f12)"
     textColor: "{colors.ink}"
@@ -271,7 +271,7 @@ A quiet slate-and-grey frame that takes one saturated world colour per page.
 - **Body Editor** (400, 1.05rem, 1.7): the bare post editor and the generators' long-text column, padded 1.5rem by 2rem.
 - **Row Name** (700, 0.875rem, 1.35): the name on a template row.
 - **Label** (500, 0.875rem): field labels (muted), buttons, nav links, character counts.
-- **Caption** (0.8125rem, 1.4): the step between label and group label. A template row's muted English name (400), snippet chips (500), and the homepage's drafts-left count (700, in brand ink).
+- **Caption** (0.8125rem, 1.4): the step between label and group label. A template row's muted English name (400), snippet-row English names (400), and the homepage's drafts-left count (700, in brand ink).
 - **Group Label** (700, 0.75rem, muted, sentence case): homepage group headings, and the group labels in the templates column.
 
 ### Named Rules
@@ -312,7 +312,7 @@ Controls (buttons, inputs, nav links, code blocks) use gently rounded 8px corner
 Small, flat and outlined; never shadowed.
 - **Shape:** gently rounded (8px), 6px by 12px padding, 0.875rem weight 500.
 - **Primary:** deep accent fill (accent-fill) with matching border and white text; hover deepens to accent-fill-hover. Copy, Insert, Fill Draft.
-- **Outline:** transparent with accent text and border; hover adds a 10% accent wash. Used for lookups, fetches and VNDB candidate picks.
+- **Outline:** transparent with accent text and border; hover adds a 10% accent wash. Used for lookups and fetches.
 - **Quiet:** transparent, muted text, hairline border; hover goes to ink on elevated. Used for secondary chrome such as Copy command and Paste.
 - **Danger:** transparent, alarm-red text and border (lighter in dark mode); hover adds a 10% red wash. Clear Draft only.
 - **Disabled:** 0.6 opacity, default cursor.
@@ -329,8 +329,11 @@ The VN templates column is a quiet list, not a wall of buttons. Each row is a bo
 - **Separation:** a hairline between rows within a group.
 - **Tooltip:** the full template text, so a row can be checked before it is inserted.
 
-### Chips
-Small one-line snippets (links, release date, note) as wrap-chips in a row with 0.4rem gaps.
+### Snippet Rows
+The VN right pane matches the templates column: plain-text rows in two columns with a hairline between rows, no chips or dropdowns. Every insert is one click, including the 【NEWS】 and 【MEDIA】 headlines (the Media page lists 【MEDIA】 first).
+
+### VNDB Lookup
+Input and Fetch on one line, status directly beneath. Search matches are plain rows (title over id). A result shows a full-width Fill Draft above a two-column label and value table with hairlines.
 - **Style:** elevated fill, hairline border, 8px radius, 4px by 10px padding, Caption type at 500 in ink.
 - **States:** hover turns border and text accent; press shows a 12% accent wash.
 
@@ -373,7 +376,7 @@ The homepage's tool directory. Each world's group sets two variables on its sect
 - **Do** keep headings 800 weight with -0.01em to -0.02em tracking, and labels at 0.875rem/500 in muted.
 - **Do** keep actions pinned in a pane head or foot so they never scroll away.
 - **Do** give every editor three columns with one job each, the writing column on the tinted ground and the side columns on surface.
-- **Do** list templates as quiet plain-text rows (Thai name, English name) and small snippets as chips.
+- **Do** list templates as quiet plain-text rows (Thai name, English name) and snippets as one-click plain-text rows.
 - **Do** use `--brand` only as a block fill with white large bold text, and `--brand-ink` for any small coloured text.
 - **Do** tag every Thai run `lang="th"` and every Japanese run `lang="ja"`.
 

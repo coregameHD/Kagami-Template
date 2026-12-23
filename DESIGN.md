@@ -145,14 +145,14 @@ components:
   template-row-line:
     textColor: "{colors.muted}"
     typography: "{typography.caption}"
-  chip:
-    backgroundColor: "{colors.elevated}"
+  snippet-row:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.md}"
-    padding: "4px 10px"
-  chip-hover:
-    textColor: "{colors.accent-slate}"
+    typography: "{typography.row-name}"
+    rounded: "{rounded.none}"
+    padding: "0.45rem 0.6rem"
+  snippet-row-hover:
+    backgroundColor: "{colors.elevated}"
   side-nav:
     backgroundColor: "light-dark(#f3f3f5, #0f0f12)"
     textColor: "{colors.ink}"

@@ -261,14 +261,9 @@ function setupAutosave() {
 }
 
 // Wire snippet buttons: data-snippet inserts its value into the target textarea,
-// data-snippet-select inserts the current value of the referenced <select>.
 function setupSnippets(editor) {
-  document.querySelectorAll('[data-snippet], [data-snippet-select]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const selectId = btn.dataset.snippetSelect;
-      const text = selectId ? $id(selectId).value : btn.dataset.snippet;
-      insertAtCursor(editor, text);
-    });
+  document.querySelectorAll('[data-snippet]').forEach((btn) => {
+    btn.addEventListener('click', () => insertAtCursor(editor, btn.dataset.snippet));
   });
 }
 
@@ -277,40 +272,38 @@ function setupSnippets(editor) {
 // data-snippet values are byte-exact template text (trailing spaces significant).
 const SNIPPETS_CARD = `
                 <div class="card-head"><h2>Snippets</h2></div>
-                <div class="card-body stack">
-                    <div class="field">
-                        <label for="greetingSelect" lang="th">หัวข้อข่าว</label>
-                        <div class="row">
-                            <select id="greetingSelect">
-                                <option value="【NEWS】 ⇒ Announcements">【NEWS】 ⇒ Announcements</option>
-                                <option value="【NEWS】 ⇒ Updates">【NEWS】 ⇒ Updates</option>
-                                <option disabled>──────────</option>
-                                <option value="【MEDIA】 ⇒ Illustration">【MEDIA】 ⇒ Illustration</option>
-                                <option value="【MEDIA】 ⇒ Merchandise">【MEDIA】 ⇒ Merchandise</option>
-                                <option value="【MEDIA】 ⇒ Music">【MEDIA】 ⇒ Music</option>
-                                <option value="【MEDIA】 ⇒ Screenshots">【MEDIA】 ⇒ Screenshots</option>
-                            </select>
-                            <button class="btn" data-snippet-select="greetingSelect">Insert</button>
+                <div class="card-body">
+                    <h3 lang="th">หัวข้อข่าว</h3>
+                    <div class="pick-group" data-kind="NEWS">
+                        <h4>【NEWS】</h4>
+                        <div class="pick-grid">
+                            <button class="pick" data-snippet="【NEWS】 ⇒ Announcements" title="【NEWS】 ⇒ Announcements"><span class="pick-name">Announcements</span></button>
+                            <button class="pick" data-snippet="【NEWS】 ⇒ Updates" title="【NEWS】 ⇒ Updates"><span class="pick-name">Updates</span></button>
                         </div>
                     </div>
-                    <div class="field">
-                        <label>Hyperlink</label>
-                        <div class="chip-row">
-                            <button class="chip" data-snippet="🔗 Website ⋮ ">Website</button>
-                            <button class="chip" data-snippet="🔗 X (Twitter) ⋮ ">X (Twitter)</button>
-                            <button class="chip" data-snippet="🔗 Youtube ⋮ ">Youtube</button>
-                            <button class="chip" data-snippet="🔗 Steam ⋮ ">Steam</button>
-                            <button class="chip" data-snippet="🔗 Source ⋮ ">Source</button>
+                    <div class="pick-group" data-kind="MEDIA">
+                        <h4>【MEDIA】</h4>
+                        <div class="pick-grid">
+                            <button class="pick" data-snippet="【MEDIA】 ⇒ Illustration" title="【MEDIA】 ⇒ Illustration"><span class="pick-name">Illustration</span></button>
+                            <button class="pick" data-snippet="【MEDIA】 ⇒ Merchandise" title="【MEDIA】 ⇒ Merchandise"><span class="pick-name">Merchandise</span></button>
+                            <button class="pick" data-snippet="【MEDIA】 ⇒ Music" title="【MEDIA】 ⇒ Music"><span class="pick-name">Music</span></button>
+                            <button class="pick" data-snippet="【MEDIA】 ⇒ Screenshots" title="【MEDIA】 ⇒ Screenshots"><span class="pick-name">Screenshots</span></button>
                         </div>
                     </div>
-                    <div class="field">
-                        <label>อื่นๆ</label>
-                        <div class="chip-row">
-                            <button class="chip" data-snippet="📅 Release Date ⋮ {date}
-">วันที่จัดจำหน่าย</button>
-                            <button class="chip" data-snippet="————————————
-* หมายเหตุ ⋮ ">หมายเหตุ</button>
-                        </div>
+                    <h3>Hyperlink</h3>
+                    <div class="pick-grid">
+                            <button class="pick" data-snippet="🔗 Website ⋮ "><span class="pick-name">Website</span></button>
+                            <button class="pick" data-snippet="🔗 X (Twitter) ⋮ "><span class="pick-name">X (Twitter)</span></button>
+                            <button class="pick" data-snippet="🔗 Youtube ⋮ "><span class="pick-name">Youtube</span></button>
+                            <button class="pick" data-snippet="🔗 Steam ⋮ "><span class="pick-name">Steam</span></button>
+                            <button class="pick" data-snippet="🔗 Source ⋮ "><span class="pick-name">Source</span></button>
+                    </div>
+                    <h3 lang="th">อื่นๆ</h3>
+                    <div class="pick-grid">
+                        <button class="pick" data-snippet="📅 Release Date ⋮ {date}
+"><span class="pick-name" lang="th">วันที่จัดจำหน่าย</span><span class="pick-sub">Release Date</span></button>
+                        <button class="pick" data-snippet="————————————
+* หมายเหตุ ⋮ "><span class="pick-name" lang="th">หมายเหตุ</span><span class="pick-sub">Note</span></button>
                     </div>
                 </div>`;
 
@@ -320,21 +313,18 @@ const SNIPPETS_CARD = `
 // `lang` ('ja' on the Japanese page, 'en' on the English one) picks which
 // localized release — Steam link, publisher, exact release date — to pull.
 const VNDB_CARD = `
-                <div class="card-head"><h2>VNDB Lookup</h2></div>
-                <div class="card-body stack-tight">
-                    <div class="field">
-                        <label for="vndbQuery">VNDB link or title</label>
-                        <div class="row">
-                            <input type="text" id="vndbQuery" placeholder="https://vndb.org/v17 or a title">
-                            <button class="btn-outline" id="vndbFetchBtn">Fetch</button>
-                        </div>
+                <div class="card-head"><h2><label for="vndbQuery">VNDB Lookup</label></h2></div>
+                <div class="card-body">
+                    <div class="lookup">
+                        <input type="text" id="vndbQuery" placeholder="VNDB link or title">
+                        <button class="btn-outline" id="vndbFetchBtn">Fetch</button>
                     </div>
-                    <div class="snippet-list" id="vndbCandidates" hidden></div>
+                    <p class="vndb-status" id="vndbStatus" role="status">Fetch a game, then fill the template's blanks with its details.</p>
+                    <div id="vndbCandidates" hidden></div>
                     <div id="vndbResult" hidden>
-                        <div class="vndb-meta" id="vndbMeta"></div>
                         <button class="btn" id="vndbFillBtn">Fill Draft</button>
+                        <dl class="vndb-meta" id="vndbMeta"></dl>
                     </div>
-                    <p class="vndb-status" id="vndbStatus"></p>
                 </div>`;
 
 const VNDB_LINK_WANTED = [
@@ -421,13 +411,26 @@ function steamAppId(url) {
   return m ? m[1] : null;
 }
 
-function renderVndbMeta(data) {
+function textEl(tag, text, className) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+function renderVndbMeta(el, data) {
   const rows = [
-    ['Japanese', data.japanese], ['Romaji', data.romaji], ['English', data.englishtitle],
+    ['Japanese', data.japanese, 'ja'], ['Romaji', data.romaji], ['English', data.englishtitle],
     ['Developer', data.developer], ['Publisher', data.publisher], ['Released', data.date],
     ['Steam', data.priceNote || describePrice(data.price)],
   ].filter(([, v]) => v);
-  return rows.map(([k, v]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+  el.replaceChildren(...rows.map(([k, v, lang]) => {
+    const row = document.createElement('div');
+    const value = textEl('dd', v);
+    if (lang) value.lang = lang;
+    row.append(textEl('dt', k), value);
+    return row;
+  }));
 }
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -498,7 +501,7 @@ function setupVndbLookup(editor, lang) {
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || 'Lookup failed');
       current = vndbData(body.vn, body.release);
-      metaEl.innerHTML = renderVndbMeta(current);
+      renderVndbMeta(metaEl, current);
       resultEl.hidden = false;
       setStatus('');
       if (lang === 'en') loadPrice(current);
@@ -513,7 +516,7 @@ function setupVndbLookup(editor, lang) {
     const appid = steamAppId(data.links.steamUrl);
     if (!appid) return;
     data.priceNote = 'Loading price…';
-    metaEl.innerHTML = renderVndbMeta(data);
+    renderVndbMeta(metaEl, data);
     try {
       const res = await fetch(`/api/price?appid=${appid}`);
       const body = await res.json();
@@ -523,7 +526,7 @@ function setupVndbLookup(editor, lang) {
     } catch (err) {
       data.priceNote = `Price unavailable (${err.message || 'lookup failed'})`;
     }
-    if (current === data) metaEl.innerHTML = renderVndbMeta(data);
+    if (current === data) renderVndbMeta(metaEl, data);
   }
 
   function renderCandidates(results) {
@@ -531,16 +534,19 @@ function setupVndbLookup(editor, lang) {
       setStatus('No matches');
       return;
     }
-    candidatesEl.innerHTML = results.map((vn) => {
+    candidatesEl.replaceChildren(...results.map((vn) => {
       const title = vndbTitle(vn, lang) || vndbTitle(vn, 'ja') || { title: vn.title };
-      return `<button class="btn-outline" data-vndb-id="${vn.id}">${title.title} (${vn.id})</button>`;
-    }).join('');
+      const btn = textEl('button', '', 'pick');
+      btn.dataset.vndbId = vn.id;
+      btn.append(textEl('span', title.title, 'pick-name'), textEl('span', vn.id, 'pick-sub'));
+      return btn;
+    }));
     candidatesEl.hidden = false;
     setStatus('');
   }
 
   candidatesEl.addEventListener('click', (e) => {
-    const id = e.target.dataset.vndbId;
+    const id = e.target.closest('[data-vndb-id]')?.dataset.vndbId;
     if (id) loadDetail(id);
   });
 
@@ -561,6 +567,10 @@ function setupVndbLookup(editor, lang) {
     } catch (err) {
       setStatus(err.message || 'Search failed');
     }
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.isComposing) fetchBtn.click();
   });
 
   fillBtn.addEventListener('click', () => {
@@ -597,6 +607,8 @@ function setupEditorPage(lang) {
   document.querySelector('.snippets-card').innerHTML = SNIPPETS_CARD;
   const vndbCard = document.querySelector('.vndb-card');
   if (vndbCard) vndbCard.innerHTML = VNDB_CARD;
+  // The Media page (no lookup) leads with its own headlines.
+  else document.querySelector('[data-kind="NEWS"]').before(document.querySelector('[data-kind="MEDIA"]'));
   document.querySelector('.pane-editor').innerHTML = `
             <div class="pane-head">
                 <h2>Post Draft</h2>

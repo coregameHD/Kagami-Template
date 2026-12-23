@@ -215,21 +215,30 @@ textarea, input { caret-color: var(--accent); }
 .tpl-name { font-size: 0.875rem; font-weight: 700; line-height: 1.4; }
 .tpl-en { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
 
-/* Small snippets: wrap chips */
-.chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.chip {
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--elevated);
+/* Right pane: plain-text rows in two columns, hairline between rows. */
+.pane-tools h3 { font-size: 0.8125rem; font-weight: 700; margin: 1.25rem 0 0.35rem; }
+.pane-tools .card-head + .card-body > h3:first-child { margin-top: 0; }
+.pane-tools h4 { font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 0.1rem; }
+.pick-group + .pick-group { margin-top: 0.75rem; }
+.pick-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; margin: 0 -0.6rem; }
+.pick-grid > :nth-child(n+3) { border-top: 1px solid var(--line); }
+.pick {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  background: transparent;
   color: var(--ink);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
-.chip:hover { border-color: var(--accent); color: var(--accent); }
-.chip:active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.pick:hover { background: var(--elevated); }
+.pick:active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.pick-name { font-size: 0.875rem; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.pick-sub { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
 
 /* Generator columns: fields stack in post order; long text gets the middle */
 .gen-3col .pane-form { background: var(--surface); border-right: 1px solid var(--line); }
@@ -242,8 +251,6 @@ textarea, input { caret-color: var(--accent); }
 /* JLPT exam round fields only matter once the exam box is ticked. */
 .gen-3col .props-row .field:has(> :disabled) { display: none; }
 /* Right column: inputs take the full width, their button sits under them. */
-.pane-tools .row { flex-wrap: wrap; }
-.pane-tools .row > select, .pane-tools .row > input { flex: 1 1 100%; }
 .gen-3col .props-row .check { padding-bottom: 0.55rem; }
 .pane-writing { display: flex; flex-direction: column; overflow: hidden; }
 
@@ -370,11 +377,21 @@ button:disabled { opacity: 0.6; cursor: default; }
 /* VNDB lookup */
 /* Short facts (Developer, Released, ...) share a line; long ones (titles)
    wrap to their own — flex-wrap finds the break, no field-specific rules. */
-.vndb-meta { display: flex; flex-wrap: wrap; column-gap: 0.9rem; row-gap: 0.3rem; font-size: 0.8rem; margin-bottom: 0.6rem; }
-.vndb-meta div { display: flex; gap: 0.3rem; max-width: 100%; }
-.vndb-meta .k { color: var(--muted); flex: none; }
-.vndb-meta .v { word-break: break-word; }
-.vndb-status { color: var(--muted); font-size: 0.8rem; min-height: 1em; }
+.pane-tools .card-head label { cursor: text; }
+.lookup { display: flex; gap: 0.5rem; }
+.lookup input { flex: 1; min-width: 0; }
+.lookup button { flex: none; }
+.vndb-status { color: var(--muted); font-size: 0.8125rem; line-height: 1.4; margin-top: 0.5rem; }
+.vndb-status:empty { display: none; }
+#vndbCandidates { margin: 0.5rem -0.6rem 0; }
+#vndbCandidates .pick { width: 100%; }
+#vndbCandidates .pick + .pick { border-top: 1px solid var(--line); }
+#vndbFillBtn { width: 100%; margin-top: 0.75rem; }
+.vndb-meta { margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.45; }
+.vndb-meta div { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0.5rem; padding: 0.3rem 0; }
+.vndb-meta div + div { border-top: 1px solid var(--line); }
+.vndb-meta dt { color: var(--muted); }
+.vndb-meta dd { overflow-wrap: anywhere; }
 
 /* Home: tool directory. Each row opens on a solid block in its brand color;
    the rest of the row shows that tool's autosaved draft (filled by app.js).
