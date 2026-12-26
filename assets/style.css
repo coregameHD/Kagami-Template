@@ -386,6 +386,13 @@ button:disabled { opacity: 0.6; cursor: default; }
 #vndbCandidates { margin: 0.5rem -0.6rem 0; }
 #vndbCandidates .pick { width: 100%; }
 #vndbCandidates .pick + .pick { border-top: 1px solid var(--line); }
+/* Short enough to keep Snippets in reach. macOS hides scrollbars until you
+   scroll, so this one is drawn all the time to show there's more below. */
+.recent-list { margin: 0 -0.6rem; max-height: 13rem; overflow-y: auto; scrollbar-width: auto; scrollbar-color: auto; }
+.recent-list::-webkit-scrollbar { width: 6px; }
+.recent-list::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+.recent-list .pick { width: 100%; }
+.recent-list .pick + .pick { border-top: 1px solid var(--line); }
 #vndbFillBtn { width: 100%; margin-top: 0.75rem; }
 .vndb-meta { margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.45; }
 .vndb-meta div { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0.5rem; padding: 0.3rem 0; }

@@ -333,7 +333,7 @@ The VN templates column is a quiet list, not a wall of buttons. Each row is a bo
 The VN right pane matches the templates column: plain-text rows in two columns with a hairline between rows, no chips or dropdowns. Every insert is one click, including the 【NEWS】 and 【MEDIA】 headlines (the Media page lists 【MEDIA】 first).
 
 ### VNDB Lookup
-Input and Fetch on one line, status directly beneath. Search matches are plain rows (title over id). A result shows a full-width Fill Draft above a two-column label and value table with hairlines.
+Input and Fetch on one line, status directly beneath. Search matches are plain rows (title over id). A result shows a full-width Fill Draft above a two-column label and value table with hairlines. Recent Games sits last in the card: the same plain rows (title over romaji), in a list that scrolls after about four.
 - **Style:** elevated fill, hairline border, 8px radius, 4px by 10px padding, Caption type at 500 in ink.
 - **States:** hover turns border and text accent; press shows a 12% accent wash.
 

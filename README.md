@@ -10,7 +10,7 @@ Built for one user on a desktop screen (1280×720+). Mobile layout is explicitly
 
 ### Kagami Visual Novel (red accent)
 
-Free-form draft editors with a snippet rail. Click a template button to insert a full post skeleton at the cursor, then edit the placeholders (`developer`, `romaji`, `japanese`, `date`, …) in place.
+Free-form draft editors with a snippet rail. Click a template button to insert a full post skeleton at the cursor, then edit the placeholders (`developer`, `romaji`, `japanese`, `date`, …) in place. On the Japanese and English pages, fetch a game in VNDB Lookup first and templates insert already filled in; the last 20 games fetched are listed there under Recent Games (`localStorage`, shared by both pages). Clear Draft unloads the game, so the next template comes in blank.
 
 | Page | Purpose |
 |---|---|
@@ -43,7 +43,7 @@ Every Nihongo page has a **Lookup** button: it queries the Jisho dictionary thro
 ## Features (shared across pages)
 
 - **Live preview + char count** — generator pages rebuild the post on every keystroke.
-- **Autosave** — every field is persisted to `localStorage` per page (`draft:<pathname>`), so drafts survive reloads and tab closes. Clear Draft wipes the saved copy too.
+- **Autosave** — every field is persisted to `localStorage` per page (`draft:<pathname>`), so drafts survive reloads and tab closes for 3 days after the last edit. Clear Draft wipes the saved copy too.
 - **Copy to clipboard** — button or `Ctrl/Cmd+Enter` from anywhere on the page.
 - **Theme** — light/dark via CSS `light-dark()`. The ☾/☀ toggle stores the choice in `localStorage`; with no stored choice the site follows the system preference.
 - **No dependencies** — plain HTML/CSS/vanilla JS. No framework, no build step, no npm packages at runtime.

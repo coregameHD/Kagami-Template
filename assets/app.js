@@ -111,6 +111,9 @@ async function copyText(btn, text) {
   }
 }
 
+// How long an autosaved draft is kept. Shared by the home directory and autosave.
+const AUTOSAVE_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
+
 // Home directory: read each tool's autosave record (written by setupAutosave
 // below) and show its age and first meaningful line on that tool's row.
 // Fields listed in order of preference; the first non-empty one headlines.
@@ -129,7 +132,6 @@ async function copyText(btn, text) {
       '/nihongo/idioms': vocab,
       '/blog': [['title'], ['body']],
     };
-    const MAX_AGE = 6 * 60 * 60 * 1000;
     // VN drafts open on a 【NEWS】-style header line; the next line says more.
     const firstLine = (text) => {
       const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -139,13 +141,16 @@ async function copyText(btn, text) {
       const min = Math.floor(ms / 60000);
       if (min < 1) return 'just now';
       if (min < 60) return `${min} min ago`;
-      return `${Math.floor(min / 60)} h ago`;
+      const hours = Math.floor(min / 60);
+      if (hours < 24) return `${hours} h ago`;
+      const days = Math.floor(hours / 24);
+      return `${days} ${days === 1 ? 'day' : 'days'} ago`;
     };
     const readRecord = (path) => {
       for (const key of [`draft:${path}`, `draft:${path}/`, `draft:${path}.html`]) {
         try {
           const record = JSON.parse(localStorage.getItem(key) || 'null');
-          if (record && record.data && Date.now() - record.savedAt < MAX_AGE) return record;
+          if (record && record.data && Date.now() - record.savedAt < AUTOSAVE_MAX_AGE_MS) return record;
         } catch { /* unreadable record: treat as no draft */ }
       }
       return null;
@@ -164,12 +169,12 @@ async function copyText(btn, text) {
       const age = document.createElement('span');
       age.className = 'dir-age';
       age.textContent = ago(Date.now() - record.savedAt);
-      // Past 4 h, say how long until the 6 h autosave expiry drops it.
-      const leftMin = Math.ceil((MAX_AGE - (Date.now() - record.savedAt)) / 60000);
-      if (leftMin <= 120) {
+      // In its last day, say how long until the autosave expiry drops it.
+      const leftMin = Math.ceil((AUTOSAVE_MAX_AGE_MS - (Date.now() - record.savedAt)) / 60000);
+      if (leftMin <= 24 * 60) {
         const left = document.createElement('span');
         left.className = 'dir-left';
-        left.textContent = `${leftMin} min left`;
+        left.textContent = leftMin < 60 ? `${leftMin} min left` : `${Math.floor(leftMin / 60)} h left`;
         age.append(left);
       }
       // Headline from the first filled field; the next one (e.g. the Thai
@@ -191,8 +196,8 @@ async function copyText(btn, text) {
     const status = $id('draftStatus');
     if (status) {
       status.innerHTML = open
-        ? `<strong>${open} ${open === 1 ? 'draft' : 'drafts'} open.</strong> Drafts autosave in each tool for 6 hours.`
-        : 'No open drafts. Drafts autosave in each tool for 6 hours.';
+        ? `<strong>${open} ${open === 1 ? 'draft' : 'drafts'} open.</strong> Drafts autosave in each tool for 3 days.`
+        : 'No open drafts. Drafts autosave in each tool for 3 days.';
     }
   }
 }
@@ -210,7 +215,6 @@ document.addEventListener('keydown', (e) => {
 // Fields without an id (e.g. checkboxes in a fieldset) key off their closest ancestor
 // id plus their value, so unlabeled checkbox groups still round-trip.
 const AUTOSAVE_KEY = `draft:${location.pathname}`;
-const AUTOSAVE_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 
 function autosaveKeyFor(el) {
   if (el.id) return el.id;
@@ -260,10 +264,20 @@ function setupAutosave() {
   });
 }
 
-// Wire snippet buttons: data-snippet inserts its value into the target textarea,
-function setupSnippets(editor) {
+// Wire snippet buttons: data-snippet inserts its value into the target textarea.
+// Full templates (.tpl) go through the VNDB lookup first, when the page has one,
+// so they arrive filled with the fetched game; small snippets insert as they are.
+function setupSnippets(editor, lookup) {
   document.querySelectorAll('[data-snippet]').forEach((btn) => {
-    btn.addEventListener('click', () => insertAtCursor(editor, btn.dataset.snippet));
+    btn.addEventListener('click', async () => {
+      let text = btn.dataset.snippet;
+      if (lookup && btn.matches('.tpl')) {
+        btn.disabled = true;
+        text = await lookup.fillTemplate(text);
+        btn.disabled = false;
+      }
+      insertAtCursor(editor, text);
+    });
   });
 }
 
@@ -308,8 +322,9 @@ const SNIPPETS_CARD = `
                 </div>`;
 
 // VNDB lookup card: paste a vndb.org link or a title, preview what VNDB has,
-// then "Fill Draft" replaces the placeholder words already sitting in the
-// editor (inserted there by a template snippet) with the real values.
+// then click a template to insert it already filled in. "Fill Draft" does the
+// same for placeholder words already sitting in the editor. Games fetched
+// before are listed under Recent Games, one click to load again.
 // `lang` ('ja' on the Japanese page, 'en' on the English one) picks which
 // localized release — Steam link, publisher, exact release date — to pull.
 const VNDB_CARD = `
@@ -319,11 +334,15 @@ const VNDB_CARD = `
                         <input type="text" id="vndbQuery" placeholder="VNDB link or title">
                         <button class="btn-outline" id="vndbFetchBtn">Fetch</button>
                     </div>
-                    <p class="vndb-status" id="vndbStatus" role="status">Fetch a game, then fill the template's blanks with its details.</p>
+                    <p class="vndb-status" id="vndbStatus" role="status">Fetch a game, then pick a template to insert it filled in.</p>
                     <div id="vndbCandidates" hidden></div>
                     <div id="vndbResult" hidden>
                         <button class="btn" id="vndbFillBtn">Fill Draft</button>
                         <dl class="vndb-meta" id="vndbMeta"></dl>
+                    </div>
+                    <div id="vndbRecent" hidden>
+                        <h3 id="vndbRecentHead">Recent Games</h3>
+                        <div class="recent-list" id="vndbRecentList" role="group" aria-labelledby="vndbRecentHead"></div>
                     </div>
                 </div>`;
 
@@ -444,8 +463,7 @@ function fillPlaceholder(text, token, value) {
   return text.replace(re, value);
 }
 
-function fillVndbDraft(editor, data) {
-  let text = editor.value;
+function fillVndbText(text, data) {
   // description goes last: it's free-form fetched prose and could otherwise
   // contain a stray word (e.g. "date") that the later replacements would
   // mistake for a placeholder.
@@ -475,37 +493,77 @@ function fillVndbDraft(editor, data) {
     });
   }
 
-  editor.value = text;
-  editor.dispatchEvent(new Event('input'));
+  return text;
 }
 
+// Games fetched on either VN news page, newest first: [{ id, japanese, romaji, english }].
+// Only names are kept; loading one fetches its details (and price) again.
+const RECENT_GAMES_KEY = 'recentGames';
+const RECENT_GAMES_MAX = 20;
+
+function readRecentGames() {
+  try {
+    const games = JSON.parse(localStorage.getItem(RECENT_GAMES_KEY) || '[]');
+    return Array.isArray(games) ? games : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberGame(game) {
+  const games = [game, ...readRecentGames().filter((g) => g.id !== game.id)].slice(0, RECENT_GAMES_MAX);
+  localStorage.setItem(RECENT_GAMES_KEY, JSON.stringify(games));
+}
+
+// Returns what the rest of the editor page needs: fillTemplate() and reset().
 function setupVndbLookup(editor, lang) {
   const input = $id('vndbQuery');
-  if (!input) return;
   const fetchBtn = $id('vndbFetchBtn');
   const fillBtn = $id('vndbFillBtn');
   const candidatesEl = $id('vndbCandidates');
   const resultEl = $id('vndbResult');
   const metaEl = $id('vndbMeta');
   const statusEl = $id('vndbStatus');
+  const recentEl = $id('vndbRecent');
+  const recentListEl = $id('vndbRecentList');
+  const idleStatus = statusEl.textContent;
   let current = null;
+  let pricePending = null;
+  let request = 0;
+
+  // Drop the loaded game before anything new loads, so a template can never be
+  // filled from a game that's no longer on screen. The number returned lets a
+  // slow answer notice that a newer request has replaced it.
+  function startRequest() {
+    current = null;
+    pricePending = null;
+    candidatesEl.hidden = true;
+    resultEl.hidden = true;
+    request += 1;
+    return request;
+  }
 
   const setStatus = (msg) => { statusEl.textContent = msg; };
 
   async function loadDetail(id) {
+    const mine = startRequest();
     setStatus('Loading…');
-    candidatesEl.hidden = true;
-    resultEl.hidden = true;
     try {
       const res = await fetch(`/api/vndb?id=${id}&lang=${lang}`);
       const body = await res.json();
+      if (mine !== request) return;
       if (!res.ok) throw new Error(body.error || 'Lookup failed');
       current = vndbData(body.vn, body.release);
       renderVndbMeta(metaEl, current);
       resultEl.hidden = false;
-      setStatus('');
-      if (lang === 'en') loadPrice(current);
+      setStatus('Templates now insert with these details.');
+      rememberGame({
+        id, japanese: current.japanese || body.vn.title, romaji: current.romaji, english: current.englishtitle,
+      });
+      renderRecent();
+      if (lang === 'en') pricePending = loadPrice(current);
     } catch (err) {
+      if (mine !== request) return;
       setStatus(err.message || 'Lookup failed');
     }
   }
@@ -529,6 +587,23 @@ function setupVndbLookup(editor, lang) {
     if (current === data) renderVndbMeta(metaEl, data);
   }
 
+  // The page's own language leads; romaji (or the original) sits under it.
+  function renderRecent() {
+    const games = readRecentGames();
+    recentEl.hidden = !games.length;
+    recentListEl.replaceChildren(...games.map((g) => {
+      const english = lang === 'en' && g.english;
+      const btn = textEl('button', '', 'pick');
+      btn.type = 'button';
+      btn.dataset.vndbId = g.id;
+      const name = textEl('span', english || g.japanese, 'pick-name');
+      if (!english) name.lang = 'ja';
+      btn.append(name);
+      if (g.romaji && g.romaji !== name.textContent) btn.append(textEl('span', g.romaji, 'pick-sub'));
+      return btn;
+    }));
+  }
+
   function renderCandidates(results) {
     if (!results.length) {
       setStatus('No matches');
@@ -550,21 +625,30 @@ function setupVndbLookup(editor, lang) {
     if (id) loadDetail(id);
   });
 
+  recentListEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-vndb-id]');
+    if (!btn) return;
+    input.value = btn.querySelector('.pick-name').textContent;
+    input.dispatchEvent(new Event('input'));
+    loadDetail(btn.dataset.vndbId);
+  });
+
   fetchBtn.addEventListener('click', async () => {
     const query = input.value.trim();
     if (!query) { setStatus('Paste a link or type a title'); return; }
-    resultEl.hidden = true;
-    candidatesEl.hidden = true;
     const idMatch = query.match(/vndb\.org\/v(\d+)/i) || query.match(/^v?(\d+)$/i);
     if (idMatch) { loadDetail(`v${idMatch[1]}`); return; }
+    const mine = startRequest();
     setStatus('Searching…');
     try {
       const res = await fetch(`/api/vndb?search=${encodeURIComponent(query)}`);
       const body = await res.json();
+      if (mine !== request) return;
       if (!res.ok) throw new Error(body.error || 'Search failed');
       if (body.results.length === 1) { loadDetail(body.results[0].id); return; }
       renderCandidates(body.results);
     } catch (err) {
+      if (mine !== request) return;
       setStatus(err.message || 'Search failed');
     }
   });
@@ -574,8 +658,32 @@ function setupVndbLookup(editor, lang) {
   });
 
   fillBtn.addEventListener('click', () => {
-    if (current) fillVndbDraft(editor, current);
+    if (!current) return;
+    editor.value = fillVndbText(editor.value, current);
+    editor.dispatchEvent(new Event('input'));
   });
+
+  renderRecent();
+
+  return {
+    // Template text with the loaded game's details in it, or untouched when no
+    // game is loaded. A template with a price line gives a price that's still
+    // loading a few seconds to arrive.
+    async fillTemplate(text) {
+      const data = current;
+      if (!data) return text;
+      if (pricePending && text.includes('💰')) {
+        await Promise.race([pricePending, new Promise((done) => { setTimeout(done, 5000); })]);
+      }
+      return fillVndbText(text, data);
+    },
+    // Clear Draft starts a new post, so the next template comes in blank again.
+    reset() {
+      startRequest();
+      input.value = '';
+      setStatus(idleStatus);
+    },
+  };
 }
 
 // Template rows: the Thai name over the English one (data-en), full text on
@@ -622,14 +730,15 @@ function setupEditorPage(lang) {
   const editor = $id('editor');
   const charCount = $id('charCount');
   const updateCount = () => { charCount.textContent = `${editor.value.length} chars`; };
-  setupSnippets(editor);
-  if (vndbCard) setupVndbLookup(editor, lang);
+  const lookup = vndbCard ? setupVndbLookup(editor, lang) : null;
+  setupSnippets(editor, lookup);
   editor.addEventListener('input', updateCount);
   $id('copyBtn').addEventListener('click', () => copyText($id('copyBtn'), editor.value));
   $id('clearBtn').addEventListener('click', () => {
     if (confirm('Clear the entire editor content?')) {
       editor.value = '';
       editor.focus();
+      lookup?.reset();
       clearAutosave();
       updateCount();
     }
