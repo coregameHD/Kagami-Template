@@ -1,44 +1,57 @@
 ---
 name: Kagami Template
-description: A private desktop toolbox that assembles house-format Facebook posts for Kagami Visual Novel and Kagami Nihongo.
+description: A private toolbox that assembles house-format Facebook posts for Kagami Visual Novel and Kagami Nihongo, in Thai, for phone and desktop.
 colors:
-  accent-slate: "light-dark(#475569, #94a3b8)"
   vn-red: "#ff4141"
-  vn-red-ink: "light-dark(#d42626, #ff4141)"
+  vn-red-text: "light-dark(#cc3434, #ff4141)"
+  vn-red-fg: "#1a0808"
   nihongo-pink: "#ff0f5f"
-  nihongo-pink-ink: "light-dark(#d4004b, #ff3d7d)"
+  nihongo-pink-text: "light-dark(#b0083e, #ff8fb3)"
+  nihongo-pink-fg: "#1a0a12"
+  tools-slate: "light-dark(#475569, #94a3b8)"
+  tools-slate-fg: "light-dark(#ffffff, #0f172a)"
   blog-indigo: "light-dark(#4f46e5, #818cf8)"
-  blog-indigo-block: "#4f46e5"
-  blog-indigo-ink: "light-dark(#4f46e5, #a5b4fc)"
-  danger-red: "light-dark(#dc2626, #f87171)"
-  accent-fill: "color-mix(in srgb, var(--accent) 78%, #000)"
-  accent-fill-hover: "color-mix(in srgb, var(--accent) 66%, #000)"
-  on-brand-white: "#ffffff"
+  blog-indigo-fg: "light-dark(#ffffff, #0a0a18)"
+  accent-wash: "color-mix(in srgb, var(--accent) 8%, var(--surface))"
   ground: "light-dark(#ffffff, #0c0c0f)"
   ground-vn: "light-dark(color-mix(in srgb, #ff4141 3%, #fff), #130404)"
   ground-nihongo: "light-dark(color-mix(in srgb, #ff0f5f 3%, #fff), #130410)"
   ground-blog: "light-dark(color-mix(in srgb, #4f46e5 7%, #fff), #0a0a18)"
   surface: "light-dark(#ffffff, #141418)"
   elevated: "light-dark(#fafafa, #1b1b21)"
+  rail: "light-dark(#f3f3f5, #0f0f12)"
   ink: "light-dark(#333333, #ededf0)"
-  muted: "light-dark(#6b7280, #9ca3af)"
+  muted: "light-dark(#626a76, #9ca3af)"
   line: "light-dark(#e7e7ea, #2a2a31)"
 typography:
-  display:
+  logo:
+    fontFamily: "Chillax, Noto Sans, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 600
+    letterSpacing: "-0.01em"
+  page-title:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
-    fontSize: "2rem"
+    fontSize: "1.5rem"
     fontWeight: 800
-    lineHeight: 1.15
+    lineHeight: 1.3
     letterSpacing: "-0.02em"
-  title-block:
+  section-title:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
     fontSize: "1.2rem"
     fontWeight: 800
+    lineHeight: 1.4
     letterSpacing: "-0.01em"
   headline:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
-    fontSize: "0.95rem"
+    fontSize: "1rem"
     fontWeight: 800
+    lineHeight: 1.4
+    letterSpacing: "-0.01em"
+  group-label:
+    fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 800
+    lineHeight: 1.4
     letterSpacing: "-0.01em"
   body:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
@@ -54,175 +67,140 @@ typography:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 700
-    lineHeight: 1.35
+    lineHeight: 1.4
   label:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 500
+    fontWeight: 400
+    lineHeight: 1.5
   caption:
     fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.4
-  group-label:
-    fontFamily: "Noto Sans, Noto Sans Thai Looped, Noto Sans JP, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 700
   mono:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: "0.85rem"
+    fontWeight: 400
 rounded:
   none: "0px"
-  md: "8px"
-  lg: "10px"
+  check: "4px"
+  control: "8px"
+  panel: "16px"
 spacing:
-  hair: "2px"
   xs: "0.25rem"
   sm: "0.5rem"
   md: "0.75rem"
   base: "1rem"
   lg: "1.25rem"
   xl: "2rem"
-  page-y: "3.5rem"
-  page-x: "4rem"
+  tap: "44px"
+  bar: "56px"
 components:
   button-primary:
-    backgroundColor: "{colors.accent-fill}"
-    textColor: "{colors.on-brand-white}"
+    backgroundColor: "{colors.vn-red}"
+    textColor: "{colors.vn-red-fg}"
     typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    padding: "6px 12px"
-  button-primary-hover:
-    backgroundColor: "{colors.accent-fill-hover}"
+    rounded: "{rounded.control}"
+    height: "{spacing.tap}"
+    padding: "0 1rem"
   button-outline:
     backgroundColor: "transparent"
-    textColor: "{colors.accent-slate}"
+    textColor: "{colors.vn-red-text}"
     typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    padding: "6px 12px"
+    rounded: "{rounded.control}"
+    height: "{spacing.tap}"
+    padding: "0 1rem"
   button-quiet:
     backgroundColor: "transparent"
-    textColor: "{colors.muted}"
-    typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    padding: "6px 12px"
-  button-quiet-hover:
-    backgroundColor: "{colors.elevated}"
     textColor: "{colors.ink}"
-  button-danger:
-    backgroundColor: "transparent"
-    textColor: "{colors.danger-red}"
     typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    padding: "6px 12px"
+    rounded: "{rounded.control}"
+    height: "{spacing.tap}"
+    padding: "0 1rem"
   input:
     backgroundColor: "{colors.elevated}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
-    rounded: "{rounded.md}"
-    padding: "0.45rem 0.7rem"
-  input-focus:
+    rounded: "{rounded.control}"
+    height: "{spacing.tap}"
+    padding: "0.5rem 0.75rem"
+  checkbox:
     backgroundColor: "{colors.surface}"
-  nav-link:
+    rounded: "{rounded.check}"
+    size: "1.25rem"
+  row:
     backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.row-name}"
+    rounded: "{rounded.none}"
+    height: "{spacing.tap}"
+    padding: "0.5rem 0.6rem"
+  top-bar:
+    backgroundColor: "{colors.rail}"
+    height: "{spacing.bar}"
+  menu-panel:
+    backgroundColor: "{colors.rail}"
+    rounded: "{rounded.panel}"
+    width: "20rem"
+  nav-link:
     textColor: "{colors.muted}"
     typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    padding: "0.35rem 0.6rem"
-  nav-link-hover:
-    backgroundColor: "{colors.elevated}"
-    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    height: "{spacing.tap}"
+    padding: "0 0.6rem"
   nav-link-active:
-    textColor: "{colors.accent-slate}"
-  template-row:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    typography: "{typography.row-name}"
-    rounded: "{rounded.md}"
-    padding: "0.45rem 0.6rem"
-  template-row-hover:
-    backgroundColor: "{colors.elevated}"
-  template-row-line:
-    textColor: "{colors.muted}"
-    typography: "{typography.caption}"
-  snippet-row:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    typography: "{typography.row-name}"
-    rounded: "{rounded.none}"
-    padding: "0.45rem 0.6rem"
-  snippet-row-hover:
-    backgroundColor: "{colors.elevated}"
-  side-nav:
-    backgroundColor: "light-dark(#f3f3f5, #0f0f12)"
-    textColor: "{colors.ink}"
-    width: "216px"
-    padding: "0"
-  nav-section:
-    typography: "{typography.headline}"
-    padding: "0.95rem 1.25rem"
-  form-section:
-    padding: "1.4rem 2rem 1.6rem"
+    backgroundColor: "{colors.accent-wash}"
+    textColor: "{colors.vn-red-text}"
+  page-head:
+    backgroundColor: "{colors.surface}"
+    typography: "{typography.page-title}"
+    padding: "1.25rem 1rem"
   pane-head:
-    padding: "0.85rem 1.25rem"
-  doc-card:
-    rounded: "{rounded.lg}"
-    padding: "1.4rem 1.6rem"
+    typography: "{typography.headline}"
+    height: "{spacing.bar}"
   dir-row:
-    backgroundColor: "transparent"
-    textColor: "{colors.muted}"
-    height: "3.75rem"
-  dir-row-hover:
-    backgroundColor: "{colors.elevated}"
     textColor: "{colors.ink}"
-  dir-block-vn:
-    backgroundColor: "{colors.vn-red}"
-    textColor: "{colors.on-brand-white}"
-    typography: "{typography.title-block}"
     rounded: "{rounded.none}"
-    width: "17.5rem"
-    padding: "0 1.25rem"
-  dir-block-nihongo:
-    backgroundColor: "{colors.nihongo-pink}"
-    textColor: "{colors.on-brand-white}"
-    typography: "{typography.title-block}"
-    rounded: "{rounded.none}"
-    width: "17.5rem"
-    padding: "0 1.25rem"
-  dir-block-blog:
-    backgroundColor: "{colors.blog-indigo-block}"
-    textColor: "{colors.on-brand-white}"
-    typography: "{typography.title-block}"
-    rounded: "{rounded.none}"
-    width: "17.5rem"
-    padding: "0 1.25rem"
+    height: "60px"
+    padding: "0.6rem 0.75rem"
+  code-block:
+    backgroundColor: "{colors.elevated}"
+    typography: "{typography.mono}"
+    rounded: "{rounded.control}"
+    padding: "0.85rem 1rem"
 ---
 
 # Design System: Kagami Template
 
 <!-- impeccable:design-map -->
 Name: Kagami Template
-Colors: primary: accent-slate light-dark(#475569, #94a3b8); secondary: blog-indigo light-dark(#4f46e5, #818cf8); tertiary: vn-red-ink light-dark(#d42626, #ff4141); neutral: on-brand-white #ffffff (+17 more in the sidecar)
-Fonts: Noto Sans (display, title-block, headline, body, body-editor, row-name, label, caption, group-label); ui-monospace (mono)
-Spacing: hair 2px, xs 0.25rem, sm 0.5rem, md 0.75rem, base 1rem, lg 1.25rem, xl 2rem, page-y 3.5rem, page-x 4rem
-Radius: none 0px, md 8px, lg 10px
+Colors: Visual Novel red #ff4141 (text on light #cc3434); Nihongo pink #ff0f5f (text on light #b0083e); Tools slate #475569; Blog indigo #4f46e5; ink #333333 on white or near-white. Dark mode: near-black tinted towards the accent.
+Fonts: Noto Sans, Noto Sans Thai Looped, Noto Sans JP (everything); Chillax (logo only). Self-hosted, see assets/fonts.css
+Radius: panel 16px, control 8px, check 4px, rows and panes 0
+Breakpoints: phone base, 768px, 1280px (min-width only)
 North Star: "The Quiet Workbench"
 Rules:
-- The One Accent Rule. A page sets its world once, with `data-accent` on `<html>`; everything accented reads `var(--accent)`.
-- The Block and Ink Rule. A brand colour fills a block (`--brand`) and carries white text only at large bold sizes.
-- The Tinted Night Rule. In dark mode the ground takes a faint cast of the page's world (#130404 for VN, #130410 for Nihongo, #0a0a18 for Blog); surfaces and lines stay neutral.
-- The Alternating Column Rule. In an editor the writing column sits on the world-tinted ground and the side columns sit on neutral surface, so the columns separate by tone in both themes.
-- The Deep Fill Rule. A filled button never uses the raw accent behind white text; it uses accent-fill.
-- The Heavy Name Rule. Anything that names a page, a section or a tool is 800 weight with negative tracking; nothing else is bold except the active nav link and a live Resume action.
-- The Tabular Count Rule. Draft counts and ages use `font-variant-numeric: tabular-nums` so they align down the directory.
-- The Hairline Rule. Regions are divided by a single 1px `--line` rule, never by shadow.
-- (+1 more)
+- The One Accent Rule. Each page has one accent, and it tells you where you are: red for Visual Novel, pink for Nihongo, slate for Tools (the home page), indigo for Blog and guides. Set it with `data-accent` on `<html>` and read `var(--accent)`. No page shows another section's colour, the menu and the home page included.
+- The Fixed Brand Rule. Never change #FF4141 or #FF0F5F: no darkening, no mixing, no hover shade. If contrast fails, change the text on top or the wash behind.
+- The Dark on Bright Rule. Text and icons on red or pink are dark (`--accent-fg`), never white. Red or pink text on a light page uses the darker shade (`--accent-text`: #CC3434, #B0083E).
+- The Tinted Night Rule. Dark mode is near-black tinted towards the accent (#130404 VN, #130410 Nihongo, #0a0a18 Blog). The home page is a neutral #0c0c0f.
+- The Extra Bold Heading Rule. Every heading is 800 and body text is 400. In between, 700 marks row names, the active link and the main button.
+- The Logo Rule. Chillax is for the wordmark in the top bar and nothing else.
+- The Phone First Rule. Base styles are the phone layout. `min-width` queries at 768px and 1280px widen it; never write a `max-width` query.
+- The Title and One Sentence Rule. Every page starts with an h1 and at most one short, factual sentence.
+- The 44px Rule. Anything tappable is at least 44px tall, at every width. Links inside a sentence are the only exception.
+- The Hairline Rule. Sections are separated by one 1px `--line` rule. No box goes inside another box.
+- The Float Only Rule. Only something that floats gets a shadow. Today that is the phone menu.
+- The Two Corner Rule. 16px on large floating panels, 8px on buttons, fields and code blocks. Full-width rows and panes are square; the checkbox is 4px.
+- The Tabler Rule. Icons are Tabler outline SVGs in `assets/icons/`, painted with a CSS mask. No emoji, no drawn-in-CSS arrows, no other set. Menu and list items stay plain text with nothing in front of them.
+- The Thai First Rule. The interface is in Thai. Names (Visual Novel, Nihongo, VNDB, Steam) and small secondary labels can stay in English.
 Don't:
-- Don't add box-shadows, transitions or animation; state changes are instant.
+- Don't change the brand red or pink, or put white on them.
+- Don't show a second section's colour on a page, or use a separate red for destructive buttons; next to the red accent it can't be told apart.
+- Don't put a box inside a box, or wrap page sections in cards.
+- Don't add shadows to anything that doesn't float, or any animation.
+- Don't use emoji or glyphs as icons (post template text is exempt: it is output, not interface).
+- Don't add startup-style heroes, big statistic tiles, grids of identical icon cards, or gradient text.
 - Don't hardcode an accent hex outside `style.css`.
-- Don't wrap work-pane sections in outlined or rounded cards; boxed cards belong to doc pages only.
-- Don't put white text on the raw accent; filled buttons use the deep accent fill.
-- Don't set small text in a raw brand block colour on the page ground.
-- Don't add eyebrow or kicker labels, hero metrics or identical icon-card grids.
-- Don't add glyph or emoji icons to interface chrome (post template text is exempt; it is output, not UI).
 Full: .impeccable/design-full.md (read a section when you need its detail)

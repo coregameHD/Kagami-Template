@@ -1,54 +1,9 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T19:50:14.693950+00:00",
+  "generatedAt": "2026-12-27T00:00:00+00:00",
   "title": "Design System: Kagami Template",
   "extensions": {
     "colorMeta": {
-      "accent-slate": {
-        "role": "primary",
-        "displayName": "Kagami Slate",
-        "canonical": "light-dark(#475569, #94a3b8)",
-        "tonalRamp": [
-          "#22252b",
-          "#373e48",
-          "#4b5767",
-          "#5e6f88",
-          "#8191a7",
-          "#a7b1be",
-          "#ccd0d7",
-          "#f1f2f3"
-        ]
-      },
-      "accent-fill": {
-        "role": "primary",
-        "displayName": "Deep Accent Fill",
-        "canonical": "color-mix(in srgb, var(--accent) 78%, #000)",
-        "tonalRamp": [
-          "#22252b",
-          "#373e48",
-          "#4b5767",
-          "#5e6f88",
-          "#8191a7",
-          "#a7b1be",
-          "#ccd0d7",
-          "#f1f2f3"
-        ]
-      },
-      "accent-fill-hover": {
-        "role": "primary",
-        "displayName": "Deep Accent Fill Hover",
-        "canonical": "color-mix(in srgb, var(--accent) 66%, #000)",
-        "tonalRamp": [
-          "#22252b",
-          "#373e48",
-          "#4b5767",
-          "#5e6f88",
-          "#8191a7",
-          "#a7b1be",
-          "#ccd0d7",
-          "#f1f2f3"
-        ]
-      },
       "vn-red": {
         "role": "primary",
         "displayName": "Visual Novel Red",
@@ -62,6 +17,36 @@
           "#ed7878",
           "#edb5b5",
           "#f8ecec"
+        ]
+      },
+      "vn-red-text": {
+        "role": "primary",
+        "displayName": "Visual Novel Red Text",
+        "canonical": "light-dark(#cc3434, #ff4141)",
+        "tonalRamp": [
+          "#390e0e",
+          "#621919",
+          "#8f2424",
+          "#b72e2e",
+          "#d45454",
+          "#e08585",
+          "#edb6b6",
+          "#faebeb"
+        ]
+      },
+      "vn-red-fg": {
+        "role": "primary",
+        "displayName": "Text on Red",
+        "canonical": "#1a0808",
+        "tonalRamp": [
+          "#371111",
+          "#5e1d1d",
+          "#882a2a",
+          "#b03636",
+          "#cd5b5b",
+          "#db8a8a",
+          "#e9b9b9",
+          "#f9ebeb"
         ]
       },
       "nihongo-pink": {
@@ -79,6 +64,66 @@
           "#f8ecf0"
         ]
       },
+      "nihongo-pink-text": {
+        "role": "primary",
+        "displayName": "Nihongo Pink Text",
+        "canonical": "light-dark(#b0083e, #ff8fb3)",
+        "tonalRamp": [
+          "#440318",
+          "#750529",
+          "#ab083c",
+          "#dc0a4d",
+          "#f63271",
+          "#f86d9a",
+          "#fba7c2",
+          "#fee7ee"
+        ]
+      },
+      "nihongo-pink-fg": {
+        "role": "primary",
+        "displayName": "Text on Pink",
+        "canonical": "#1a0a12",
+        "tonalRamp": [
+          "#341424",
+          "#58223d",
+          "#813259",
+          "#a64073",
+          "#c36494",
+          "#d490b2",
+          "#e6bdd1",
+          "#f8edf2"
+        ]
+      },
+      "tools-slate": {
+        "role": "secondary",
+        "displayName": "Tools Slate",
+        "canonical": "light-dark(#475569, #94a3b8)",
+        "tonalRamp": [
+          "#1d222b",
+          "#313b49",
+          "#48566a",
+          "#5d6f89",
+          "#7f90a9",
+          "#a4b0c1",
+          "#c8d0da",
+          "#f0f2f5"
+        ]
+      },
+      "tools-slate-fg": {
+        "role": "secondary",
+        "displayName": "Text on Slate",
+        "canonical": "light-dark(#ffffff, #0f172a)",
+        "tonalRamp": [
+          "#242424",
+          "#3d3d3d",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
       "blog-indigo": {
         "role": "secondary",
         "displayName": "Blog Indigo",
@@ -94,88 +139,13 @@
           "#eeeef7"
         ]
       },
-      "blog-indigo-block": {
+      "blog-indigo-fg": {
         "role": "secondary",
-        "displayName": "Blog Indigo Block",
-        "canonical": "#4f46e5",
+        "displayName": "Text on Indigo",
+        "canonical": "light-dark(#ffffff, #0a0a18)",
         "tonalRamp": [
-          "#171637",
-          "#221e61",
-          "#282290",
-          "#2b21c4",
-          "#534bdd",
-          "#8c87de",
-          "#bebce6",
-          "#eeeef7"
-        ]
-      },
-      "vn-red-ink": {
-        "role": "tertiary",
-        "displayName": "VN Red Ink",
-        "canonical": "light-dark(#d42626, #ff4141)",
-        "tonalRamp": [
-          "#361717",
-          "#5f2121",
-          "#8c2626",
-          "#be2828",
-          "#d75151",
-          "#db8a8a",
-          "#e5bdbd",
-          "#f6eeee"
-        ]
-      },
-      "nihongo-pink-ink": {
-        "role": "tertiary",
-        "displayName": "Nihongo Pink Ink",
-        "canonical": "light-dark(#d4004b, #ff3d7d)",
-        "tonalRamp": [
-          "#3c1020",
-          "#6c1333",
-          "#a21044",
-          "#df0753",
-          "#f53378",
-          "#ed78a1",
-          "#edb5c9",
-          "#f8ecf1"
-        ]
-      },
-      "blog-indigo-ink": {
-        "role": "tertiary",
-        "displayName": "Blog Indigo Ink",
-        "canonical": "light-dark(#4f46e5, #a5b4fc)",
-        "tonalRamp": [
-          "#171637",
-          "#221e61",
-          "#282290",
-          "#2b21c4",
-          "#534bdd",
-          "#8c87de",
-          "#bebce6",
-          "#eeeef7"
-        ]
-      },
-      "danger-red": {
-        "role": "tertiary",
-        "displayName": "Alarm Red",
-        "canonical": "light-dark(#dc2626, #f87171)",
-        "tonalRamp": [
-          "#361616",
-          "#602020",
-          "#8e2424",
-          "#c12525",
-          "#da4e4e",
-          "#dc8989",
-          "#e6bdbd",
-          "#f6eeee"
-        ]
-      },
-      "on-brand-white": {
-        "role": "neutral",
-        "displayName": "On-Brand White",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "#262626",
-          "#404040",
+          "#242424",
+          "#3d3d3d",
           "#595959",
           "#737373",
           "#949494",
@@ -183,6 +153,11 @@
           "#d1d1d1",
           "#f2f2f2"
         ]
+      },
+      "accent-wash": {
+        "role": "tertiary",
+        "displayName": "Accent Wash",
+        "canonical": "color-mix(in srgb, var(--accent) 8%, var(--surface))"
       },
       "ground": {
         "role": "neutral",
@@ -201,7 +176,7 @@
       },
       "ground-vn": {
         "role": "neutral",
-        "displayName": "VN Night Ground",
+        "displayName": "VN Ground",
         "canonical": "light-dark(color-mix(in srgb, #ff4141 3%, #fff), #130404)",
         "tonalRamp": [
           "#351818",
@@ -216,7 +191,7 @@
       },
       "ground-nihongo": {
         "role": "neutral",
-        "displayName": "Nihongo Night Ground",
+        "displayName": "Nihongo Ground",
         "canonical": "light-dark(color-mix(in srgb, #ff0f5f 3%, #fff), #130410)",
         "tonalRamp": [
           "#35182f",
@@ -231,7 +206,7 @@
       },
       "ground-blog": {
         "role": "neutral",
-        "displayName": "Blog Night Ground",
+        "displayName": "Blog Ground",
         "canonical": "light-dark(color-mix(in srgb, #4f46e5 7%, #fff), #0a0a18)",
         "tonalRamp": [
           "#1d1d2f",
@@ -274,6 +249,21 @@
           "#f2f2f3"
         ]
       },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail",
+        "canonical": "light-dark(#f3f3f5, #0f0f12)",
+        "tonalRamp": [
+          "#202027",
+          "#383843",
+          "#515161",
+          "#68687d",
+          "#8a8a9e",
+          "#acacb9",
+          "#cdcdd5",
+          "#f1f1f3"
+        ]
+      },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
@@ -292,16 +282,16 @@
       "muted": {
         "role": "neutral",
         "displayName": "Muted",
-        "canonical": "light-dark(#6b7280, #9ca3af)",
+        "canonical": "light-dark(#626a76, #9ca3af)",
         "tonalRamp": [
-          "#242628",
-          "#3c3e44",
-          "#535760",
-          "#69707c",
-          "#8b919d",
-          "#adb1b8",
-          "#cfd0d4",
-          "#f2f2f3"
+          "#202327",
+          "#383c43",
+          "#515862",
+          "#68717d",
+          "#8a929e",
+          "#abb1ba",
+          "#cdd0d5",
+          "#f1f2f3"
         ]
       },
       "line": {
@@ -321,74 +311,82 @@
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "The single page title on the homepage and doc pages."
+      "logo": {
+        "displayName": "Logo",
+        "purpose": "The \"Kagami + section\" wordmark only. Chillax."
       },
-      "title-block": {
-        "displayName": "Title Block",
-        "purpose": "Tool names inside homepage brand blocks, white on brand colour."
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "The h1 on every page: 1.5rem on phones, 1.2rem in an editor's one-line desktop header, 2rem on the home and guide pages from 768px."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Guide page sections."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section, pane and doc card headings."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Default reading text; doc pages cap at 840px."
-      },
-      "body-editor": {
-        "displayName": "Body Editor",
-        "purpose": "The bare post editor and the generators' long-text column."
-      },
-      "row-name": {
-        "displayName": "Row Name",
-        "purpose": "The name on a template row."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Field labels, buttons, nav links, counts."
-      },
-      "caption": {
-        "displayName": "Caption",
-        "purpose": "Template row first line (400), snippet chips (500), homepage drafts-left count (700, brand ink)."
+        "purpose": "Pane heads, form sections, nav sections, home groups."
       },
       "group-label": {
         "displayName": "Group Label",
-        "purpose": "Nav group names, homepage group headings and templates-column group labels, muted, sentence case."
+        "purpose": "Muted labels over a group of rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text and fields."
+      },
+      "body-editor": {
+        "displayName": "Body Editor",
+        "purpose": "The post being written."
+      },
+      "row-name": {
+        "displayName": "Row Name",
+        "purpose": "The Thai name on a template or snippet row; 1rem on the home page."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, nav links, counts. Buttons use 500, the filled one 700."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "The English name under a row, status lines, draft ages."
       },
       "mono": {
         "displayName": "Mono",
-        "purpose": "Code blocks on doc pages only."
+        "purpose": "Commands on the publish guide."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 12px 32px rgb(0 0 0 / 0.22)",
+        "purpose": "The phone and tablet menu panel, the only floating element."
+      }
+    ],
     "motion": [],
     "breakpoints": [
       {
-        "name": "desktop-min",
+        "name": "phone",
+        "value": "0"
+      },
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "desktop",
         "value": "1280px"
       }
     ],
     "focusRing": {
       "value": "outline: 2px solid var(--accent); outline-offset: 2px",
-      "purpose": "All focusable elements; directory rows use outline-offset -2px."
+      "purpose": "All focusable elements; full-width rows use outline-offset -2px."
     },
     "washes": [
       {
         "name": "accent-wash",
-        "value": "color-mix(in srgb, var(--accent) 10%, transparent)",
-        "purpose": "Active nav link and outline-button hover."
-      },
-      {
-        "name": "brand-block-hover",
-        "value": "color-mix(in srgb, var(--brand) 88%, #000)",
-        "purpose": "Homepage brand block on row hover."
-      },
-      {
-        "name": "press-wash",
-        "value": "color-mix(in srgb, var(--accent) 12%, transparent)",
-        "purpose": "Template row and chip press."
+        "value": "color-mix(in srgb, var(--accent) 8%, var(--surface))",
+        "purpose": "Active link, hover, pressed row, home row with a draft."
       },
       {
         "name": "selection-wash",
@@ -403,183 +401,197 @@
     },
     "workspaceGrids": [
       {
+        "name": "phone",
+        "value": "one column",
+        "purpose": "All editors below 768px."
+      },
+      {
+        "name": "tablet",
+        "value": "20rem minmax(0, 1fr)",
+        "purpose": "All editors from 768px."
+      },
+      {
         "name": "editor-3col",
         "value": "280px minmax(0, 1fr) 320px",
-        "purpose": "VN editors: templates | draft | VNDB + snippets."
+        "purpose": "VN editors from 1280px: templates | draft | VNDB + snippets."
       },
       {
         "name": "gen-3col",
         "value": "340px minmax(0, 1fr) 380px",
-        "purpose": "Generators and Blog: fields in post order | long text | preview."
+        "purpose": "Generators and Blog from 1280px: fields | long text | preview."
       }
-    ]
+    ],
+    "icons": {
+      "set": "Tabler Icons, outline (MIT)",
+      "path": "assets/icons/",
+      "method": "CSS mask, currentColor"
+    }
   },
   "components": [
     {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Main action in a pane foot or card (Copy to Clipboard, Insert, Fill Draft).",
-      "html": "<button class=\"ds-btn\">Copy to Clipboard</button>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;--fill:color-mix(in srgb,var(--accent) 78%,#000);background:var(--fill);color:#fff;border:1px solid var(--fill);}.ds-btn:hover{--fill:color-mix(in srgb,var(--accent) 66%,#000);}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+      "description": "Main action: Copy, Fill Draft, Download. Dark text on red and pink.",
+      "html": "<button class=\"b\">คัดลอก</button>",
+      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.b{font:inherit;font-size:0.875rem;font-weight:500;min-height:44px;padding:0 1rem;border-radius:8px;cursor:pointer;background:transparent;background:var(--accent);border:1px solid var(--accent);color:var(--accent-fg);font-weight:700;}.b:hover{border-color:var(--ink);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary actions: lookups, VNDB fetch, candidate picks.",
-      "html": "<button class=\"ds-btn-outline\">Fetch</button>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn-outline{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:transparent;color:var(--accent);border:1px solid var(--accent);}.ds-btn-outline:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}.ds-btn-outline:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+      "description": "Lookups: VNDB, Jisho.",
+      "html": "<button class=\"b\">ค้นหา</button>",
+      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.b{font:inherit;font-size:0.875rem;font-weight:500;min-height:44px;padding:0 1rem;border-radius:8px;cursor:pointer;background:transparent;border:1px solid var(--accent);color:var(--accent-text);}.b:hover{background:var(--wash);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Quiet Button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Low-emphasis chrome such as the theme toggle.",
-      "html": "<button class=\"ds-btn-quiet\">Dark mode</button>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn-quiet{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:transparent;color:var(--muted);border:1px solid var(--line);}.ds-btn-quiet:hover{color:var(--ink);background:var(--elevated);}.ds-btn-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
-    },
-    {
-      "name": "Danger Button",
-      "kind": "button",
-      "refersTo": "button-danger",
-      "description": "Destructive action only (Clear Draft).",
-      "html": "<button class=\"ds-btn-danger\">Clear Draft</button>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-btn-danger{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:transparent;--danger:light-dark(#dc2626,#f87171);color:var(--danger);border:1px solid var(--danger);}.ds-btn-danger:hover{background:color-mix(in srgb,var(--danger) 10%,transparent);}.ds-btn-danger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+      "description": "Clear Draft (asks first), Paste, Copy command.",
+      "html": "<button class=\"b\">ล้างร่าง</button>",
+      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.b{font:inherit;font-size:0.875rem;font-weight:500;min-height:44px;padding:0 1rem;border-radius:8px;cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--ink);}.b:hover{background:var(--elevated);border-color:var(--muted);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Labelled text input; elevated fill, accent border on focus.",
-      "html": "<div class=\"ds-field\"><label for=\"ds-jt\">Japanese Text</label><input id=\"ds-jt\" class=\"ds-input\" type=\"text\" placeholder=\"Type here\"></div>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-field label{display:block;font-size:0.875rem;font-weight:500;color:var(--muted);margin-bottom:0.25rem;}.ds-input{width:100%;box-sizing:border-box;padding:0.45rem 0.7rem;border:1px solid var(--line);border-radius:8px;background:var(--elevated);color:var(--ink);font:inherit;}.ds-input::placeholder{color:var(--muted);}.ds-input:focus{border-color:var(--accent);background:var(--surface);outline:none;}"
+      "description": "Labelled field, 44px tall.",
+      "html": "<div><label for=\"f\">ชื่อเกม</label><input id=\"f\" type=\"text\"></div>",
+      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}label{display:block;font-size:0.875rem;color:var(--muted);margin-bottom:0.25rem;}input{width:100%;box-sizing:border-box;min-height:44px;padding:0.5rem 0.75rem;border:1px solid var(--line);border-radius:8px;background:var(--elevated);color:var(--ink);font:inherit;}input:focus{border-color:var(--accent);background:var(--surface);outline:1px solid var(--accent);}"
     },
     {
       "name": "Template Row",
       "kind": "custom",
-      "refersTo": "template-row",
-      "description": "Quiet list row in the VN templates column: name over its first telling line, full template text as tooltip.",
-      "html": "<div class=\"ds-col\"><span class=\"ds-glabel\">News</span><button class=\"ds-tpl\" title=\"Full template text\"><span class=\"ds-tpl-name\">Announcement</span><span class=\"ds-tpl-line\">The game is now available on Steam</span></button><button class=\"ds-tpl\" title=\"Full template text\"><span class=\"ds-tpl-name\">Update</span><span class=\"ds-tpl-line\">Release Date · Website</span></button></div>",
-      "css": ":host{--bg:light-dark(color-mix(in srgb,#ff4141 3%,#fff),#130404);--accent:#ff4141;--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-col{background:var(--surface);width:280px;padding:1rem 1.25rem;display:grid;gap:1px;}.ds-glabel{font-size:0.75rem;font-weight:700;color:var(--muted);margin-bottom:0.2rem;padding:0 0.6rem;}.ds-tpl{display:grid;gap:1px;width:100%;min-width:0;padding:0.45rem 0.6rem;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;}.ds-tpl:hover{background:var(--elevated);}.ds-tpl:active{background:color-mix(in srgb,var(--accent) 12%,transparent);}.ds-tpl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.ds-tpl-name{font-size:0.875rem;font-weight:700;line-height:1.35;}.ds-tpl-line{font-size:0.8125rem;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}"
+      "refersTo": "row",
+      "description": "Plain-text row: Thai name over the English one, a thin line between rows.",
+      "html": "<div><button class=\"r\"><b>เปิดตัวเกมใหม่</b><span>New Game Announcement</span></button><button class=\"r\"><b>เลื่อนวันวางจำหน่าย</b><span>Release Delay</span></button></div>",
+      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}div{width:260px;background:var(--surface);}.r{display:grid;align-content:center;gap:1px;width:100%;min-height:44px;padding:0.5rem 0.6rem;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;}.r+.r{border-top:1px solid var(--line);}.r:hover{background:var(--elevated);}b{font-size:0.875rem;line-height:1.4;}span{font-size:0.8125rem;color:var(--muted);}"
     },
     {
-      "name": "Snippet Chips",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Wrap-chips for small one-line snippets (links, date, note) in the tools column.",
-      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip\">Website</button><button class=\"ds-chip\">X (Twitter)</button><button class=\"ds-chip\">Youtube</button><button class=\"ds-chip\">Steam</button><button class=\"ds-chip\">Source</button></div>",
-      "css": ":host{--bg:light-dark(color-mix(in srgb,#ff4141 3%,#fff),#130404);--accent:#ff4141;--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-chip-row{display:flex;flex-wrap:wrap;gap:0.4rem;max-width:280px;}.ds-chip{font:inherit;font-size:0.8125rem;font-weight:500;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--elevated);color:var(--ink);cursor:pointer;}.ds-chip:hover{border-color:var(--accent);color:var(--accent);}.ds-chip:active{background:color-mix(in srgb,var(--accent) 12%,transparent);}.ds-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
-    },
-    {
-      "name": "Side Nav",
+      "name": "Menu Links",
       "kind": "nav",
-      "refersTo": "side-nav",
-      "description": "Shared fixed nav: brand, muted group labels, links with accent-washed active state.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">Kagami <span>Visual Novel</span></a><div class=\"ds-group\"><span class=\"ds-glabel\">Visual Novel</span><a href=\"#\" class=\"ds-active\">Japanese</a><a href=\"#\">English</a><a href=\"#\">Media</a></div></nav>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-nav{width:232px;display:flex;flex-direction:column;gap:1.5rem;padding:1.1rem 0.9rem;background:var(--surface);border-right:1px solid var(--line);}.ds-brand{font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;color:var(--ink);text-decoration:none;padding:0.2rem 0.6rem;}.ds-brand span{color:var(--accent);}.ds-group{display:grid;gap:2px;}.ds-glabel{font-size:0.75rem;font-weight:700;color:var(--muted);padding:0 0.6rem 0.3rem;}.ds-group a{display:block;color:var(--muted);text-decoration:none;font-size:0.875rem;font-weight:500;padding:0.35rem 0.6rem;border-radius:8px;}.ds-group a:hover{color:var(--ink);background:var(--elevated);}.ds-group a.ds-active{color:var(--accent);font-weight:700;background:color-mix(in srgb,var(--accent) 10%,transparent);}.ds-group a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+      "refersTo": "nav-link",
+      "description": "Section with its tools; the active link takes the page accent.",
+      "html": "<nav><strong>Visual Novel</strong><a class=\"on\" href=\"#\">เกมฝั่งญี่ปุ่น</a><a href=\"#\">เกมฝั่งอังกฤษ</a></nav>",
+      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}nav{width:216px;background:var(--rail);padding:0 0.65rem 0.65rem;box-sizing:border-box;}strong{display:flex;align-items:center;min-height:48px;padding:0 0.6rem;font-weight:800;}a{display:flex;align-items:center;min-height:44px;padding:0 0.6rem;border-radius:8px;color:var(--muted);font-size:0.875rem;text-decoration:none;}a:hover{background:var(--wash);color:var(--ink);}a.on{color:var(--accent-text);font-weight:700;background:var(--wash);}"
     },
     {
-      "name": "Brand Block Directory Row",
+      "name": "Home Directory Row",
       "kind": "custom",
       "refersTo": "dir-row",
-      "description": "Homepage tool row: square brand block, draft age and first line, Resume or Open action. --brand fills, --brand-ink colours small text.",
-      "html": "<section class=\"ds-dir\" data-brand=\"vn\"><h2>Visual Novel</h2><a class=\"ds-row ds-has\" href=\"#\"><span class=\"ds-name\">Japanese</span><span class=\"ds-state\"><span class=\"ds-age\">12 min ago</span><span class=\"ds-line\">New route announced<span class=\"ds-sub\">Spring release</span></span></span><span class=\"ds-act\">Resume</span></a><a class=\"ds-row\" href=\"#\"><span class=\"ds-name\">English</span><span class=\"ds-state\">No draft</span><span class=\"ds-act\">Open</span></a></section><section class=\"ds-dir\" data-brand=\"nihongo\"><h2>Nihongo</h2><a class=\"ds-row\" href=\"#\"><span class=\"ds-name\" lang=\"th\">คำศัพท์</span><span class=\"ds-state\">No draft</span><span class=\"ds-act\">Open</span></a></section><section class=\"ds-dir\" data-brand=\"blog\"><h2>Blog</h2><a class=\"ds-row\" href=\"#\"><span class=\"ds-name\">Post Generator</span><span class=\"ds-state\">No draft</span><span class=\"ds-act\">Open</span></a></section>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-dir{margin-bottom:2.25rem;}.ds-dir[data-brand=vn]{--brand:#ff4141;--brand-ink:light-dark(#d42626,#ff4141);}.ds-dir[data-brand=nihongo]{--brand:#ff0f5f;--brand-ink:light-dark(#d4004b,#ff3d7d);}.ds-dir[data-brand=blog]{--brand:#4f46e5;--brand-ink:light-dark(#4f46e5,#a5b4fc);}.ds-dir h2{font-size:0.75rem;font-weight:700;color:var(--muted);margin:0 0 0.5rem;}.ds-row{display:grid;grid-template-columns:17.5rem minmax(0,1fr) 6rem;min-height:3.75rem;border-top:1px solid var(--line);color:var(--muted);text-decoration:none;}.ds-row:last-child{border-bottom:1px solid var(--line);}.ds-row:hover{background:var(--elevated);color:var(--ink);}.ds-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}.ds-name{display:flex;align-items:center;padding:0 1.25rem;background:var(--brand);color:#fff;font-size:1.2rem;font-weight:800;letter-spacing:-0.01em;}.ds-row:hover .ds-name{background:color-mix(in srgb,var(--brand) 88%,#000);}.ds-state{display:flex;align-items:center;gap:1.25rem;padding:0 1.5rem;min-width:0;font-size:0.9375rem;}.ds-age{flex:none;width:6.5rem;font-size:0.875rem;font-variant-numeric:tabular-nums;}.ds-line{flex:1;min-width:0;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.ds-sub{color:var(--muted);font-weight:400;margin-left:0.75rem;}.ds-act{display:flex;align-items:center;justify-content:flex-end;padding-right:1.25rem;font-size:0.875rem;font-weight:500;}.ds-has .ds-act{color:var(--brand-ink);font-weight:700;}.ds-has:hover .ds-act{text-decoration:underline;text-underline-offset:3px;}"
+      "description": "One link per tool: name, draft state, action. A draft adds the wash.",
+      "html": "<div><a class=\"on\" href=\"#\"><b>คำศัพท์</b><span>5 นาทีที่แล้ว</span><em>เขียนต่อ</em></a><a href=\"#\"><b>คาตาคานะ</b><span>ไม่มีร่าง</span><em>เปิด</em></a></div>",
+      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}:host{--accent:light-dark(#475569,#94a3b8);--accent-text:var(--accent);}a{display:grid;grid-template-columns:9rem 1fr auto;align-items:center;gap:1rem;min-height:60px;padding:0 0.75rem;border-top:1px solid var(--line);color:var(--muted);font-size:0.875rem;text-decoration:none;}b{color:var(--ink);font-size:1rem;}em{font-style:normal;}.on{background:var(--wash);}.on em{color:var(--accent-text);font-weight:700;}"
     },
     {
-      "name": "Pane Head and Foot",
+      "name": "Pane Head",
       "kind": "custom",
       "refersTo": "pane-head",
-      "description": "Pinned bars around a scrolling preview or editor; actions never scroll away.",
-      "html": "<div class=\"ds-pane\"><div class=\"ds-head\"><h2>Preview</h2><span class=\"ds-count\">412 chars</span></div><div class=\"ds-body\">Post text appears here.</div><div class=\"ds-foot\"><button class=\"ds-b\">Copy to Clipboard</button></div></div>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-pane{background:var(--surface);border:1px solid var(--line);color:var(--ink);}.ds-head{display:flex;justify-content:space-between;align-items:center;padding:0.85rem 1.25rem;border-bottom:1px solid var(--line);}.ds-head h2{margin:0;font-size:0.95rem;font-weight:800;letter-spacing:-0.01em;}.ds-count{color:var(--muted);font-size:0.875rem;}.ds-body{padding:1.25rem;white-space:pre-wrap;}.ds-foot{display:flex;justify-content:flex-end;gap:0.5rem;padding:0.85rem 1.25rem;border-top:1px solid var(--line);}.ds-b{font:inherit;font-size:0.875rem;font-weight:500;padding:6px 12px;border-radius:8px;cursor:pointer;background:var(--accent);color:#fff;border:1px solid var(--accent);}.ds-b:hover{opacity:0.85;}.ds-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
-    },
-    {
-      "name": "Doc Card",
-      "kind": "card",
-      "refersTo": "doc-card",
-      "description": "The only boxed container; guides and reference pages.",
-      "html": "<div class=\"ds-card\"><h2>Field reference</h2><p>Each field maps to one line of the post.</p><pre>slug: my-post</pre></div>",
-      "css": ":host{--accent:light-dark(#475569,#94a3b8);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--ink:light-dark(#333,#ededf0);--muted:light-dark(#6b7280,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);color-scheme:light dark;font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.ds-card{border:1px solid var(--line);border-radius:10px;padding:1.4rem 1.6rem;color:var(--ink);max-width:840px;}.ds-card h2{margin:0 0 0.9rem;font-size:0.95rem;font-weight:800;letter-spacing:-0.01em;}.ds-card p{margin:0 0 0.75rem;}.ds-card pre{margin:0;background:var(--elevated);border:1px solid var(--line);border-radius:8px;padding:0.85rem 1rem;font-size:0.85rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}"
+      "description": "Title and count over a pane, line below.",
+      "html": "<div class=\"h\"><h2>ร่างโพสต์</h2><span>126 ตัวอักษร</span></div>",
+      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}.h{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 1.25rem;border-bottom:1px solid var(--line);}h2{margin:0;font-size:1rem;font-weight:800;}span{color:var(--muted);font-size:0.875rem;}"
     }
   ],
   "narrative": {
     "northStar": "The Quiet Workbench",
-    "overview": "A single-owner desktop workspace, not a webpage. A fixed 232px side nav sits beside a work area split into columns, one job per column; every surface is a flat sheet of the neutral frame, divided by hairlines, with the controls always in view. The chrome is deliberately quiet (slate, grey ink, thin lines) so the content, the post being drafted and the two page brands, can be loud.\n\nThe site holds two worlds and a utility: Visual Novel red, Nihongo pink, and Blog indigo. A page declares its world once with `data-accent` on `<html>`, and that single attribute re-tints the accent, the focus ring, the active nav link, checkboxes, the selection and caret, and the ground in both themes. The homepage is the one place all three worlds appear side by side, as solid colour blocks heading the rows of a tool directory.\n\nDensity is moderate and calm: Noto Sans throughout (with Thai Looped and JP fallbacks), heavy 800-weight headings with tight tracking, 14px labels, 8px corners on controls. There are no shadows and no motion anywhere; state changes are instant colour and background swaps.",
+    "overview": "A private tool for writing Facebook posts. The frame is quiet (white or near-black, grey text, thin lines) so the post being written is what stands out. One accent colour per page says which section you are in. It works on a phone first and spreads into three columns on a desktop.",
     "keyCharacteristics": [
-      "Fixed side nav plus three-column workspaces (inputs, the text being written, output and tools), desktop-only (1280x720 and up), no media queries.",
-      "One structural accent set per page by `data-accent`; light and dark via `light-dark()`.",
-      "Flat surfaces separated by 1px hairlines; tonal steps (ground, surface, elevated) instead of elevation, with the writing column on the tinted ground between surface side columns.",
-      "Heavy, tight headings over quiet grey labels.",
-      "Brand colour appears as solid square blocks on the homepage, and as accent elsewhere.",
-      "No animation, no transitions, no dependencies."
+      "One accent per page, set by `data-accent`; light and dark through `light-dark()`.",
+      "Phone: one scrolling column under a top bar. Desktop: a fixed menu and three panes that scroll on their own.",
+      "Flat surfaces, 1px lines, no boxes in boxes. Only the phone menu floats and has a shadow.",
+      "Extra bold headings, regular body text, all in Noto Sans. The interface is in Thai.",
+      "No animation, no framework, no build step."
     ],
     "rules": [
       {
         "name": "The One Accent Rule",
-        "body": "A page sets its world once, with `data-accent` on `<html>`; everything accented reads `var(--accent)`. No accent hex is hardcoded outside `style.css`.",
+        "body": "Each page has one accent, and it tells you where you are: red for Visual Novel, pink for Nihongo, slate for Tools (the home page), indigo for Blog and guides. Set it with `data-accent` on `<html>` and read `var(--accent)`. No page shows another section's colour, the menu and the home page included.",
         "section": "colors"
       },
       {
-        "name": "The Block and Ink Rule",
-        "body": "A brand colour fills a block (`--brand`) and carries white text only at large bold sizes. Small coloured text on the page ground uses the tuned ink tone (`--brand-ink`), never the raw block colour.",
+        "name": "The Fixed Brand Rule",
+        "body": "Never change #FF4141 or #FF0F5F: no darkening, no mixing, no hover shade. If contrast fails, change the text on top or the wash behind.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark on Bright Rule",
+        "body": "Text and icons on red or pink are dark (`--accent-fg`), never white. Red or pink text on a light page uses the darker shade (`--accent-text`: #CC3434, #B0083E).",
         "section": "colors"
       },
       {
         "name": "The Tinted Night Rule",
-        "body": "In dark mode the ground takes a faint cast of the page's world (#130404 for VN, #130410 for Nihongo, #0a0a18 for Blog); surfaces and lines stay neutral.",
+        "body": "Dark mode is near-black tinted towards the accent (#130404 VN, #130410 Nihongo, #0a0a18 Blog). The home page is a neutral #0c0c0f.",
         "section": "colors"
       },
       {
-        "name": "The Alternating Column Rule",
-        "body": "In an editor the writing column sits on the world-tinted ground and the side columns sit on neutral surface, so the columns separate by tone in both themes. On any page that declares a world the light ground is an accent wash over white, never pure white; each accent's wash strength is tuned until it is visible against white (3% VN and Nihongo, 7% Blog).",
-        "section": "colors"
-      },
-      {
-        "name": "The Deep Fill Rule",
-        "body": "A filled button never uses the raw accent behind white text; it uses accent-fill. The raw accent stays for outlines, text, rings and washes.",
-        "section": "colors"
-      },
-      {
-        "name": "The Heavy Name Rule",
-        "body": "Anything that names a page, a section or a tool is 800 weight with negative tracking; nothing else is bold except the active nav link and a live Resume action.",
+        "name": "The Extra Bold Heading Rule",
+        "body": "Every heading is 800 and body text is 400. In between, 700 marks row names, the active link and the main button.",
         "section": "typography"
       },
       {
-        "name": "The Tabular Count Rule",
-        "body": "Draft counts and ages use `font-variant-numeric: tabular-nums` so they align down the directory.",
+        "name": "The Logo Rule",
+        "body": "Chillax is for the wordmark in the top bar and nothing else.",
         "section": "typography"
+      },
+      {
+        "name": "The Phone First Rule",
+        "body": "Base styles are the phone layout. `min-width` queries at 768px and 1280px widen it; never write a `max-width` query.",
+        "section": "layout"
+      },
+      {
+        "name": "The Title and One Sentence Rule",
+        "body": "Every page starts with an h1 and at most one short, factual sentence.",
+        "section": "layout"
+      },
+      {
+        "name": "The 44px Rule",
+        "body": "Anything tappable is at least 44px tall, at every width. Links inside a sentence are the only exception.",
+        "section": "layout"
       },
       {
         "name": "The Hairline Rule",
-        "body": "Regions are divided by a single 1px `--line` rule, never by shadow. Form sections and directory rows are open, line-separated strips; only doc-page cards are fully outlined boxes.",
+        "body": "Sections are separated by one 1px `--line` rule. No box goes inside another box.",
         "section": "elevation"
       },
       {
-        "name": "The Instant State Rule",
-        "body": "Hover and focus are immediate colour or background swaps; nothing transitions or animates.",
+        "name": "The Float Only Rule",
+        "body": "Only something that floats gets a shadow. Today that is the phone menu.",
         "section": "elevation"
+      },
+      {
+        "name": "The Two Corner Rule",
+        "body": "16px on large floating panels, 8px on buttons, fields and code blocks. Full-width rows and panes are square; the checkbox is 4px.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Tabler Rule",
+        "body": "Icons are Tabler outline SVGs in `assets/icons/`, painted with a CSS mask. No emoji, no drawn-in-CSS arrows, no other set. Menu and list items stay plain text with nothing in front of them.",
+        "section": "icons"
+      },
+      {
+        "name": "The Thai First Rule",
+        "body": "The interface is in Thai. Names (Visual Novel, Nihongo, VNDB, Steam) and small secondary labels can stay in English.",
+        "section": "wording"
       }
     ],
     "dos": [
-      "**Do** set a page's world with `data-accent` on `<html>` and read colour through `var(--accent)`.",
-      "**Do** divide regions with a single 1px `var(--line)` hairline and use ground, surface and elevated for depth.",
-      "**Do** keep headings 800 weight with -0.01em to -0.02em tracking, and labels at 0.875rem/500 in muted.",
-      "**Do** keep actions pinned in a pane head or foot so they never scroll away.",
-      "**Do** give every editor three columns with one job each, the writing column on the tinted ground and the side columns on surface.",
-      "**Do** list templates as quiet name-plus-first-line rows and small snippets as chips.",
-      "**Do** use `--brand` only as a block fill with white large bold text, and `--brand-ink` for any small coloured text.",
-      "**Do** tag every Thai run `lang=\"th\"` and every Japanese run `lang=\"ja\"`."
+      "**Do** set a page's accent with `data-accent` on `<html>` and use `--accent`, `--accent-fg` and `--accent-text` for fills, text on fills, and coloured text.",
+      "**Do** start every page with an h1 and one factual sentence.",
+      "**Do** write the phone layout first and check 375px, 900px and 1280px.",
+      "**Do** keep actions pinned in a pane foot so they stay in reach.",
+      "**Do** list templates and snippets as plain-text rows, Thai name over English, with a thin line between.",
+      "**Do** set `lang=\"th\"` on `<html>` and tag Japanese runs `lang=\"ja\"` and English runs `lang=\"en\"`.",
+      "**Do** leave out a section that has nothing to show, or say so plainly (\"ไม่มีร่าง\")."
     ],
     "donts": [
-      "**Don't** add box-shadows, transitions or animation; state changes are instant.",
-      "**Don't** hardcode an accent hex outside `style.css`.",
-      "**Don't** wrap work-pane sections in outlined or rounded cards; boxed cards belong to doc pages only.",
-      "**Don't** put white text on the raw accent; filled buttons use the deep accent fill.",
-      "**Don't** set small text in a raw brand block colour on the page ground.",
-      "**Don't** add eyebrow or kicker labels, hero metrics or identical icon-card grids.",
-      "**Don't** add glyph or emoji icons to interface chrome (post template text is exempt; it is output, not UI)."
+      "**Don't** change the brand red or pink, or put white on them.",
+      "**Don't** show a second section's colour on a page, or use a separate red for destructive buttons; next to the red accent it can't be told apart.",
+      "**Don't** put a box inside a box, or wrap page sections in cards.",
+      "**Don't** add shadows to anything that doesn't float, or any animation.",
+      "**Don't** use emoji or glyphs as icons (post template text is exempt: it is output, not interface).",
+      "**Don't** add startup-style heroes, big statistic tiles, grids of identical icon cards, or gradient text.",
+      "**Don't** hardcode an accent hex outside `style.css`."
     ]
   }
 }

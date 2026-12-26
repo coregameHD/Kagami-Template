@@ -42,13 +42,13 @@ module.exports = async (req, res) => {
     if (!upstream.ok) throw new Error(`Steam answered ${upstream.status}`);
     const entry = (await upstream.json())?.[appid];
     if (!entry?.success) {
-      res.status(404).json({ error: 'Not found on the Thai Steam store' });
+      res.status(404).json({ error: 'ไม่พบเกมนี้ในร้าน Steam ไทย' });
       return;
     }
     const p = entry.data?.price_overview;
     // Free games and unreleased/not-for-sale ones carry no price_overview.
     if (!p) {
-      res.status(404).json({ error: 'No Thai Steam price (free or not on sale yet)' });
+      res.status(404).json({ error: 'ยังไม่มีราคาไทย (เกมฟรีหรือยังไม่วางขาย)' });
       return;
     }
     if (p.currency !== 'THB') throw new Error(`Steam answered in ${p.currency}, not THB`);
@@ -67,6 +67,6 @@ module.exports = async (req, res) => {
       url: `${STORE}/app/${appid}/`,
     });
   } catch (err) {
-    res.status(502).json({ error: 'Failed to reach Steam', detail: err.message });
+    res.status(502).json({ error: 'ติดต่อ Steam ไม่ได้', detail: err.message });
   }
 };

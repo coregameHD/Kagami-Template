@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en" data-accent="vn">
+<html lang="th" data-accent="vn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Media — Kagami Visual Novel</title>
+    <title>ภาพและสื่อ — Kagami Visual Novel</title>
     <link rel="icon" href="/assets/favicon-vn.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/fonts.css">
     <link rel="stylesheet" href="/assets/style.css">
     <script>if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme</script>
 </head>
@@ -12,11 +13,16 @@
     <aside class="side-nav"></aside>
 
     <main class="workspace editor-3col">
-        <!-- Templates: one row per post template (name + first line added by setupEditorPage) -->
+        <header class="page-head">
+            <h1>ภาพและสื่อ</h1>
+            <p>เทมเพลตรูปวาด สินค้า เพลง และภาพประกอบจากเกม</p>
+        </header>
+
+        <!-- Templates: one row per post template (Thai name; data-en adds the English one under it) -->
         <aside class="pane pane-templates">
             <div class="card">
-                <div class="card-head"><h2>Template (Media)</h2></div>
-                <div class="card-body snippet-list" lang="th">
+                <div class="card-head"><h2>เทมเพลต</h2></div>
+                <div class="card-body snippet-list">
                     <button class="tpl" data-en="Illustration" data-snippet="【MEDIA】 ⇒ Illustration
 
 Character ⋮
@@ -47,7 +53,7 @@ VN ⋮
 
         <!-- Editor (filled by setupEditorPage) -->
         <section class="pane pane-editor"></section>
-        <!-- Tools: VNDB lookup and small snippets (filled by setupEditorPage) -->
+        <!-- Tools: small snippets (filled by setupEditorPage) -->
         <aside class="pane pane-tools">
             <div class="card snippets-card"></div>
         </aside>

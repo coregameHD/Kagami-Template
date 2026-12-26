@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en" data-accent="vn">
+<html lang="th" data-accent="vn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Japanese — Kagami Visual Novel</title>
+    <title>เกมฝั่งญี่ปุ่น — Kagami Visual Novel</title>
     <link rel="icon" href="/assets/favicon-vn.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/fonts.css">
     <link rel="stylesheet" href="/assets/style.css">
     <script>if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme</script>
 </head>
@@ -12,13 +13,18 @@
     <aside class="side-nav"></aside>
 
     <main class="workspace editor-3col">
-        <!-- Templates: one row per post template (name + first line added by setupEditorPage) -->
+        <header class="page-head">
+            <h1>เกมฝั่งญี่ปุ่น</h1>
+            <p>เทมเพลตข่าวเปิดตัว อัปเดต และวางจำหน่ายของเกมญี่ปุ่น</p>
+        </header>
+
+        <!-- Templates: one row per post template (Thai name; data-en adds the English one under it) -->
         <aside class="pane pane-templates">
             <div class="card">
-                <div class="card-head"><h2 lang="th">Template (เกมฝั่งญี่ปุ่น)</h2></div>
-                <div class="card-body stack" lang="th">
-                    <div class="field">
-                        <label lang="en">Announcements</label>
+                <div class="card-head"><h2>เทมเพลต</h2></div>
+                <div class="card-body stack">
+                    <div>
+                        <h3>ประกาศ</h3>
                         <div class="snippet-list">
                             <button class="tpl" data-en="New Game Announcement" data-snippet="【NEWS】 ⇒ Announcements
 
@@ -37,8 +43,8 @@ japanese
 ผู้พัฒนาเกม developer ">อื่นๆ</button>
                         </div>
                     </div>
-                    <div class="field">
-                        <label lang="en">Updates</label>
+                    <div>
+                        <h3>อัปเดต</h3>
                         <div class="snippet-list">
                             <button class="tpl" data-en="Official Website" data-snippet="【NEWS】 ⇒ Updates
 

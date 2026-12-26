@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en" data-accent="nihongo">
+<html lang="th" data-accent="nihongo">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>โยจิจุคุโกะ — Kagami Nihongo</title>
     <link rel="icon" href="/assets/favicon-nihongo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/fonts.css">
     <link rel="stylesheet" href="/assets/style.css">
     <script>if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme</script>
 </head>
@@ -12,53 +13,58 @@
     <aside class="side-nav"></aside>
 
     <main class="workspace gen-3col">
+        <header class="page-head">
+            <h1>โยจิจุคุโกะ</h1>
+            <p>โพสต์คำประสมคันจิ 4 ตัวพร้อมความหมายและคำอธิบาย</p>
+        </header>
+
         <section class="pane pane-form">
             <div class="card">
                 <div class="card-head">
-                    <h2>Basic Information</h2>
-                    <button class="btn-outline" id="lookupBtn" type="button">Lookup</button>
+                    <h2>ข้อมูลพื้นฐาน</h2>
+                    <button class="btn-outline" id="lookupBtn" type="button">ค้นใน Jisho</button>
                 </div>
                 <div class="card-body stack">
                     <div class="field">
-                        <label for="japanese-text">Japanese Text</label>
+                        <label for="japanese-text">ภาษาญี่ปุ่น</label>
                         <input type="text" id="japanese-text" lang="ja">
                     </div>
                     <div class="field">
-                        <label for="hiragana-text">Hiragana</label>
+                        <label for="hiragana-text">ฮิรางานะ</label>
                         <input type="text" id="hiragana-text" lang="ja">
                     </div>
                     <div class="field">
-                        <label for="romaji-text">Romaji</label>
+                        <label for="romaji-text">โรมาจิ</label>
                         <input type="text" id="romaji-text">
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <div class="card-head"><h2 lang="th">ภาพจากเกม</h2></div>
+                <div class="card-head"><h2>ภาพจากเกม</h2></div>
                 <div class="field">
-                    <label for="gametitle">Game Title</label>
+                    <label for="gametitle">ชื่อเกม</label>
                     <input type="text" id="gametitle">
                 </div>
             </div>
         </section>
 
         <section class="pane pane-writing">
-            <div class="pane-head"><h2 lang="th">ความหมาย</h2></div>
+            <div class="pane-head"><h2><label for="meaning">ความหมาย</label></h2></div>
             <textarea id="meaning" class="bare short" spellcheck="false"></textarea>
-            <div class="pane-head"><h2 lang="th">คำอธิบาย</h2></div>
+            <div class="pane-head"><h2><label for="description">คำอธิบาย</label></h2></div>
             <textarea id="description" class="bare" spellcheck="false"></textarea>
         </section>
 
         <aside class="pane pane-preview">
             <div class="pane-head">
-                <h2>Preview</h2>
+                <h2>ตัวอย่างโพสต์</h2>
                 <span class="char-count" id="charCount"></span>
             </div>
             <pre id="preview"></pre>
             <div class="pane-foot">
-                <button class="btn-danger" id="clearBtn">Clear Draft</button>
-                <button class="btn" id="copyBtn">Copy to Clipboard</button>
+                <button class="btn-quiet" id="clearBtn">ล้างร่าง</button>
+                <button class="btn" id="copyBtn">คัดลอก</button>
             </div>
         </aside>
     </main>

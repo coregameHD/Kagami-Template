@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en" data-accent="blog">
+<html lang="th" data-accent="blog">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Post Generator — Kagami Template</title>
+    <title>สร้างบทความ — Kagami Blog</title>
     <link rel="icon" href="/assets/favicon-blog.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/fonts.css">
     <link rel="stylesheet" href="/assets/style.css">
     <script>if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme</script>
 </head>
@@ -12,17 +13,22 @@
     <aside class="side-nav"></aside>
 
     <main class="workspace gen-3col">
+        <header class="page-head">
+            <h1>สร้างบทความ</h1>
+            <p>กรอกข้อมูลบทความแล้วดาวน์โหลดเป็นไฟล์ Markdown</p>
+        </header>
+
         <section class="pane pane-form">
             <div class="card">
-                <div class="card-head"><h2>Post</h2></div>
+                <div class="card-head"><h2>ข้อมูลบทความ</h2></div>
                 <div class="card-body stack">
                     <div class="field">
-                        <label for="title">Title</label>
-                        <input type="text" id="title" lang="th">
+                        <label for="title">ชื่อบทความ</label>
+                        <input type="text" id="title">
                     </div>
                     <div class="grid-2">
                         <div class="field">
-                            <label for="category">Category</label>
+                            <label for="category">หมวดหมู่</label>
                             <select id="category">
                                 <option value="General">General</option>
                                 <option value="Language">Language</option>
@@ -31,9 +37,9 @@
                             </select>
                         </div>
                         <div class="field">
-                            <label for="category2">Category 2</label>
+                            <label for="category2">หมวดหมู่ที่ 2</label>
                             <select id="category2">
-                                <option value="">None</option>
+                                <option value="">ไม่มี</option>
                                 <option value="General">General</option>
                                 <option value="Language">Language</option>
                                 <option value="Thoughts">Thoughts</option>
@@ -43,19 +49,19 @@
                     </div>
                     <div class="grid-2">
                         <div class="field">
-                            <label for="date">Date</label>
+                            <label for="date">วันที่</label>
                             <input type="date" id="date">
                         </div>
                         <div class="field">
-                            <label for="status">Status</label>
+                            <label for="status">สถานะ</label>
                             <select id="status">
-                                <option value="published">published</option>
-                                <option value="draft">draft</option>
+                                <option value="published">เผยแพร่</option>
+                                <option value="draft">ร่าง</option>
                             </select>
                         </div>
                     </div>
                     <div class="field">
-                        <label for="image">Image (optional, relative to .md file)</label>
+                        <label for="image">รูปภาพ (ไม่บังคับ ที่อยู่เทียบกับไฟล์ .md)</label>
                         <input type="text" id="image" value="./1.jpeg" data-default="./1.jpeg">
                     </div>
                 </div>
@@ -64,21 +70,21 @@
 
         <section class="pane pane-writing">
             <div class="pane-head">
-                <h2>Body (Markdown)</h2>
-                <button class="btn-quiet" id="pasteBtn">Paste</button>
+                <h2><label for="body">เนื้อหา (Markdown)</label></h2>
+                <button class="btn-quiet" id="pasteBtn">วาง</button>
             </div>
-            <textarea id="body" class="bare" lang="th" spellcheck="false"></textarea>
+            <textarea id="body" class="bare" spellcheck="false"></textarea>
         </section>
 
         <aside class="pane pane-preview">
             <div class="pane-head">
-                <h2>Preview</h2>
+                <h2>ตัวอย่างโพสต์</h2>
                 <span class="char-count" id="charCount"></span>
             </div>
             <pre id="preview"></pre>
             <div class="pane-foot">
-                <button class="btn-danger" id="clearBtn">Clear Draft</button>
-                <button class="btn" id="downloadBtn">Download .md</button>
+                <button class="btn-quiet" id="clearBtn">ล้างร่าง</button>
+                <button class="btn" id="downloadBtn">ดาวน์โหลด .md</button>
             </div>
         </aside>
     </main>
@@ -115,7 +121,7 @@
             try {
                 insertAtCursor($id('body'), await navigator.clipboard.readText());
             } catch {
-                flash($id('pasteBtn'), 'Paste failed');
+                flash($id('pasteBtn'), 'วางไม่สำเร็จ');
             }
         });
     </script>

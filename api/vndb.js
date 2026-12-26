@@ -65,13 +65,13 @@ module.exports = async (req, res) => {
       vn = await vndb('vn', { filters: ['id', '=', id], fields: VN_FIELDS, results: 1 });
     } catch (err) {
       if (err.status === 400) {
-        res.status(404).json({ error: 'Not found on VNDB' });
+        res.status(404).json({ error: 'ไม่พบเกมนี้ใน VNDB' });
         return;
       }
       throw err;
     }
     if (!vn.results.length) {
-      res.status(404).json({ error: 'Not found on VNDB' });
+      res.status(404).json({ error: 'ไม่พบเกมนี้ใน VNDB' });
       return;
     }
 
@@ -89,6 +89,6 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 's-maxage=86400');
     res.status(200).json({ vn: vn.results[0], release });
   } catch (err) {
-    res.status(err.status || 502).json({ error: 'Failed to reach VNDB', detail: err.message });
+    res.status(err.status || 502).json({ error: 'ติดต่อ VNDB ไม่ได้', detail: err.message });
   }
 };

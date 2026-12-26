@@ -25,20 +25,22 @@ function flash(btn, msg) {
 
 async function copyText(btn, text) {
   if (!text) {
-    flash(btn, 'Nothing to copy');
+    flash(btn, 'ยังไม่มีข้อความ');
     return;
   }
   try {
     await navigator.clipboard.writeText(text);
-    flash(btn, 'Copied!');
+    flash(btn, 'คัดลอกแล้ว');
   } catch {
-    flash(btn, 'Copy failed');
+    flash(btn, 'คัดลอกไม่สำเร็จ');
   }
 }
 
 // Shared side nav: every page carries an empty <aside class="side-nav"></aside>,
 // filled here so the nav lives in one place. Brand follows data-accent,
-// active link follows the URL.
+// active link follows the URL. Below 1280px the menu is a popover opened from
+// the top bar (the browser handles Escape and outside clicks); on desktop the
+// stylesheet lays the same panel out as part of the rail.
 {
   const nav = document.querySelector('.side-nav');
   if (nav) {
@@ -48,20 +50,20 @@ async function copyText(btn, text) {
     // Two levels: three sections, all open on every load. Each can still be
     // folded by hand for the visit; nothing is remembered.
     const sections = [
-      { world: 'vn', name: 'Visual Novel', tools: [
-        ['/visualnovel/japanese', 'Japanese'],
-        ['/visualnovel/english', 'English'],
-        ['/visualnovel/media', 'Media'],
+      { name: 'Visual Novel', tools: [
+        ['/visualnovel/japanese', 'เกมฝั่งญี่ปุ่น'],
+        ['/visualnovel/english', 'เกมฝั่งอังกฤษ'],
+        ['/visualnovel/media', 'ภาพและสื่อ'],
       ] },
-      { world: 'nihongo', name: 'Nihongo', lang: 'th', tools: [
+      { name: 'Nihongo', tools: [
         ['/nihongo', 'คำศัพท์'],
         ['/nihongo/katakana', 'คาตาคานะ'],
         ['/nihongo/yojijukugo', 'โยจิจุคุโกะ'],
         ['/nihongo/idioms', 'สุภาษิต-สำนวน'],
       ] },
-      { world: 'blog', name: 'Blog', tools: [
-        ['/blog', 'Post Generator'],
-        ['/blog/publish', 'Publish Guide'],
+      { name: 'Blog', tools: [
+        ['/blog', 'สร้างบทความ'],
+        ['/blog/publish', 'วิธีเผยแพร่'],
       ] },
     ];
     const section = (s) => {
@@ -69,21 +71,29 @@ async function copyText(btn, text) {
         ? `<a href="${href}" class="active" aria-current="page">${label}</a>`
         : `<a href="${href}">${label}</a>`).join('');
       return `
-        <details class="nav-sec" data-world="${s.world}" open>
-            <summary><span class="nav-swatch" aria-hidden="true"></span>${s.name}<span class="nav-count">${s.tools.length}</span></summary>
-            <div class="nav-tools"${s.lang ? ` lang="${s.lang}"` : ''}>${links}</div>
-        </details>`;
+            <details class="nav-sec" open>
+                <summary lang="en">${s.name}</summary>
+                <div class="nav-tools">${links}</div>
+            </details>`;
     };
     nav.innerHTML = `
-        <a class="brand" href="/"${path === '/' ? ' aria-current="page"' : ''}>Kagami <span>${brand}</span></a>
-        <nav aria-label="Tools">${sections.map(section).join('')}</nav>
-        <div class="nav-foot">
-            <div class="theme-switch" role="group" aria-label="Theme">
-                <button type="button" data-theme-set="light">Light</button>
-                <button type="button" data-theme-set="dark">Dark</button>
-                <button type="button" data-theme-set="auto">Auto</button>
+        <a class="brand" href="/" lang="en"${path === '/' ? ' aria-current="page"' : ''}>Kagami <span>${brand}</span></a>
+        <button class="nav-toggle" type="button" popovertarget="navPanel" aria-label="เมนู"><span class="ico ico-menu" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="navPanel" popover>
+            <nav aria-label="เครื่องมือ">${sections.map(section).join('')}</nav>
+            <div class="nav-foot">
+                <div class="theme-switch" role="group" aria-label="ธีม">
+                    <button type="button" data-theme-set="light">สว่าง</button>
+                    <button type="button" data-theme-set="dark">มืด</button>
+                    <button type="button" data-theme-set="auto">ตามระบบ</button>
+                </div>
             </div>
         </div>`;
+    // Widening the window with the menu open would leave it floating over the rail.
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', () => {
+      const panel = $id('navPanel');
+      if (panel.matches(':popover-open')) panel.hidePopover();
+    });
   }
 }
 
@@ -139,12 +149,12 @@ const AUTOSAVE_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
     };
     const ago = (ms) => {
       const min = Math.floor(ms / 60000);
-      if (min < 1) return 'just now';
-      if (min < 60) return `${min} min ago`;
+      if (min < 1) return 'เมื่อสักครู่';
+      if (min < 60) return `${min} นาทีที่แล้ว`;
       const hours = Math.floor(min / 60);
-      if (hours < 24) return `${hours} h ago`;
+      if (hours < 24) return `${hours} ชม. ที่แล้ว`;
       const days = Math.floor(hours / 24);
-      return `${days} ${days === 1 ? 'day' : 'days'} ago`;
+      return `${days} วันที่แล้ว`;
     };
     const readRecord = (path) => {
       for (const key of [`draft:${path}`, `draft:${path}/`, `draft:${path}.html`]) {
@@ -174,7 +184,7 @@ const AUTOSAVE_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
       if (leftMin <= 24 * 60) {
         const left = document.createElement('span');
         left.className = 'dir-left';
-        left.textContent = leftMin < 60 ? `${leftMin} min left` : `${Math.floor(leftMin / 60)} h left`;
+        left.textContent = leftMin < 60 ? `เหลือ ${leftMin} นาที` : `เหลือ ${Math.floor(leftMin / 60)} ชม.`;
         age.append(left);
       }
       // Headline from the first filled field; the next one (e.g. the Thai
@@ -190,14 +200,14 @@ const AUTOSAVE_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
       });
       line.title = [...line.children].map((el) => el.textContent).join(' · ');
       state.replaceChildren(age, line);
-      row.querySelector('.dir-act').textContent = 'Resume';
+      row.querySelector('.dir-act').textContent = 'เขียนต่อ';
     });
 
     const status = $id('draftStatus');
     if (status) {
-      status.innerHTML = open
-        ? `<strong>${open} ${open === 1 ? 'draft' : 'drafts'} open.</strong> Drafts autosave in each tool for 3 days.`
-        : 'No open drafts. Drafts autosave in each tool for 3 days.';
+      status.textContent = open
+        ? `มีร่างค้างอยู่ ${open} รายการ แต่ละร่างเก็บไว้ 3 วันหลังแก้ไขล่าสุด`
+        : 'ไม่มีร่างค้างอยู่ ร่างใหม่จะเก็บไว้ 3 วันหลังแก้ไขล่าสุด';
     }
   }
 }
@@ -285,64 +295,63 @@ function setupSnippets(editor, lookup) {
 // <div class="card snippets-card"></div> filled here, next to its own template card.
 // data-snippet values are byte-exact template text (trailing spaces significant).
 const SNIPPETS_CARD = `
-                <div class="card-head"><h2>Snippets</h2></div>
+                <div class="card-head"><h2>ข้อความสำเร็จรูป</h2></div>
                 <div class="card-body">
-                    <h3 lang="th">หัวข้อข่าว</h3>
                     <div class="pick-group" data-kind="NEWS">
-                        <h4>【NEWS】</h4>
+                        <h3>หัวข้อ 【NEWS】</h3>
                         <div class="pick-grid">
-                            <button class="pick" data-snippet="【NEWS】 ⇒ Announcements" title="【NEWS】 ⇒ Announcements"><span class="pick-name">Announcements</span></button>
-                            <button class="pick" data-snippet="【NEWS】 ⇒ Updates" title="【NEWS】 ⇒ Updates"><span class="pick-name">Updates</span></button>
+                            <button class="pick" data-snippet="【NEWS】 ⇒ Announcements" title="【NEWS】 ⇒ Announcements"><span class="pick-name">ประกาศ</span><span class="pick-sub" lang="en">Announcements</span></button>
+                            <button class="pick" data-snippet="【NEWS】 ⇒ Updates" title="【NEWS】 ⇒ Updates"><span class="pick-name">อัปเดต</span><span class="pick-sub" lang="en">Updates</span></button>
                         </div>
                     </div>
                     <div class="pick-group" data-kind="MEDIA">
-                        <h4>【MEDIA】</h4>
+                        <h3>หัวข้อ 【MEDIA】</h3>
                         <div class="pick-grid">
-                            <button class="pick" data-snippet="【MEDIA】 ⇒ Illustration" title="【MEDIA】 ⇒ Illustration"><span class="pick-name">Illustration</span></button>
-                            <button class="pick" data-snippet="【MEDIA】 ⇒ Merchandise" title="【MEDIA】 ⇒ Merchandise"><span class="pick-name">Merchandise</span></button>
-                            <button class="pick" data-snippet="【MEDIA】 ⇒ Music" title="【MEDIA】 ⇒ Music"><span class="pick-name">Music</span></button>
-                            <button class="pick" data-snippet="【MEDIA】 ⇒ Screenshots" title="【MEDIA】 ⇒ Screenshots"><span class="pick-name">Screenshots</span></button>
+                            <button class="pick" data-snippet="【MEDIA】 ⇒ Illustration" title="【MEDIA】 ⇒ Illustration"><span class="pick-name">รูปวาด</span><span class="pick-sub" lang="en">Illustration</span></button>
+                            <button class="pick" data-snippet="【MEDIA】 ⇒ Merchandise" title="【MEDIA】 ⇒ Merchandise"><span class="pick-name">สินค้า</span><span class="pick-sub" lang="en">Merchandise</span></button>
+                            <button class="pick" data-snippet="【MEDIA】 ⇒ Music" title="【MEDIA】 ⇒ Music"><span class="pick-name">เพลง</span><span class="pick-sub" lang="en">Music</span></button>
+                            <button class="pick" data-snippet="【MEDIA】 ⇒ Screenshots" title="【MEDIA】 ⇒ Screenshots"><span class="pick-name">ภาพประกอบ</span><span class="pick-sub" lang="en">Screenshots</span></button>
                         </div>
                     </div>
-                    <h3>Hyperlink</h3>
+                    <h3>ลิงก์</h3>
                     <div class="pick-grid">
-                            <button class="pick" data-snippet="🔗 Website ⋮ "><span class="pick-name">Website</span></button>
+                            <button class="pick" data-snippet="🔗 Website ⋮ "><span class="pick-name">เว็บไซต์</span><span class="pick-sub" lang="en">Website</span></button>
                             <button class="pick" data-snippet="🔗 X (Twitter) ⋮ "><span class="pick-name">X (Twitter)</span></button>
                             <button class="pick" data-snippet="🔗 Youtube ⋮ "><span class="pick-name">Youtube</span></button>
                             <button class="pick" data-snippet="🔗 Steam ⋮ "><span class="pick-name">Steam</span></button>
-                            <button class="pick" data-snippet="🔗 Source ⋮ "><span class="pick-name">Source</span></button>
+                            <button class="pick" data-snippet="🔗 Source ⋮ "><span class="pick-name">แหล่งที่มา</span><span class="pick-sub" lang="en">Source</span></button>
                     </div>
-                    <h3 lang="th">อื่นๆ</h3>
+                    <h3>อื่นๆ</h3>
                     <div class="pick-grid">
                         <button class="pick" data-snippet="📅 Release Date ⋮ {date}
-"><span class="pick-name" lang="th">วันที่จัดจำหน่าย</span><span class="pick-sub">Release Date</span></button>
+"><span class="pick-name">วันที่จัดจำหน่าย</span><span class="pick-sub" lang="en">Release Date</span></button>
                         <button class="pick" data-snippet="————————————
-* หมายเหตุ ⋮ "><span class="pick-name" lang="th">หมายเหตุ</span><span class="pick-sub">Note</span></button>
+* หมายเหตุ ⋮ "><span class="pick-name">หมายเหตุ</span><span class="pick-sub" lang="en">Note</span></button>
                     </div>
                 </div>`;
 
 // VNDB lookup card: paste a vndb.org link or a title, preview what VNDB has,
-// then click a template to insert it already filled in. "Fill Draft" does the
+// then click a template to insert it already filled in. เติมข้อมูลลงร่าง does the
 // same for placeholder words already sitting in the editor. Games fetched
-// before are listed under Recent Games, one click to load again.
+// before are listed under เกมล่าสุด, one click to load again.
 // `lang` ('ja' on the Japanese page, 'en' on the English one) picks which
 // localized release — Steam link, publisher, exact release date — to pull.
 const VNDB_CARD = `
-                <div class="card-head"><h2><label for="vndbQuery">VNDB Lookup</label></h2></div>
+                <div class="card-head"><h2><label for="vndbQuery">ค้นหาเกมจาก VNDB</label></h2></div>
                 <div class="card-body">
                     <div class="lookup">
-                        <input type="text" id="vndbQuery" placeholder="VNDB link or title">
-                        <button class="btn-outline" id="vndbFetchBtn">Fetch</button>
+                        <input type="text" id="vndbQuery" placeholder="ลิงก์ VNDB หรือชื่อเกม">
+                        <button class="btn-outline" id="vndbFetchBtn">ค้นหา</button>
                     </div>
-                    <p class="vndb-status" id="vndbStatus" role="status">Fetch a game, then pick a template to insert it filled in.</p>
-                    <div id="vndbCandidates" hidden></div>
+                    <p class="vndb-status" id="vndbStatus" role="status">ค้นหาเกมก่อนเลือกเทมเพลต ข้อมูลเกมจะเติมให้ทันที</p>
+                    <div class="rows" id="vndbCandidates" hidden></div>
                     <div id="vndbResult" hidden>
-                        <button class="btn" id="vndbFillBtn">Fill Draft</button>
+                        <button class="btn" id="vndbFillBtn">เติมข้อมูลลงร่าง</button>
                         <dl class="vndb-meta" id="vndbMeta"></dl>
                     </div>
                     <div id="vndbRecent" hidden>
-                        <h3 id="vndbRecentHead">Recent Games</h3>
-                        <div class="recent-list" id="vndbRecentList" role="group" aria-labelledby="vndbRecentHead"></div>
+                        <h3 id="vndbRecentHead">เกมล่าสุด</h3>
+                        <div class="rows recent-list" id="vndbRecentList" role="group" aria-labelledby="vndbRecentHead"></div>
                     </div>
                 </div>`;
 
@@ -421,8 +430,8 @@ function describePrice(p) {
   if (!p) return '';
   const now = `฿${formatBaht(p.price)}`;
   if (!p.cut) return now;
-  const until = p.expiry ? ` until ${formatExpiry(p.expiry)}` : '';
-  return `${now} (−${p.cut}% from ฿${formatBaht(p.regular)}${until})`;
+  const until = p.expiry ? ` ถึง ${formatExpiry(p.expiry)}` : '';
+  return `${now} (ลด ${p.cut}% จาก ฿${formatBaht(p.regular)}${until})`;
 }
 
 function steamAppId(url) {
@@ -439,9 +448,9 @@ function textEl(tag, text, className) {
 
 function renderVndbMeta(el, data) {
   const rows = [
-    ['Japanese', data.japanese, 'ja'], ['Romaji', data.romaji], ['English', data.englishtitle],
-    ['Developer', data.developer], ['Publisher', data.publisher], ['Released', data.date],
-    ['Steam', data.priceNote || describePrice(data.price)],
+    ['ชื่อญี่ปุ่น', data.japanese, 'ja'], ['โรมาจิ', data.romaji], ['ชื่ออังกฤษ', data.englishtitle],
+    ['ผู้พัฒนา', data.developer], ['ผู้จัดจำหน่าย', data.publisher], ['วันวางจำหน่าย', data.date],
+    ['ราคา Steam', data.priceNote || describePrice(data.price)],
   ].filter(([, v]) => v);
   el.replaceChildren(...rows.map(([k, v, lang]) => {
     const row = document.createElement('div');
@@ -515,6 +524,21 @@ function rememberGame(game) {
   localStorage.setItem(RECENT_GAMES_KEY, JSON.stringify(games));
 }
 
+// Fetch JSON from our own API. The message thrown is shown to the user as is:
+// the API's own (Thai) error, or the fallback when there's no answer to read.
+async function getJson(url, fallback) {
+  let res;
+  let body;
+  try {
+    res = await fetch(url);
+    body = await res.json();
+  } catch {
+    throw new Error(fallback);
+  }
+  if (!res.ok) throw new Error(body.error || fallback);
+  return body;
+}
+
 // Returns what the rest of the editor page needs: fillTemplate() and reset().
 function setupVndbLookup(editor, lang) {
   const input = $id('vndbQuery');
@@ -547,16 +571,14 @@ function setupVndbLookup(editor, lang) {
 
   async function loadDetail(id) {
     const mine = startRequest();
-    setStatus('Loading…');
+    setStatus('กำลังโหลด…');
     try {
-      const res = await fetch(`/api/vndb?id=${id}&lang=${lang}`);
-      const body = await res.json();
+      const body = await getJson(`/api/vndb?id=${id}&lang=${lang}`, 'ค้นหาไม่สำเร็จ');
       if (mine !== request) return;
-      if (!res.ok) throw new Error(body.error || 'Lookup failed');
       current = vndbData(body.vn, body.release);
       renderVndbMeta(metaEl, current);
       resultEl.hidden = false;
-      setStatus('Templates now insert with these details.');
+      setStatus('เทมเพลตที่เลือกจากนี้จะเติมข้อมูลเกมนี้ให้');
       rememberGame({
         id, japanese: current.japanese || body.vn.title, romaji: current.romaji, english: current.englishtitle,
       });
@@ -564,7 +586,7 @@ function setupVndbLookup(editor, lang) {
       if (lang === 'en') pricePending = loadPrice(current);
     } catch (err) {
       if (mine !== request) return;
-      setStatus(err.message || 'Lookup failed');
+      setStatus(err.message);
     }
   }
 
@@ -573,16 +595,13 @@ function setupVndbLookup(editor, lang) {
   async function loadPrice(data) {
     const appid = steamAppId(data.links.steamUrl);
     if (!appid) return;
-    data.priceNote = 'Loading price…';
+    data.priceNote = 'กำลังโหลดราคา…';
     renderVndbMeta(metaEl, data);
     try {
-      const res = await fetch(`/api/price?appid=${appid}`);
-      const body = await res.json();
-      if (!res.ok) throw new Error(body.error || 'Price lookup failed');
-      data.price = body;
+      data.price = await getJson(`/api/price?appid=${appid}`, 'ค้นหาราคาไม่สำเร็จ');
       data.priceNote = '';
     } catch (err) {
-      data.priceNote = `Price unavailable (${err.message || 'lookup failed'})`;
+      data.priceNote = err.message;
     }
     if (current === data) renderVndbMeta(metaEl, data);
   }
@@ -606,7 +625,7 @@ function setupVndbLookup(editor, lang) {
 
   function renderCandidates(results) {
     if (!results.length) {
-      setStatus('No matches');
+      setStatus('ไม่พบเกมที่ตรงกัน');
       return;
     }
     candidatesEl.replaceChildren(...results.map((vn) => {
@@ -635,21 +654,19 @@ function setupVndbLookup(editor, lang) {
 
   fetchBtn.addEventListener('click', async () => {
     const query = input.value.trim();
-    if (!query) { setStatus('Paste a link or type a title'); return; }
+    if (!query) { setStatus('วางลิงก์หรือพิมพ์ชื่อเกมก่อน'); return; }
     const idMatch = query.match(/vndb\.org\/v(\d+)/i) || query.match(/^v?(\d+)$/i);
     if (idMatch) { loadDetail(`v${idMatch[1]}`); return; }
     const mine = startRequest();
-    setStatus('Searching…');
+    setStatus('กำลังค้นหา…');
     try {
-      const res = await fetch(`/api/vndb?search=${encodeURIComponent(query)}`);
-      const body = await res.json();
+      const body = await getJson(`/api/vndb?search=${encodeURIComponent(query)}`, 'ค้นหาไม่สำเร็จ');
       if (mine !== request) return;
-      if (!res.ok) throw new Error(body.error || 'Search failed');
       if (body.results.length === 1) { loadDetail(body.results[0].id); return; }
       renderCandidates(body.results);
     } catch (err) {
       if (mine !== request) return;
-      setStatus(err.message || 'Search failed');
+      setStatus(err.message);
     }
   });
 
@@ -677,7 +694,7 @@ function setupVndbLookup(editor, lang) {
       }
       return fillVndbText(text, data);
     },
-    // Clear Draft starts a new post, so the next template comes in blank again.
+    // ล้างร่าง starts a new post, so the next template comes in blank again.
     reset() {
       startRequest();
       input.value = '';
@@ -699,7 +716,7 @@ function labelTemplateRows() {
     };
     const th = btn.textContent.trim();
     const { en } = btn.dataset;
-    btn.replaceChildren(span('tpl-name', th, 'th'), span('tpl-en', en, 'en'));
+    btn.replaceChildren(span('tpl-name', th), span('tpl-en', en, 'en'));
     btn.title = btn.dataset.snippet;
     btn.setAttribute('aria-label', `${th} (${en})`);
   });
@@ -719,23 +736,23 @@ function setupEditorPage(lang) {
   else document.querySelector('[data-kind="NEWS"]').before(document.querySelector('[data-kind="MEDIA"]'));
   document.querySelector('.pane-editor').innerHTML = `
             <div class="pane-head">
-                <h2>Post Draft</h2>
+                <h2><label for="editor">ร่างโพสต์</label></h2>
                 <span class="char-count" id="charCount"></span>
             </div>
             <textarea id="editor" class="bare" spellcheck="false"></textarea>
             <div class="pane-foot">
-                <button class="btn-danger" id="clearBtn">Clear Draft</button>
-                <button class="btn" id="copyBtn">Copy to Clipboard</button>
+                <button class="btn-quiet" id="clearBtn">ล้างร่าง</button>
+                <button class="btn" id="copyBtn">คัดลอก</button>
             </div>`;
   const editor = $id('editor');
   const charCount = $id('charCount');
-  const updateCount = () => { charCount.textContent = `${editor.value.length} chars`; };
+  const updateCount = () => { charCount.textContent = `${editor.value.length} ตัวอักษร`; };
   const lookup = vndbCard ? setupVndbLookup(editor, lang) : null;
   setupSnippets(editor, lookup);
   editor.addEventListener('input', updateCount);
   $id('copyBtn').addEventListener('click', () => copyText($id('copyBtn'), editor.value));
   $id('clearBtn').addEventListener('click', () => {
-    if (confirm('Clear the entire editor content?')) {
+    if (confirm('ล้างร่างทั้งหมดหรือไม่')) {
       editor.value = '';
       editor.focus();
       lookup?.reset();
@@ -833,7 +850,7 @@ function setupLookup() {
   btn.addEventListener('click', async () => {
     const query = $id('japanese-text').value.trim();
     if (!query) {
-      flash(btn, 'Type a word first');
+      flash(btn, 'พิมพ์คำก่อน');
       return;
     }
     btn.disabled = true;
@@ -846,7 +863,7 @@ function setupLookup() {
       const entry = data.find((d) => d.japanese.some((j) => j.word === query || j.reading === query)) || data[0];
       btn.disabled = false;
       if (!entry) {
-        flash(btn, 'Not found');
+        flash(btn, 'ไม่พบคำนี้');
         return;
       }
 
@@ -881,7 +898,7 @@ function setupLookup() {
       $id('japanese-text').dispatchEvent(new Event('input'));
     } catch {
       btn.disabled = false;
-      flash(btn, 'Lookup failed');
+      flash(btn, 'ค้นหาไม่สำเร็จ');
     }
   });
 }
@@ -892,28 +909,28 @@ function setupLookup() {
 // byte-exact per PRODUCT.md, do not reword.
 function setupVocabPage(title, midFieldId) {
   $id('word-props').innerHTML = `
-                <div class="card-head"><h2>Word Properties</h2></div>
+                <div class="card-head"><h2>คุณสมบัติของคำ</h2></div>
                 <div class="card-body stack">
                     <div class="field">
-                        <label lang="th">ประเภทของคำศัพท์</label>
-                        <fieldset class="checks cols-3" id="word-types" lang="th">
-                            <label><input type="checkbox" value="คำนาม"> คำนาม</label>
-                            <label><input type="checkbox" value="คำคุณศัพท์ な"> คำคุณศัพท์ な</label>
-                            <label><input type="checkbox" value="คำคุณศัพท์ い"> คำคุณศัพท์ い</label>
-                            <label><input type="checkbox" value="คำกริยากลุ่ม 1"> คำกริยากลุ่ม 1</label>
-                            <label><input type="checkbox" value="คำกริยากลุ่ม 2"> คำกริยากลุ่ม 2</label>
-                            <label><input type="checkbox" value="คำกริยากลุ่ม 3 (する)"> คำกริยากลุ่ม 3 (する)</label>
-                            <label><input type="checkbox" value="สกรรมกริยา (他動詞)"> สกรรมกริยา (他動詞)</label>
-                            <label><input type="checkbox" value="อกรรมกริยา (自動詞)"> อกรรมกริยา (自動詞)</label>
-                            <label><input type="checkbox" value="คำวิเศษณ์"> คำวิเศษณ์</label>
-                            <label><input type="checkbox" value="คำขยายคำหลัก (連体詞)"> คำขยายคำหลัก (連体詞)</label>
+                        <span class="label" id="word-types-label">ประเภทของคำศัพท์</span>
+                        <fieldset class="checks" id="word-types" aria-labelledby="word-types-label">
+                            <label><input type="checkbox" value="คำนาม"> <span>คำนาม</span></label>
+                            <label><input type="checkbox" value="คำคุณศัพท์ な"> <span>คำคุณศัพท์ <span lang="ja">な</span></span></label>
+                            <label><input type="checkbox" value="คำคุณศัพท์ い"> <span>คำคุณศัพท์ <span lang="ja">い</span></span></label>
+                            <label><input type="checkbox" value="คำกริยากลุ่ม 1"> <span>คำกริยากลุ่ม 1</span></label>
+                            <label><input type="checkbox" value="คำกริยากลุ่ม 2"> <span>คำกริยากลุ่ม 2</span></label>
+                            <label><input type="checkbox" value="คำกริยากลุ่ม 3 (する)"> <span>คำกริยากลุ่ม 3 <span lang="ja">(する)</span></span></label>
+                            <label><input type="checkbox" value="สกรรมกริยา (他動詞)"> <span>สกรรมกริยา <span lang="ja">(他動詞)</span></span></label>
+                            <label><input type="checkbox" value="อกรรมกริยา (自動詞)"> <span>อกรรมกริยา <span lang="ja">(自動詞)</span></span></label>
+                            <label><input type="checkbox" value="คำวิเศษณ์"> <span>คำวิเศษณ์</span></label>
+                            <label><input type="checkbox" value="คำขยายคำหลัก (連体詞)"> <span>คำขยายคำหลัก <span lang="ja">(連体詞)</span></span></label>
                         </fieldset>
                     </div>
                     <div class="props-row">
                         <div class="field">
-                            <label for="n-level" lang="th">ระดับ JLPT</label>
+                            <label for="n-level">ระดับ JLPT</label>
                             <select id="n-level">
-                                <option value="None">None</option>
+                                <option value="None">ไม่ระบุ</option>
                                 <option value="N1">N1</option>
                                 <option value="N2">N2</option>
                                 <option value="N3">N3</option>
@@ -921,9 +938,9 @@ function setupVocabPage(title, midFieldId) {
                                 <option value="N5">N5</option>
                             </select>
                         </div>
-                        <label class="check" lang="th"><input type="checkbox" id="jlpt-exam"> ออกสอบ JLPT</label>
+                        <label class="check"><input type="checkbox" id="jlpt-exam"> <span>ออกสอบ JLPT</span></label>
                         <div class="field">
-                            <label for="jlpt-level">JLPT Level</label>
+                            <label for="jlpt-level">ระดับที่ออกสอบ</label>
                             <select id="jlpt-level" disabled>
                                 <option value="N1">N1</option>
                                 <option value="N2">N2</option>
@@ -931,11 +948,11 @@ function setupVocabPage(title, midFieldId) {
                             </select>
                         </div>
                         <div class="field">
-                            <label for="year">Year</label>
+                            <label for="year">ปี</label>
                             <input type="text" id="year" disabled>
                         </div>
                         <div class="field">
-                            <label for="month">Month</label>
+                            <label for="month">เดือน</label>
                             <select id="month" disabled>
                                 <option value="07">07</option>
                                 <option value="12">12</option>
@@ -990,7 +1007,7 @@ function setupGenerator(build) {
   const charCount = $id('charCount');
   const update = () => {
     preview.textContent = build();
-    if (charCount) charCount.textContent = `${preview.textContent.trim().length} chars`;
+    if (charCount) charCount.textContent = `${preview.textContent.trim().length} ตัวอักษร`;
   };
 
   document.querySelectorAll('input, select, textarea').forEach((el) => {
@@ -1001,7 +1018,7 @@ function setupGenerator(build) {
   $id('copyBtn')?.addEventListener('click', () => copyText($id('copyBtn'), preview.textContent.trim()));
 
   $id('clearBtn').addEventListener('click', () => {
-    if (!confirm('Clear all draft content?')) return;
+    if (!confirm('ล้างร่างทั้งหมดหรือไม่')) return;
     document.querySelectorAll('input[type="text"], textarea').forEach((el) => { el.value = el.dataset.default || ''; });
     document.querySelectorAll('select').forEach((el) => { el.selectedIndex = 0; });
     document.querySelectorAll('input[type="checkbox"]').forEach((el) => {
