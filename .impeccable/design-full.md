@@ -160,10 +160,16 @@ components:
     typography: "{typography.headline}"
     height: "{spacing.bar}"
   dir-row:
-    textColor: "{colors.ink}"
+    textColor: "{colors.muted}"
     rounded: "{rounded.none}"
     height: "60px"
-    padding: "0.6rem 0.75rem"
+  dir-block:
+    backgroundColor: "{colors.vn-red}"
+    textColor: "{colors.vn-red-fg}"
+    typography: "{typography.headline}"
+    rounded: "{rounded.none}"
+    width: "9.5rem"
+    padding: "0 0.75rem"
   code-block:
     backgroundColor: "{colors.elevated}"
     typography: "{typography.mono}"
@@ -202,7 +208,7 @@ A private tool for writing Facebook posts. The frame is quiet (white or near-bla
 
 Every text and background pair clears 4.5:1 in both themes.
 
-**The One Accent Rule.** Each page has one accent, and it tells you where you are: red for Visual Novel, pink for Nihongo, slate for Tools (the home page), indigo for Blog and guides. Set it with `data-accent` on `<html>` and read `var(--accent)`. No page shows another section's colour, the menu and the home page included.
+**The One Accent Rule.** Each page has one accent, and it tells you where you are: red for Visual Novel, pink for Nihongo, slate for Tools (the home page), indigo for Blog and guides. Set it with `data-accent` on `<html>` and read `var(--accent)`. The home page is the one exception: its tool rows open on a block in each section's colour.
 
 **The Fixed Brand Rule.** Never change #FF4141 or #FF0F5F: no darkening, no mixing, no hover shade. If contrast fails, change the text on top or the wash behind.
 
@@ -217,11 +223,11 @@ Noto Sans for Latin, Noto Sans Thai Looped for Thai and Noto Sans JP for Japanes
 - **logo** (600, 1.125rem, -0.01em): The "Kagami + section" wordmark only. Chillax.
 - **page-title** (800, 1.5rem, 1.3, -0.02em): The h1 on every page: 1.5rem on phones, 1.2rem in an editor's one-line desktop header, 2rem on the home and guide pages from 768px.
 - **section-title** (800, 1.2rem, 1.4, -0.01em): Guide page sections.
-- **headline** (800, 1rem, 1.4, -0.01em): Pane heads, form sections, nav sections, home groups.
+- **headline** (800, 1rem, 1.4, -0.01em): Pane heads, form sections, nav sections, home groups and home name blocks (1.2rem from 768px).
 - **group-label** (800, 0.8125rem, 1.4, -0.01em): Muted labels over a group of rows.
 - **body** (400, 1rem, 1.5): Reading text and fields.
 - **body-editor** (400, 1.05rem, 1.7): The post being written.
-- **row-name** (700, 0.875rem, 1.4): The Thai name on a template or snippet row; 1rem on the home page.
+- **row-name** (700, 0.875rem, 1.4): The Thai name on a template or snippet row.
 - **label** (400, 0.875rem, 1.5): Field labels, nav links, counts. Buttons use 500, the filled one 700.
 - **caption** (400, 0.8125rem, 1.4): The English name under a row, status lines, draft ages.
 - **mono** (400, 0.85rem): Commands on the publish guide.
@@ -276,7 +282,7 @@ In use: `menu-2` (menu button), `chevron-down` (menu sections; `chevron-down-mut
 
 ## Wording
 
-**The Thai First Rule.** The interface is in Thai. Names (Visual Novel, Nihongo, VNDB, Steam) and small secondary labels can stay in English.
+**The Thai First Rule.** The interface is in Thai. The menu is the exception: its labels and the Light / Dark / Auto switch are in English, as are the matching tool names on the home page. The Nihongo tools keep their Thai names. Names (VNDB, Steam) and small secondary labels can stay in English.
 
 - Rows show the Thai name over the English one, because the English word is what lands in the post.
 - Errors from `api/` are shown as they are, so they are written in Thai too.
@@ -297,10 +303,10 @@ In use: `menu-2` (menu button), `chevron-down` (menu sections; `chevron-down-mut
 Templates (`.tpl`), snippets, search results and recent games (`.pick`): plain text, Thai name at 700 over a muted English name, a line between rows, at least 44px. Snippets sit in two columns. A template's full text is in its tooltip.
 
 ### Menu
-Three `<details>` sections (Visual Novel, Nihongo, Blog), open on load, and a Light / Dark / System switch. Plain text, no swatches or icons in front. The active link is `--accent-text` at 700 on the wash. Below 1280px the panel is a native popover (Escape and tapping outside close it) with 16px corners and the site's only shadow; from 1280px the same panel is laid out in the rail.
+Three `<details>` sections (Visual Novel, Nihongo, Blog), open on load, and a Light / Dark / Auto switch, all in English apart from the Nihongo tool names. Plain text, no swatches or icons in front. The active link is `--accent-text` at 700 on the wash. Below 1280px the panel is a native popover (Escape and tapping outside close it) with 16px corners and the site's only shadow; from 1280px the same panel is laid out in the rail.
 
 ### Home directory
-One link per tool, grouped by section with a line between rows: name, draft state, action. A row with a draft gets the wash, its age and first line, and "เขียนต่อ" in accent text; in its last day it also shows the time left. Other rows say "ไม่มีร่าง" and "เปิด".
+One link per tool, grouped by section with a line between rows: name block, draft state, action. Each group sets its own `data-accent`, so the name sits on a solid square block in that section's colour: dark text on the red and pink, white on indigo (#4f46e5 in both themes). The block is 9.5rem wide on phones and 15rem from 768px. A row with a draft gets that section's wash, its age and first line, and "เขียนต่อ" in accent text; in its last day it also shows the time left. Other rows say "ไม่มีร่าง" and "เปิด".
 
 ### Guide page
 Sections separated by a line, 800-weight headings, commands in 8px code blocks with a quiet copy button under them. No cards.
@@ -318,7 +324,7 @@ Sections separated by a line, 800-weight headings, commands in 8px code blocks w
 
 ### Don't:
 - **Don't** change the brand red or pink, or put white on them.
-- **Don't** show a second section's colour on a page, or use a separate red for destructive buttons; next to the red accent it can't be told apart.
+- **Don't** show a second section's colour anywhere but the home page's blocks, or use a separate red for destructive buttons; next to the red accent it can't be told apart.
 - **Don't** put a box inside a box, or wrap page sections in cards.
 - **Don't** add shadows to anything that doesn't float, or any animation.
 - **Don't** use emoji or glyphs as icons (post template text is exempt: it is output, not interface).

@@ -4,7 +4,7 @@ A private post-generator toolbox for the Kagami Facebook pages (Kagami Visual No
 
 Deployed at https://template.kagamix.com (Vercel, static files plus three serverless functions).
 
-Built for one user, on a phone or a desktop. The interface is in Thai. Design rules are in [DESIGN.md](DESIGN.md) and product goals in [PRODUCT.md](PRODUCT.md).
+Built for one user, on a phone or a desktop. The interface is in Thai with an English menu. Design rules are in [DESIGN.md](DESIGN.md) and product goals in [PRODUCT.md](PRODUCT.md).
 
 ## Pages
 
@@ -45,7 +45,7 @@ Every Nihongo page has a **ค้นใน Jisho** (lookup) button: it queries t
 - **Live preview + char count** — generator pages rebuild the post on every keystroke.
 - **Autosave** — every field is persisted to `localStorage` per page (`draft:<pathname>`), so drafts survive reloads and tab closes for 3 days after the last edit. ล้างร่าง wipes the saved copy too.
 - **Copy to clipboard** — button or `Ctrl/Cmd+Enter` from anywhere on the page.
-- **Theme** — light/dark via CSS `light-dark()`. The สว่าง / มืด / ตามระบบ switch in the menu stores the choice in `localStorage`; ตามระบบ clears it and follows the system.
+- **Theme** — light/dark via CSS `light-dark()`. The Light / Dark / Auto switch in the menu stores the choice in `localStorage`; Auto clears it and follows the system.
 - **Layout** — phone first: one column under a top bar with a menu button. Two columns from 768px, three panes and a fixed menu from 1280px.
 - **No dependencies** — plain HTML/CSS/vanilla JS. No framework, no build step, no npm packages at runtime.
 
@@ -105,8 +105,8 @@ Push to `main` — Vercel builds nothing, serves the tree as-is with `cleanUrls`
 
 Other conventions:
 
-- One accent per page: `data-accent` on `<html>` sets it; no hardcoded accent hex outside `style.css`. Never change the red or pink.
-- Interface text is Thai. Pages are `lang="th"`; tag Japanese runs `lang="ja"` and English runs `lang="en"`.
+- One accent per page: `data-accent` on `<html>` sets it (the home page also sets it per tool group); no hardcoded accent hex outside `style.css`. Never change the red or pink.
+- Interface text is Thai; the menu is English. Pages are `lang="th"`; tag Japanese runs `lang="ja"` and English runs `lang="en"`.
 - Phone styles are the base; widen with `min-width` queries only. Anything tappable is at least 44px tall.
 - Icons are Tabler outline only, never emoji.
 - No animation, no dependencies, no build step.

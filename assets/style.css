@@ -16,8 +16,6 @@
   --ink: light-dark(#333333, #ededf0);
   --muted: light-dark(#626a76, #9ca3af);
   --line: light-dark(#e7e7ea, #2a2a31);
-  /* 8% over surface is the most the red text shade takes and still clears 4.5:1. */
-  --wash: color-mix(in srgb, var(--accent) 8%, var(--surface));
   --bar: 56px;
   color-scheme: light dark;
 }
@@ -40,6 +38,9 @@
   --accent-text: light-dark(#4f46e5, #818cf8);
   --bg: light-dark(color-mix(in srgb, #4f46e5 7%, #fff), #0a0a18);
 }
+/* Set wherever an accent is, so the home page's groups each get their own.
+   8% over surface is the most the red text shade takes and still clears 4.5:1. */
+:root, [data-accent] { --wash: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
 
 /* Manual theme override; no data-theme = follow system */
 :root[data-theme="light"] { color-scheme: light; }
@@ -169,7 +170,7 @@ textarea, input { caret-color: var(--accent); }
 .nav-foot { padding: 1rem 1.25rem; }
 .theme-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.3fr;
+  grid-template-columns: repeat(3, 1fr);
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
@@ -405,19 +406,20 @@ input[type="checkbox"]:checked::before {
 .btn-quiet:hover { background: var(--elevated); border-color: var(--muted); }
 button:disabled { opacity: 0.6; cursor: default; }
 
-/* Home: tool directory. Each row shows that tool's autosaved draft (filled by app.js). */
+/* Home: tool directory. The one page that shows every section's colour: each group
+   sets data-accent, and its rows open on a solid block in that colour.
+   The rest of the row shows that tool's autosaved draft (filled by app.js). */
 .home-pane, .doc-pane { padding: 1.75rem 1rem 3rem; }
 .home-status { color: var(--muted); margin-top: 0.35rem; font-variant-numeric: tabular-nums; }
 .dir { display: grid; gap: 2rem; max-width: 1080px; margin-top: 2rem; }
 .dir-group h2 { margin-bottom: 0.4rem; }
 .dir-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 9.5rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.1rem 1rem;
+  column-gap: 0.75rem;
   min-height: 60px;
-  margin-inline: -0.75rem;
-  padding: 0.6rem 0.75rem;
+  padding-right: 0.75rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.875rem;
@@ -425,12 +427,24 @@ button:disabled { opacity: 0.6; cursor: default; }
 }
 .dir-row:last-child { border-bottom: 1px solid var(--line); }
 .dir-row:hover { background: var(--elevated); }
-.dir-row:focus-visible { outline-offset: -2px; }
-.dir-name { color: var(--ink); font-size: 1rem; font-weight: 700; }
-.dir-act { grid-area: 1 / 2 / span 2; }
-.dir-state { min-width: 0; }
-.dir-age { display: block; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
-.dir-left { margin-left: 0.6rem; color: var(--accent-text); font-weight: 700; }
+/* Ink, because an accent ring would vanish against the block. */
+.dir-row:focus-visible { outline-color: var(--ink); outline-offset: -2px; }
+.dir-name {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+/* Same indigo block in both themes; white holds on it. */
+[data-accent="blog"] .dir-name { background: #4f46e5; color: #fff; }
+.dir-state { min-width: 0; padding: 0.5rem 0; }
+.dir-age { display: block; font-size: 0.8125rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.dir-left { display: block; color: var(--accent-text); font-weight: 700; }
 .dir-line { display: block; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dir-sub { color: var(--muted); margin-left: 0.75rem; }
 .dir-row.has-draft { background: var(--wash); }
@@ -485,11 +499,11 @@ button:disabled { opacity: 0.6; cursor: default; }
 
   .home-pane, .doc-pane { padding: 3rem 2.5rem 4rem; }
   .home-pane h1, .doc-pane h1 { font-size: 2rem; }
-  .dir-row { grid-template-columns: 13rem minmax(0, 1fr) 5rem; gap: 1.25rem; }
-  .dir-act { grid-area: auto; text-align: right; }
+  .dir-row { grid-template-columns: 15rem minmax(0, 1fr) 5rem; column-gap: 1.5rem; padding-right: 1.25rem; }
+  .dir-name { padding: 0 1.25rem; font-size: 1.2rem; }
+  .dir-act { text-align: right; }
   .has-draft .dir-state { display: flex; align-items: center; gap: 1.25rem; }
-  .dir-age { flex: none; width: 7rem; line-height: 1.4; }
-  .dir-left { display: block; margin-left: 0; }
+  .dir-age { flex: none; width: 7rem; }
   .dir-line { flex: 1; min-width: 0; font-size: 0.9375rem; }
 }
 

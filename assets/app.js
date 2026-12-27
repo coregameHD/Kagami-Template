@@ -51,9 +51,9 @@ async function copyText(btn, text) {
     // folded by hand for the visit; nothing is remembered.
     const sections = [
       { name: 'Visual Novel', tools: [
-        ['/visualnovel/japanese', 'เกมฝั่งญี่ปุ่น'],
-        ['/visualnovel/english', 'เกมฝั่งอังกฤษ'],
-        ['/visualnovel/media', 'ภาพและสื่อ'],
+        ['/visualnovel/japanese', 'Japanese', 'en'],
+        ['/visualnovel/english', 'English', 'en'],
+        ['/visualnovel/media', 'Media', 'en'],
       ] },
       { name: 'Nihongo', tools: [
         ['/nihongo', 'คำศัพท์'],
@@ -62,14 +62,14 @@ async function copyText(btn, text) {
         ['/nihongo/idioms', 'สุภาษิต-สำนวน'],
       ] },
       { name: 'Blog', tools: [
-        ['/blog', 'สร้างบทความ'],
-        ['/blog/publish', 'วิธีเผยแพร่'],
+        ['/blog', 'Post Generator', 'en'],
+        ['/blog/publish', 'Publish Guide', 'en'],
       ] },
     ];
     const section = (s) => {
-      const links = s.tools.map(([href, label]) => href === path
-        ? `<a href="${href}" class="active" aria-current="page">${label}</a>`
-        : `<a href="${href}">${label}</a>`).join('');
+      const links = s.tools.map(([href, label, lang = 'th']) => href === path
+        ? `<a href="${href}" lang="${lang}" class="active" aria-current="page">${label}</a>`
+        : `<a href="${href}" lang="${lang}">${label}</a>`).join('');
       return `
             <details class="nav-sec" open>
                 <summary lang="en">${s.name}</summary>
@@ -78,14 +78,14 @@ async function copyText(btn, text) {
     };
     nav.innerHTML = `
         <a class="brand" href="/" lang="en"${path === '/' ? ' aria-current="page"' : ''}>Kagami <span>${brand}</span></a>
-        <button class="nav-toggle" type="button" popovertarget="navPanel" aria-label="เมนู"><span class="ico ico-menu" aria-hidden="true"></span></button>
+        <button class="nav-toggle" type="button" popovertarget="navPanel" lang="en" aria-label="Menu"><span class="ico ico-menu" aria-hidden="true"></span></button>
         <div class="nav-panel" id="navPanel" popover>
-            <nav aria-label="เครื่องมือ">${sections.map(section).join('')}</nav>
+            <nav lang="en" aria-label="Tools">${sections.map(section).join('')}</nav>
             <div class="nav-foot">
-                <div class="theme-switch" role="group" aria-label="ธีม">
-                    <button type="button" data-theme-set="light">สว่าง</button>
-                    <button type="button" data-theme-set="dark">มืด</button>
-                    <button type="button" data-theme-set="auto">ตามระบบ</button>
+                <div class="theme-switch" role="group" lang="en" aria-label="Theme">
+                    <button type="button" data-theme-set="light">Light</button>
+                    <button type="button" data-theme-set="dark">Dark</button>
+                    <button type="button" data-theme-set="auto">Auto</button>
                 </div>
             </div>
         </div>`;

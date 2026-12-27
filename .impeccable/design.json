@@ -325,7 +325,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Pane heads, form sections, nav sections, home groups."
+        "purpose": "Pane heads, form sections, nav sections, home groups and home name blocks (1.2rem from 768px)."
       },
       "group-label": {
         "displayName": "Group Label",
@@ -341,7 +341,7 @@
       },
       "row-name": {
         "displayName": "Row Name",
-        "purpose": "The Thai name on a template or snippet row; 1rem on the home page."
+        "purpose": "The Thai name on a template or snippet row."
       },
       "label": {
         "displayName": "Label",
@@ -480,9 +480,9 @@
       "name": "Home Directory Row",
       "kind": "custom",
       "refersTo": "dir-row",
-      "description": "One link per tool: name, draft state, action. A draft adds the wash.",
+      "description": "One link per tool: name on a block in its section colour, draft state, action. A draft adds the wash.",
       "html": "<div><a class=\"on\" href=\"#\"><b>คำศัพท์</b><span>5 นาทีที่แล้ว</span><em>เขียนต่อ</em></a><a href=\"#\"><b>คาตาคานะ</b><span>ไม่มีร่าง</span><em>เปิด</em></a></div>",
-      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}:host{--accent:light-dark(#475569,#94a3b8);--accent-text:var(--accent);}a{display:grid;grid-template-columns:9rem 1fr auto;align-items:center;gap:1rem;min-height:60px;padding:0 0.75rem;border-top:1px solid var(--line);color:var(--muted);font-size:0.875rem;text-decoration:none;}b{color:var(--ink);font-size:1rem;}em{font-style:normal;}.on{background:var(--wash);}.on em{color:var(--accent-text);font-weight:700;}"
+      "css": ":host{--accent:#ff4141;--accent-fg:#1a0808;--accent-text:light-dark(#cc3434,#ff4141);--surface:light-dark(#fff,#141418);--elevated:light-dark(#fafafa,#1b1b21);--rail:light-dark(#f3f3f5,#0f0f12);--ink:light-dark(#333,#ededf0);--muted:light-dark(#626a76,#9ca3af);--line:light-dark(#e7e7ea,#2a2a31);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));color-scheme:light dark;color:var(--ink);font-family:'Noto Sans','Noto Sans Thai Looped','Noto Sans JP',system-ui,sans-serif;}:host{--accent:#ff0f5f;--accent-fg:#1a0a12;--accent-text:light-dark(#b0083e,#ff8fb3);--wash:color-mix(in srgb,var(--accent) 8%,var(--surface));}a{display:grid;grid-template-columns:9rem 1fr auto;align-items:center;gap:1rem;min-height:60px;padding-right:0.75rem;border-top:1px solid var(--line);color:var(--muted);font-size:0.875rem;text-decoration:none;}b{align-self:stretch;display:flex;align-items:center;padding:0 0.75rem;background:var(--accent);color:var(--accent-fg);font-size:1rem;font-weight:800;}em{font-style:normal;}.on{background:var(--wash);}.on em{color:var(--accent-text);font-weight:700;}"
     },
     {
       "name": "Pane Head",
@@ -506,7 +506,7 @@
     "rules": [
       {
         "name": "The One Accent Rule",
-        "body": "Each page has one accent, and it tells you where you are: red for Visual Novel, pink for Nihongo, slate for Tools (the home page), indigo for Blog and guides. Set it with `data-accent` on `<html>` and read `var(--accent)`. No page shows another section's colour, the menu and the home page included.",
+        "body": "Each page has one accent, and it tells you where you are: red for Visual Novel, pink for Nihongo, slate for Tools (the home page), indigo for Blog and guides. Set it with `data-accent` on `<html>` and read `var(--accent)`. The home page is the one exception: its tool rows open on a block in each section's colour.",
         "section": "colors"
       },
       {
@@ -571,7 +571,7 @@
       },
       {
         "name": "The Thai First Rule",
-        "body": "The interface is in Thai. Names (Visual Novel, Nihongo, VNDB, Steam) and small secondary labels can stay in English.",
+        "body": "The interface is in Thai. The menu is the exception: its labels and the Light / Dark / Auto switch are in English, as are the matching tool names on the home page. The Nihongo tools keep their Thai names. Names (VNDB, Steam) and small secondary labels can stay in English.",
         "section": "wording"
       }
     ],
@@ -586,7 +586,7 @@
     ],
     "donts": [
       "**Don't** change the brand red or pink, or put white on them.",
-      "**Don't** show a second section's colour on a page, or use a separate red for destructive buttons; next to the red accent it can't be told apart.",
+      "**Don't** show a second section's colour anywhere but the home page's blocks, or use a separate red for destructive buttons; next to the red accent it can't be told apart.",
       "**Don't** put a box inside a box, or wrap page sections in cards.",
       "**Don't** add shadows to anything that doesn't float, or any animation.",
       "**Don't** use emoji or glyphs as icons (post template text is exempt: it is output, not interface).",

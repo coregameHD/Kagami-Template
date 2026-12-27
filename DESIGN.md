@@ -160,10 +160,16 @@ components:
     typography: "{typography.headline}"
     height: "{spacing.bar}"
   dir-row:
-    textColor: "{colors.ink}"
+    textColor: "{colors.muted}"
     rounded: "{rounded.none}"
     height: "60px"
-    padding: "0.6rem 0.75rem"
+  dir-block:
+    backgroundColor: "{colors.vn-red}"
+    textColor: "{colors.vn-red-fg}"
+    typography: "{typography.headline}"
+    rounded: "{rounded.none}"
+    width: "9.5rem"
+    padding: "0 0.75rem"
   code-block:
     backgroundColor: "{colors.elevated}"
     typography: "{typography.mono}"
@@ -181,7 +187,7 @@ Radius: panel 16px, control 8px, check 4px, rows and panes 0
 Breakpoints: phone base, 768px, 1280px (min-width only)
 North Star: "The Quiet Workbench"
 Rules:
-- The One Accent Rule. Each page has one accent, and it tells you where you are: red for Visual Novel, pink for Nihongo, slate for Tools (the home page), indigo for Blog and guides. Set it with `data-accent` on `<html>` and read `var(--accent)`. No page shows another section's colour, the menu and the home page included.
+- The One Accent Rule. Each page has one accent, and it tells you where you are: red for Visual Novel, pink for Nihongo, slate for Tools (the home page), indigo for Blog and guides. Set it with `data-accent` on `<html>` and read `var(--accent)`. The home page is the one exception: its tool rows open on a block in each section's colour.
 - The Fixed Brand Rule. Never change #FF4141 or #FF0F5F: no darkening, no mixing, no hover shade. If contrast fails, change the text on top or the wash behind.
 - The Dark on Bright Rule. Text and icons on red or pink are dark (`--accent-fg`), never white. Red or pink text on a light page uses the darker shade (`--accent-text`: #CC3434, #B0083E).
 - The Tinted Night Rule. Dark mode is near-black tinted towards the accent (#130404 VN, #130410 Nihongo, #0a0a18 Blog). The home page is a neutral #0c0c0f.
@@ -194,10 +200,10 @@ Rules:
 - The Float Only Rule. Only something that floats gets a shadow. Today that is the phone menu.
 - The Two Corner Rule. 16px on large floating panels, 8px on buttons, fields and code blocks. Full-width rows and panes are square; the checkbox is 4px.
 - The Tabler Rule. Icons are Tabler outline SVGs in `assets/icons/`, painted with a CSS mask. No emoji, no drawn-in-CSS arrows, no other set. Menu and list items stay plain text with nothing in front of them.
-- The Thai First Rule. The interface is in Thai. Names (Visual Novel, Nihongo, VNDB, Steam) and small secondary labels can stay in English.
+- The Thai First Rule. The interface is in Thai. The menu is the exception: its labels and the Light / Dark / Auto switch are in English, as are the matching tool names on the home page. The Nihongo tools keep their Thai names. Names (VNDB, Steam) and small secondary labels can stay in English.
 Don't:
 - Don't change the brand red or pink, or put white on them.
-- Don't show a second section's colour on a page, or use a separate red for destructive buttons; next to the red accent it can't be told apart.
+- Don't show a second section's colour anywhere but the home page's blocks, or use a separate red for destructive buttons; next to the red accent it can't be told apart.
 - Don't put a box inside a box, or wrap page sections in cards.
 - Don't add shadows to anything that doesn't float, or any animation.
 - Don't use emoji or glyphs as icons (post template text is exempt: it is output, not interface).
